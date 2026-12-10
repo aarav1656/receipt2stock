@@ -18,7 +18,7 @@ async function call(url, init) {
 // null when no liquidity source can fill the order
 export async function quote(tokenOut, usdcIn) {
   const d = await call(`${KYBER}/routes?tokenIn=${USDC}&tokenOut=${tokenOut}&amountIn=${usdcIn}`);
-  if (d.code === 4008 || d.code === 4010) return null;
+  if ([4008, 4010, 4011].includes(d.code) || /token not found/i.test(d.message)) return null;
   if (d.code !== 0) throw new Error(`quote failed: ${d.message}`);
   if (d.data.routerAddress.toLowerCase() !== ROUTER.toLowerCase()) throw new Error("unexpected router " + d.data.routerAddress);
   return { amountOut: BigInt(d.data.routeSummary.amountOut), summary: d.data.routeSummary };
