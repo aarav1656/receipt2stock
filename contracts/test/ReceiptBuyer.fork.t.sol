@@ -93,7 +93,9 @@ contract ReceiptBuyerForkTest is Test {
 
     function _assertBuys(address stock) internal {
         uint256 uiBefore = _ui(stock);
-        uint256 out = _buy(stock, 2e6, keccak256("coffee receipt"), 1, _route(stock, 2e6));
+        bytes memory data = _route(stock, 2e6);
+        vm.skip(data.length == 0); // FermiSwap makers quote stocks such as SBUXc only part of the day
+        uint256 out = _buy(stock, 2e6, keccak256("coffee receipt"), 1, data);
         assertEq(USDC.balanceOf(account), 18e6, "usdc spent from the user's wallet");
         assertEq(IERC20(stock).balanceOf(account), out, "stock lands in the user's wallet");
         assertGt(_ui(stock), uiBefore, "balanceOfUI increases");

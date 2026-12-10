@@ -3,7 +3,7 @@ import { createWalletClient, getAddress, parseEventLogs, type Address, type Hex 
 import { nonceManager, privateKeyToAccount } from "viem/accounts";
 import { base } from "viem/chains";
 import { BUYER, DATA_SUFFIX, USDC, buyerAbi, client, navAbi, stockAbi, transport } from "./chain";
-import { findToken, market, navFeeds, tokens } from "./market.mjs";
+import { findToken, market, navFeeds, overpriced, reference, tokens } from "./market.mjs";
 import { buyAmount, extract, MIN_USDC, receiptId, toUsd } from "./receipt.mjs";
 import { swapCalldata } from "./route.mjs";
 
@@ -35,11 +35,14 @@ export async function handleReceipt(req: BuyRequest) {
 
   const feed = (await navFeeds()).get(stock.toLowerCase()) as Address | undefined;
   const nav = feed ? Number((await client.readContract({ address: feed, abi: navAbi, functionName: "latestRoundData" }))[1]) / 1e8 : null;
-  const m = await market(token, amount, nav);
+  const m = await market(token, amount);
   if (!m.quote) return { status: "no-market" as const, reason: m.reason as string, ...found };
+  const ref = await reference(token, nav);
+  const dear = overpriced(m.price as number, ref);
+  if (dear) return { status: "no-market" as const, reason: dear, ...found };
 
   const multiplier = await client.readContract({ address: stock, abi: stockAbi, functionName: "multiplier" });
-  const priced = { ...found, price: m.price as number, nav, shares: (Number(amount) / 1e6 / (m.price as number)) * (Number(multiplier) / 1e18) };
+  const priced = { ...found, price: m.price as number, reference: ref as number, shares: (Number(amount) / 1e6 / (m.price as number)) * (Number(multiplier) / 1e18) };
 
   const { permission, signature } = req;
   if (!permission || !signature || !BUYER) return { status: "preview" as const, ...priced };

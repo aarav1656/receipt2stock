@@ -3,5 +3,5 @@ import { quote, swapCalldata } from "../src/lib/route.mjs";
 
 const [stock, usdcIn, sender, recipient] = process.argv.slice(2);
 const q = await quote(stock, usdcIn);
-if (!q) throw new Error("no route for " + stock);
-process.stdout.write(await swapCalldata(q.summary, sender, recipient));
+// "0x" tells the test there is no fair route for this token right now
+process.stdout.write(q ? await swapCalldata(q.summary, sender, recipient) : "0x");

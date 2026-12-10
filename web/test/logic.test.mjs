@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { blocked } from "../src/lib/geo.mjs";
 import { check, issue } from "../src/lib/session.mjs";
-import { findToken, unitPrice } from "../src/lib/market.mjs";
+import { findToken, overpriced, unitPrice } from "../src/lib/market.mjs";
+import { quote } from "../src/lib/route.mjs";
 import { buyAmount, parseReceipt, receiptId } from "../src/lib/receipt.mjs";
 
 const LIST = [
@@ -66,3 +67,20 @@ test("session token is bound to the account and expires", () => {
 });
 
 test("unit price", () => assert.equal(unitPrice(5_000_000n, 2_000_000n, 8), 250));
+
+test("never pays more than 3% over the share, and not at all without a reference", () => {
+  assert.equal(overpriced(283, 283.3), null);
+  assert.equal(overpriced(100, 110), null); // cheaper than the share is fine
+  assert.match(overpriced(112.4, 104.19), /7\.9% more/);
+  assert.match(overpriced(1798967, 104.19), /more than the share/);
+  assert.match(overpriced(50, null), /no independent share price/);
+});
+
+// the response KyberSwap returned for SBUXc after the US close on 2026-12-10: $2.48 for 138 raw units, valued at 0
+test("a route that loses its value is no route", async (t) => {
+  const reply = (out) => ({ code: 0, data: { routerAddress: "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5", routeSummary: { amountOut: "138", amountInUsd: "2.4846", amountOutUsd: out } } });
+  t.mock.method(globalThis, "fetch", async () => ({ status: 200, json: async () => reply("0") }));
+  assert.equal(await quote("0xb2", 2482575n), null);
+  t.mock.method(globalThis, "fetch", async () => ({ status: 200, json: async () => reply("2.47") }));
+  assert.equal((await quote("0xb2", 2482575n)).amountOut, 138n);
+});

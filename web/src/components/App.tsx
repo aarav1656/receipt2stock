@@ -174,12 +174,13 @@ function Slip({ r }: { r: Result }) {
           </>
         )}
         {"price" in r && <div><dt>Price per token</dt><dd>${r.price.toFixed(2)}</dd></div>}
+        {"price" in r && <div><dt>Share it tracks</dt><dd>${r.reference.toFixed(2)}</dd></div>}
         {"shares" in r && <div className="total"><dt>{r.symbol}</dt><dd>{shares(r.shares)} sh</dd></div>}
       </dl>
       {r.status === "no-stock" && <p>No listed parent company on Coinbase Tokenized Stocks, so nothing was bought.</p>}
       {r.status === "too-small" && <p>That share of the receipt is under 10 cents, so nothing was bought.</p>}
       {r.status === "no-market" && <p>{r.symbol}: {r.reason}. Nothing was bought.</p>}
-      {r.status === "preview" && <p>Sign in and switch the agent on, then send the receipt again to buy it.</p>}
+      {r.status === "preview" && <p>Switch the agent on and send the receipt again to buy it.</p>}
       {r.status === "already" && <p>This receipt has already bought its stock.</p>}
       {r.status === "bought" && (
         <p>

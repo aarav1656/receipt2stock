@@ -21,6 +21,10 @@ export async function quote(tokenOut, usdcIn) {
   if ([4008, 4010, 4011].includes(d.code) || /token not found/i.test(d.message)) return null;
   if (d.code !== 0) throw new Error(`quote failed: ${d.message}`);
   if (d.data.routerAddress.toLowerCase() !== ROUTER.toLowerCase()) throw new Error("unexpected router " + d.data.routerAddress);
+  // When a maker stops quoting, a dust pool can be the only route left and fills at any price at all.
+  // KyberSwap values both sides, so a route that loses more than 5% in value is no route.
+  const { amountInUsd, amountOutUsd } = d.data.routeSummary;
+  if (!(Number(amountOutUsd) >= Number(amountInUsd) * 0.95)) return null;
   return { amountOut: BigInt(d.data.routeSummary.amountOut), summary: d.data.routeSummary };
 }
 

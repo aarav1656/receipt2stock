@@ -3,7 +3,7 @@ import { quote } from "./route.mjs";
 
 export const API = "https://api.coinbase.com/v1/tokenized-stocks";
 export const MAX_IMPACT = 0.02; // a $500 order must price within 2% of the small order
-export const MAX_NAV_BASIS = 0.03; // and within 3% of Chainlink NAV where a feed exists
+export const MAX_PREMIUM = 0.03; // never pay more than 3% over the share the token tracks
 
 let cache = { at: 0, list: [] };
 
@@ -41,13 +41,29 @@ export function findToken(list, ticker, company) {
 
 export const unitPrice = (usdcIn, amountOut, decimals) => Number(usdcIn) / 1e6 / (Number(amountOut) / 10 ** decimals);
 
-// { quote, price } when buyable, { reason } when not
-export async function market(token, usdcIn, nav) {
+// Price of one token from a source the swap route cannot influence: Chainlink NAV where Base has a feed,
+// otherwise the listed share's last market price times the token's share multiplier. null when neither answers.
+export async function reference(token, nav) {
+  if (nav) return nav;
+  const share = token.symbol.slice(0, -1).replace(".", "-");
+  const r = await fetch("https://query1.finance.yahoo.com/v8/finance/chart/" + share, { headers: { "user-agent": "Mozilla/5.0" }, cache: "no-store" }).catch(() => null);
+  const last = r?.ok ? (await r.json()).chart?.result?.[0]?.meta?.regularMarketPrice : null;
+  return last ? last * Number(token.multiplier) : null;
+}
+
+// why not to buy at this price, or null when it is fair
+export function overpriced(price, ref) {
+  if (!ref) return "no independent share price to check against right now";
+  const premium = price / ref - 1;
+  return premium > MAX_PREMIUM ? `onchain it costs ${(premium * 100).toFixed(1)}% more than the share it tracks` : null;
+}
+
+// { quote, price } when there is a market to fill the order, { reason } when not
+export async function market(token, usdcIn) {
   const [small, large] = await Promise.all([quote(token.contract_address, usdcIn), quote(token.contract_address, 500_000_000n)]);
-  if (!small || !large) return { reason: "no USDC market yet" };
+  if (!small || !large) return { reason: "no fair USDC market right now" };
   const price = unitPrice(usdcIn, small.amountOut, token.decimals);
   const impact = unitPrice(500_000_000n, large.amountOut, token.decimals) / price - 1;
   if (impact > MAX_IMPACT) return { reason: "USDC market too thin" };
-  if (nav && Math.abs(price / nav - 1) > MAX_NAV_BASIS) return { reason: "market price is far from Chainlink NAV" };
   return { quote: small, price, impact };
 }

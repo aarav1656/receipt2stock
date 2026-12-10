@@ -1,6 +1,6 @@
 // The user's side of the product, scripted: a Coinbase Smart Wallet grants the agent a weekly USDC allowance and
 // sends receipts to the running app. Same code on a fork (e2e-anvil.mjs) and on mainnet (live-buy.mjs).
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { createWalletClient, parseAbi } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
@@ -53,11 +53,18 @@ export async function run({ chain, transport, agent, userKey, app, spender, rece
   assert.equal(usBlocked.code, 451, "US request must be blocked");
   console.log("US request:", usBlocked.code, usBlocked.body.error);
 
+  let bought = 0;
   for (const path of receipts) {
     const before = await usdcOf(smart.address);
     const { code, body } = await post(path);
     console.log("\n" + path, code, JSON.stringify(body, null, 1));
+    if (body.status === "no-market") {
+      assert.equal(await usdcOf(smart.address), before, "a refused buy must not spend");
+      console.log("refused, nothing spent:", body.reason);
+      continue;
+    }
     assert.equal(body.status, "bought");
+    bought++;
     const ui = await chain.readContract({ address: body.stock, abi: stockAbi, functionName: "balanceOfUI", args: [smart.address] });
     const after = await usdcOf(smart.address);
     assert.ok(ui > 0n, "balanceOfUI must increase");
@@ -72,6 +79,8 @@ export async function run({ chain, transport, agent, userKey, app, spender, rece
     assert.match(card, /and now own/);
     const png = await fetch(app + "/c/" + body.tx + "/opengraph-image");
     assert.equal(png.headers.get("content-type"), "image/png");
+    if (process.env.CARD_OUT) writeFileSync(process.env.CARD_OUT, Buffer.from(await png.arrayBuffer()));
     console.log("share card:", card.match(/<title>(.*?)<\/title>/)[1], app + "/c/" + body.tx);
   }
+  assert.ok(bought > 0, "nothing was bought");
 }
