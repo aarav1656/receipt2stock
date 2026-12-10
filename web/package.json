@@ -1,0 +1,29 @@
+{
+  "name": "receipt2stock",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test test/*.test.mjs",
+    "scan": "node scripts/scan-markets.mjs"
+  },
+  "dependencies": {
+    "@base-org/account": "latest",
+    "@tanstack/react-query": "^5.108.2",
+    "next": "^16.4.6",
+    "ox": "^1.8.19",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "viem": "^2.58.4",
+    "wagmi": "^3.7.11"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

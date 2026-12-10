@@ -1,0 +1,7777 @@
+{
+ "block": 68716294,
+ "tokens": [
+  {
+   "symbol": "RKTc",
+   "name": "Rocket Companies, Inc.",
+   "stock": "0xb200000000000000000000000D3176ee4af1102d",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "FUNc",
+   "name": "Six Flags Entertainment Corporation",
+   "stock": "0xb2000000000000000000000199aE48796c61909e",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "LYFTc",
+   "name": "Lyft, Inc.",
+   "stock": "0xB20000000000000000000005717Baa337022c782",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "APPc",
+   "name": "AppLovin Corporation",
+   "stock": "0xb20000000000000000000006f910a0e7BBD3c168",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x3975422C68b8CCe6544a0cDbe6bC6E586BDDaFa5",
+     "usdc": 0.859727,
+     "tokens": 0.00208559,
+     "liquidity": "423424",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "QXOc",
+   "name": "QXO, Inc.",
+   "stock": "0xB2000000000000000000000Cd31253817b36f88a",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "QBTSc",
+   "name": "D-Wave Quantum Inc.",
+   "stock": "0xb2000000000000000000000d46361d597f543d06",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AMDc",
+   "name": "Advanced Micro Devices, Inc.",
+   "stock": "0xB2000000000000000000000d8Ce462E99ee7A47B",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x138Cb591C4A7D854D796E1906af8228d84CB7642",
+     "usdc": 136125.396272,
+     "tokens": 466.82176826,
+     "liquidity": "4411375854673",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x821b8671e0F3512F412Cc3c380F957320f184D13",
+     "usdc": 0.00129,
+     "tokens": 0.00039843,
+     "liquidity": "3964000",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x0f9392c6C3fde1066F2e1c32b5536FB63897b64D",
+     "usdc": 14.513335,
+     "tokens": 0.18605043,
+     "liquidity": "155301",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "RUMc",
+   "name": "RUM Group Inc.",
+   "stock": "0xb2000000000000000000000F28146Eb28ea2835B",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "KSSc",
+   "name": "Kohl's Corporation",
+   "stock": "0xB200000000000000000000105A1f43ff3605C5De",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PLNTc",
+   "name": "Planet Fitness, Inc.",
+   "stock": "0xb20000000000000000000011b20aebe0Bd567F1c",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SMPLc",
+   "name": "The Simply Good Foods Company",
+   "stock": "0xB2000000000000000000001409f816682b7772b7",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ANTc",
+   "name": "Anthropic, PBC",
+   "stock": "0xb20000000000000000000016e38FD364d271Ba28",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": "0xeEDc7412E991a3F2BD693eb2aC7fB0F27d4660dA",
+   "nav": 116.48,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x599C4225FE90214795a0be228D20d7680f8CED15",
+     "usdc": 295935.813262,
+     "tokens": 3564.31764318,
+     "liquidity": "11019844011767",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0x04ECF751338812F20A9412CE51D40321ace7e7A1",
+     "usdc": 27759.26786,
+     "tokens": 184.06885304,
+     "liquidity": "458390121715",
+     "out5": "4248020",
+     "out500": "424381729"
+    }
+   ]
+  },
+  {
+   "symbol": "BEc",
+   "name": "Bloom Energy Corporation",
+   "stock": "0xb20000000000000000000016f9dfe862feBA122b",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xDe2BfE5409aD9e825cdB3562A06EDaFb9d753DFc",
+     "usdc": 107883.213524,
+     "tokens": 640.04868381,
+     "liquidity": "306956113935",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x1914226EddA7E7970949c7e1c8f491F13cae2468",
+     "usdc": 0.000358,
+     "tokens": 0.00000302,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x7bfCF7e58EAC7199ED84e483A1FA048d25cC1B54",
+     "usdc": 5.011058,
+     "tokens": 0.00885289,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "SANc",
+   "name": "Banco Santander, S.A.",
+   "stock": "0xB20000000000000000000017BB66E9301E913A99",
+   "decimals": 8,
+   "multiplier": 1.0105710788687274,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x0e451C6E66AF9593D820e1447310E6C1e19E8848",
+     "usdc": 41.355094,
+     "tokens": 4.74578208,
+     "liquidity": "205885611299",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xE531069DF73530bf59c954F3718945D5fAA2e7dF",
+     "usdc": 0.027603,
+     "tokens": 0.00129998,
+     "liquidity": "13610",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xdE658ACeB5c988fc07bEf09c75bAA0D2D66ed5c5",
+     "usdc": 42.41635,
+     "tokens": 2.90467765,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "SKHYc",
+   "name": "SK hynix Inc.",
+   "stock": "0xb200000000000000000000187f7071D6E321a7d2",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xEBC746A47ebb274de1dbDC9a465E6C5C2301C5DA",
+     "usdc": 20742.408844,
+     "tokens": 346.67061218,
+     "liquidity": "201414695437",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x6678992e0a166F4E78Bf6cAd5dd7E61Ca041711c",
+     "usdc": 0.061525,
+     "tokens": 0.00050361,
+     "liquidity": "3828",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x21EcDa9a537f831361D1c336eadD7F3F9a82Ea43",
+     "usdc": 95.578152,
+     "tokens": 0.60087865,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "PFEc",
+   "name": "Pfizer Inc",
+   "stock": "0xB20000000000000000000018FE7eC7d6DfeeB528",
+   "decimals": 8,
+   "multiplier": 1.0096167889891328,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xF6465B4d498577fF0A38b7915e4963bfEC649fa2",
+     "usdc": 10.966911,
+     "tokens": 0.61053434,
+     "liquidity": "108184339",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x3dcaCA9D8128f6f681cE878E833059c1D4c28431",
+     "usdc": 0.000161,
+     "tokens": 0.00000226,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xfB010D54338fa37b16247Bc9Ca2E591e19e6af06",
+     "usdc": 1.04503,
+     "tokens": 0.01696903,
+     "liquidity": "775831",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "ANFc",
+   "name": "Abercrombie & Fitch Co.",
+   "stock": "0xb20000000000000000000019641B253b3e2c8A24",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CRCLc",
+   "name": "Circle Internet Group Inc.",
+   "stock": "0xB20000000000000000000019f6E7C675b73C2e4D",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": "0x0231cF2635D1E17bB5c2462cc7504Ba1fBd61f33",
+   "nav": 46.095,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x294666AD6a415E8C33Af801225c04079BB4f1133",
+     "usdc": 124400.730818,
+     "tokens": 2975.14679121,
+     "liquidity": "473346278668",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "CORZc",
+   "name": "Core Scientific, Inc.",
+   "stock": "0xB2000000000000000000001aaa9010Cd65f82c5E",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "STZc",
+   "name": "Constellation Brands, Inc.",
+   "stock": "0xB2000000000000000000001AC12227a8aE0Ef3Ac",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CAVAc",
+   "name": "CAVA Group, Inc.",
+   "stock": "0xb2000000000000000000001b6e407239EB31EDCf",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TSLAc",
+   "name": "Tesla Inc.",
+   "stock": "0xb2000000000000000000001e800a7f5189430cD0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": "0xFaf869185383a24F8cb00e27BdA6b63B9905DCb4",
+   "nav": 347.393225,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x7A33000372f3F028f074182CCb9d16cBEEfBF920",
+     "usdc": 124288.200413,
+     "tokens": 570.62854984,
+     "liquidity": "5130805750543",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x469337fDcc5E8f38e2E4B670B04F57865D13a7BB",
+     "usdc": 8824.298809,
+     "tokens": 54.21587249,
+     "liquidity": "16859369872",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0xad6A86333C579d5Bbd150F28e74651006Fa87b3B",
+     "usdc": 0.000026,
+     "tokens": 0.00092364,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "BROSc",
+   "name": "Dutch Bros Inc.",
+   "stock": "0xB2000000000000000000001ECFAcCd9047D3B544",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "HOGc",
+   "name": "Harley-Davidson, Inc.",
+   "stock": "0xB2000000000000000000001FaA7Fa5eF4184eDE5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SOUNc",
+   "name": "SoundHound AI, Inc.",
+   "stock": "0xB2000000000000000000002137743D4a01Fe4e88",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xe4d31EE3d38221cfd06E0Fc5E54a315C036bd39A",
+     "usdc": 1.265667,
+     "tokens": 2.85401841,
+     "liquidity": "153763792",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x18B0726a1b7888600Af60C19227c1F43A3F2cED2",
+     "usdc": 0.000136,
+     "tokens": 0.00000196,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x37CFE76fad9FA2D7398Cc3A5915ed93662c71C94",
+     "usdc": 1.131336,
+     "tokens": 0.00478566,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "BRK.Bc",
+   "name": "Berkshire Hathaway Inc. Class B",
+   "stock": "0xb20000000000000000000024170488e788CBbCb4",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xBc5682De77d729397739982a577b7963eF2f6556",
+     "usdc": 104680.982579,
+     "tokens": 186.59804273,
+     "liquidity": "1207834342039",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "MRKc",
+   "name": "Merck & Co., Inc.",
+   "stock": "0xb200000000000000000000241fe94fe97FcBf034",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ROKc",
+   "name": "Rockwell Automation, Inc.",
+   "stock": "0xb200000000000000000000252C42b75F49DacF59",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "OKTAc",
+   "name": "Okta, Inc.",
+   "stock": "0xb2000000000000000000002570652530A5E0F771",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "OPENc",
+   "name": "Opendoor Technologies Inc.",
+   "stock": "0xb200000000000000000000259694B27Bf052E7d7",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "HTZc",
+   "name": "Hertz Global Holdings, Inc.",
+   "stock": "0xb2000000000000000000002601C5C94F435da168",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x7512a09885266d8E7ADcFf58E002Adb56f31da5C",
+     "usdc": 0.861703,
+     "tokens": 0.05628008,
+     "liquidity": "2201885",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x9a7e46Dd197e8833e10CEA9c2Cf8967f4cad7279",
+     "usdc": 0.003505,
+     "tokens": 0.00000824,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x4DFfb33A4e4059De45C7Bc82212A6d25F62c6f30",
+     "usdc": 0.807922,
+     "tokens": 0.05824748,
+     "liquidity": "40907",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "ARMc",
+   "name": "Arm Holdings plc",
+   "stock": "0xB20000000000000000000026215D755356E5043f",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xE8E05F76c989Cb94984F75C2D19fcfCe14AcE181",
+     "usdc": 45.029481,
+     "tokens": 0.28724736,
+     "liquidity": "31717152425",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x9A0F4Fd0766Ccdb792bA58fE631aA7720097623c",
+     "usdc": 0.081436,
+     "tokens": 49.12164466,
+     "liquidity": "3058",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x94291F03bf83a453028cC0E22a9a060d822D359c",
+     "usdc": 76.486667,
+     "tokens": 0.44713869,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "NVTSc",
+   "name": "Navitas Semiconductor Corporation",
+   "stock": "0xb2000000000000000000002a0EC8F8861cE98983",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AMKRc",
+   "name": "Amkor Technology, Inc.",
+   "stock": "0xb2000000000000000000002C8b0e3d7Ff26f81a0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "DDOGc",
+   "name": "Datadog, Inc.",
+   "stock": "0xb2000000000000000000002C99976e240eD773E6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "GOOGLc",
+   "name": "Alphabet Inc.",
+   "stock": "0xb2000000000000000000002D0BA3164cc74f58B7",
+   "decimals": 8,
+   "multiplier": 1.0003771186767842,
+   "feed": "0x5bF49E0ffA937CE2FfF033c739aD7C634c4D34F2",
+   "nav": 270.89046934,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 1,
+     "pool": "0x5851Ae4651d56A50C3C57D3dfc39602e48eaB7E9",
+     "usdc": 0.000006,
+     "tokens": 8e-8,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x16c70F04C3080a127486Cdf5a4C33c066bBF47C3",
+     "usdc": 308883.306566,
+     "tokens": 5303.96758019,
+     "liquidity": "14224367233605",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 500,
+     "pool": "0x5E258Fa90fBd64Ed7a42E77C75E4ab352154BD74",
+     "usdc": 0.000027,
+     "tokens": 2.5e-7,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xB1987CAD1682841b4b641d50E520777eC5Ab5542",
+     "usdc": 10349.180344,
+     "tokens": 252.93046222,
+     "liquidity": "12948499387",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 3000,
+     "pool": "0x8634EE4145A63E40E44e12A6Bb1B905Fcb8856a6",
+     "usdc": 857.01097,
+     "tokens": 41.08059638,
+     "liquidity": "12505430764",
+     "out5": "1831974",
+     "out500": "181050824"
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0x1f52F46BaC657564c31122b12b43A459E09273C8",
+     "usdc": 7017.684926,
+     "tokens": 139.0837006,
+     "liquidity": "240377777184",
+     "out5": "1806615",
+     "out500": "180439292"
+    }
+   ]
+  },
+  {
+   "symbol": "NIOc",
+   "name": "NIO Inc.",
+   "stock": "0xb2000000000000000000002D2B5dc53c61f1bA06",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x806c856EF7d5559A02554E32463E5fC485908C57",
+     "usdc": 11.425429,
+     "tokens": 29.25721669,
+     "liquidity": "5560177794",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x484cc2CA594ced3fE38362FE950C60cE66f53F6D",
+     "usdc": 0.266886,
+     "tokens": 4311.60907452,
+     "liquidity": "27076",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x99ed4626A8f7a7237B450A63a6A053fCa9dC62e7",
+     "usdc": 50.738184,
+     "tokens": 12.83860807,
+     "liquidity": "1341512121",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "ISRGc",
+   "name": "Intuitive Surgical, Inc.",
+   "stock": "0xB2000000000000000000002F7Bd112b645574214",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SEc",
+   "name": "Sea Limited",
+   "stock": "0xB2000000000000000000003088798F6d0722AaAC",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x27D352C10f906D6E3B89c652FE56214C64E02353",
+     "usdc": 61.498818,
+     "tokens": 10.75889366,
+     "liquidity": "421939360",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x0274e5078033cB3fE788cf76bb97150FD9bc4547",
+     "usdc": 0.038267,
+     "tokens": 0.00032527,
+     "liquidity": "5187",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xFc6a8cC0496Df46b4253EFf2938CaA61D154b025",
+     "usdc": 45.363015,
+     "tokens": 0.5593089,
+     "liquidity": "174192720",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "OUSTc",
+   "name": "Ouster, Inc.",
+   "stock": "0xB200000000000000000000314B9f5F580168766a",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ADBEc",
+   "name": "Adobe Inc.",
+   "stock": "0xB20000000000000000000034533Ed3961f222Cd4",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x80997E422e1d03f8d41Fe831A306df674128050d",
+     "usdc": 105142.512665,
+     "tokens": 514.96457698,
+     "liquidity": "1897849377358",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "ORCLc",
+   "name": "Oracle Corporation",
+   "stock": "0xb200000000000000000000347AFbA223D7B6b63C",
+   "decimals": 8,
+   "multiplier": 1.0000399883233386,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x62B5452E80E50B047dcF6dd3Fb6a1D266C678eB5",
+     "usdc": 123122.327466,
+     "tokens": 1495.64534198,
+     "liquidity": "12982787220316",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x38aBBA8bABA53b9FB82419f8FFB5c7791c9047bc",
+     "usdc": 0.000176,
+     "tokens": 0.00002011,
+     "liquidity": "15007559",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xeaCb32CA34Df9c7Df14dFcb689A0D08A7f2706B6",
+     "usdc": 4.13149,
+     "tokens": 3.43321099,
+     "liquidity": "10676338488",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0x557E6D36e37d0d46abf04cb80974e578d95BaeC8",
+     "usdc": 0.003172,
+     "tokens": 0.00000928,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "LRCXc",
+   "name": "Lam Research Corporation",
+   "stock": "0xB20000000000000000000034975347FF1848AAb9",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ULc",
+   "name": "Unilever Plc",
+   "stock": "0xB200000000000000000000349ef3Aa93a0897476",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x528c579b33edbAb61785e636118531866c8fEAFf",
+     "usdc": 5.692766,
+     "tokens": 0.11114798,
+     "liquidity": "7939653",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x013FCB940735d17c81D3B91557aCC62Da723d9D5",
+     "usdc": 0.026657,
+     "tokens": 0.00020586,
+     "liquidity": "6343",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x518639e37e01849f8b9710e7444b199c1175d16D",
+     "usdc": 49.460583,
+     "tokens": 0.57244961,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "MPc",
+   "name": "MP Materials Corp.",
+   "stock": "0xB2000000000000000000003958003d801724F9d3",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "QNTc",
+   "name": "Quantinuum Inc.",
+   "stock": "0xb2000000000000000000003963C3bEAA3eba9bfc",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SNDKc",
+   "name": "Sandisk Corporation",
+   "stock": "0xb200000000000000000000397293Cb8cda9a10c5",
+   "decimals": 8,
+   "multiplier": 8,
+   "feed": "0x388b0dC46C0Fb05A74BeE0994fa5b02c6Fcca2eA",
+   "nav": 698.25999992,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x2836e062a3fe75943a7F4A552E2365b98E414E75",
+     "usdc": 365166.293366,
+     "tokens": 978.32006076,
+     "liquidity": "5635559371315",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0x5e7BB104d84c7CB9B682AaC2F3d509f5F406809A",
+     "param": 10,
+     "pool": "0x41e843bCfA58186471dE702cC2ae65a4f0b03FA5",
+     "usdc": 0.000001,
+     "tokens": 1e-8,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x5A8236f575471e7BfCA2C8462a200c28f737246E",
+     "usdc": 11683.480299,
+     "tokens": 12.40548537,
+     "liquidity": "142286363",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 500,
+     "pool": "0x10ED3A086afaa46a30d99203F900782dce7057EA",
+     "usdc": 0.000009,
+     "tokens": 1.9e-7,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 3000,
+     "pool": "0x2F9C0C265700a94A884592e7b1B13F82a08DA1DD",
+     "usdc": 0.000003,
+     "tokens": 2e-8,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0x26fa54cdfc64fAacb5364c09De7Ac2F72308052D",
+     "usdc": 4164.264089,
+     "tokens": 11.38533553,
+     "liquidity": "27226768024",
+     "out5": "712657",
+     "out500": "70872933"
+    }
+   ]
+  },
+  {
+   "symbol": "NEMc",
+   "name": "Newmont Corporation",
+   "stock": "0xb2000000000000000000003AA0410688bAf4Da88",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CMCSAc",
+   "name": "Comcast Corporation",
+   "stock": "0xb2000000000000000000003bd46dbdE905508B16",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "RIVNc",
+   "name": "Rivian Automotive, Inc.",
+   "stock": "0xB2000000000000000000003e4249C65bd6c037d9",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BOOTc",
+   "name": "Boot Barn Holdings, Inc.",
+   "stock": "0xB2000000000000000000003E5e2892158e25DD7b",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SOFIc",
+   "name": "SoFi Technologies, Inc.",
+   "stock": "0xB2000000000000000000003eF37a7c863DC1482A",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SNAPc",
+   "name": "Snap Inc.",
+   "stock": "0xb2000000000000000000003F265aB1f74Dd89AC0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "FIGc",
+   "name": "Figma, Inc.",
+   "stock": "0xb2000000000000000000003Fa80315bFd87eFed8",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SWBIc",
+   "name": "Smith & Wesson Brands, Inc.",
+   "stock": "0xb2000000000000000000003FE90a64263B7F9E74",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CELHc",
+   "name": "Celsius Holdings, Inc.",
+   "stock": "0xB2000000000000000000004161B4168d03841511",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TEAMc",
+   "name": "Atlassian Corporation",
+   "stock": "0xB2000000000000000000004217B9b4f6f6aCb7B8",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "DJTc",
+   "name": "Trump Media & Technology Group Corp.",
+   "stock": "0xb200000000000000000000428E3a3eebBb20692B",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xF9a02aac7198f5267f9ec23C5799b4aFb6E4906b",
+     "usdc": 4.487106,
+     "tokens": 1.39058885,
+     "liquidity": "24974593",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xe210B7e5bcAddd50cf0E5A20a3Fb956f35085611",
+     "usdc": 0.029098,
+     "tokens": 0.00370564,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xa606A9Db777ec40Ae05A6C5DFfFA8dDe7FA89249",
+     "usdc": 2.724552,
+     "tokens": 0.76123764,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "ITc",
+   "name": "Gartner, Inc.",
+   "stock": "0xB20000000000000000000042CBbae483635C3774",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CROXc",
+   "name": "Crocs, Inc.",
+   "stock": "0xb200000000000000000000431a5C1E48E3b1d130",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "WULFc",
+   "name": "TeraWulf Inc.",
+   "stock": "0xb200000000000000000000432a1d2Bd864ACEc82",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "HIMSc",
+   "name": "Hims & Hers Health, Inc.",
+   "stock": "0xB20000000000000000000043a599976181Bcf336",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x41D7793FAa4Ca181B6f021423fF3F9015C00b2ff",
+     "usdc": 111263.011491,
+     "tokens": 10535.39399688,
+     "liquidity": "17567522816360",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xceCB091bDA2e31DB239fE7FDb9eDFfD2c9D9fB05",
+     "usdc": 0.005827,
+     "tokens": 0.00082175,
+     "liquidity": "37005868",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x11fF0240142d7F9daaD70C1da578cf0e3Fb85182",
+     "usdc": 28.903842,
+     "tokens": 0.5221706,
+     "liquidity": "688248",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 3000,
+     "pool": "0xc18d62D74CE3C477f63766Ef7ea5e7A9Efc19555",
+     "usdc": 0.000461,
+     "tokens": 0.00000489,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0xd570EBAe8f9CCC8d3b8b3f333DEC4eBa21e46110",
+     "usdc": 0.032612,
+     "tokens": 0.33680138,
+     "liquidity": "0",
+     "out5": "761870",
+     "out500": "761870"
+    }
+   ]
+  },
+  {
+   "symbol": "WENc",
+   "name": "Wendy's Co",
+   "stock": "0xB20000000000000000000044E3CD7a0E1028E57a",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xb0157f553Ba209D34694FA493E8142af3701c429",
+     "usdc": 5.883001,
+     "tokens": 0.63874888,
+     "liquidity": "19382387",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xF286824845b298E5014eA18DcB769A3c0a4ED774",
+     "usdc": 0.000792,
+     "tokens": 0.00001781,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x5532189374De3a831cf0C6DB6cE4090C186904B8",
+     "usdc": 1.814569,
+     "tokens": 0.09831583,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 500,
+     "pool": "0xc3528b90A65bABa163c9Ee6bb1C7D0fe68aE3b30",
+     "usdc": 82.749364,
+     "tokens": 0.01418578,
+     "liquidity": "574939478449",
+     "out5": "6165",
+     "out500": "6165"
+    }
+   ]
+  },
+  {
+   "symbol": "PYPLc",
+   "name": "PayPal Holdings, Inc.",
+   "stock": "0xb200000000000000000000450ad3abE5d4846c6E",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x0FBF759614b9B6BBC5B17896f57689F6111D70A6",
+     "usdc": 122.599806,
+     "tokens": 0.9599539,
+     "liquidity": "1018428086",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xf7149791d26450A69b7d132A7C9780DA3c1418A1",
+     "usdc": 0.002725,
+     "tokens": 0.00002584,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x0A63679f5F15AEE25EAeE62Ca299D6802Ff163C0",
+     "usdc": 22.617958,
+     "tokens": 0.13672852,
+     "liquidity": "197254342",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0xE734CaD22f0039f0A60BD5F013b15072833da62F",
+     "usdc": 0,
+     "tokens": 7.57349214,
+     "liquidity": "0",
+     "out5": "7997703",
+     "out500": "757349213"
+    }
+   ]
+  },
+  {
+   "symbol": "ALABc",
+   "name": "Astera Labs, Inc.",
+   "stock": "0xb200000000000000000000476C5a355AbE1a2794",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "MSTRc",
+   "name": "Strategy Inc.",
+   "stock": "0xb2000000000000000000004884b426556b92883d",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": "0xB3cE282CD188b35DA0E38D8Bc7d58e33173D202a",
+   "nav": 64.66599999,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x66DCd42E6314B287110922AE36cB2a8bdEECc153",
+     "usdc": 82307.379737,
+     "tokens": 3894.69798239,
+     "liquidity": "2187141872408",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 200,
+     "pool": "0x69711B92385D0e013BFaff013CC26E7548A874d1",
+     "usdc": 0,
+     "tokens": 1e-8,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x8b27f626ab668197000BC722A1012022CAeD10E2",
+     "usdc": 19281.661285,
+     "tokens": 1115.59894705,
+     "liquidity": "29143468360",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 500,
+     "pool": "0x5eE9A870c6c416AEad3C742D56FC31d7e51EAFe4",
+     "usdc": 0.000056,
+     "tokens": 0.00000161,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0x5237817130DFc43F176A9146D3aE1Be85cBacAFb",
+     "usdc": 0.000025,
+     "tokens": 1.4e-7,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "TKRc",
+   "name": "The Timken Company",
+   "stock": "0xB20000000000000000000049B9fC3b3c8C9402ff",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AMGNc",
+   "name": "Amgen Inc.",
+   "stock": "0xB20000000000000000000049d38a179C97E33381",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SNOWc",
+   "name": "Snowflake Inc.",
+   "stock": "0xB2000000000000000000004AcDC9A922FCfBCc7f",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x20812d6c78D972EeA8DF85319eC721DB1e67B31F",
+     "usdc": 105152.71556,
+     "tokens": 372.34174178,
+     "liquidity": "90759752",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "INTCc",
+   "name": "Intel Corporation",
+   "stock": "0xB2000000000000000000004AFF16039bA04bdFBc",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": "0xAB657C39bac0D5886250D70849e2E3E008F2EECB",
+   "nav": 54.36249999,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x3D384288fA79B51De882B06B617aB7989CcAd4f3",
+     "usdc": 106833.233547,
+     "tokens": 2125.21111225,
+     "liquidity": "4119758466346",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "AXONc",
+   "name": "Axon Enterprise, Inc.",
+   "stock": "0xb2000000000000000000004cc3E96cEb78541d33",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "VOYGc",
+   "name": "Voyager Technologies, Inc.",
+   "stock": "0xb2000000000000000000004F13a2441D3C82eE54",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "FLYc",
+   "name": "Firefly Aerospace Inc.",
+   "stock": "0xB2000000000000000000004fc7a0C25178A0D633",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AALc",
+   "name": "American Airlines Group Inc.",
+   "stock": "0xB2000000000000000000004FeB8D277Dd14b08Bb",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "RXRXc",
+   "name": "Recursion Pharmaceuticals, Inc.",
+   "stock": "0xb200000000000000000000501Ef81F911eB57656",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "DELLc",
+   "name": "Dell Technologies Inc.",
+   "stock": "0xb20000000000000000000050fE6d1Ef35B02E8fD",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BIRDc",
+   "name": "Smartbird, Inc.",
+   "stock": "0xB200000000000000000000535fE96f18204BFD96",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xd45537AC42209B16F90694525CF51007dB3d9c11",
+     "usdc": 0,
+     "tokens": 0,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xe230E94C27D616933b39702CD00d6f4A47bD91d1",
+     "usdc": 0,
+     "tokens": 0,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xF5A91A46711B06cbe1B8DdfBD37EB35Cb1D70B2b",
+     "usdc": 2.524074,
+     "tokens": 0,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "ULTAc",
+   "name": "Ulta Beauty, Inc.",
+   "stock": "0xb20000000000000000000053d000bAC95662D1e4",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NTLAc",
+   "name": "Intellia Therapeutics, Inc.",
+   "stock": "0xB20000000000000000000054a4a3659B55272125",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SBETc",
+   "name": "Sharplink, Inc.",
+   "stock": "0xb200000000000000000000559eC0BEdaacf436eA",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CLOVc",
+   "name": "Clover Health Investments, Corp.",
+   "stock": "0xb20000000000000000000055e63C4c1cDC6b7A36",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "QCOMc",
+   "name": "Qualcomm Incorporated",
+   "stock": "0xB2000000000000000000005672D78eFF30D24665",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NFLXc",
+   "name": "Netflix Inc",
+   "stock": "0xb20000000000000000000058B8c947e44011dFE6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x67Ba8dBeDC6D7f93f0F5967Aa2420715f1edC756",
+     "usdc": 141792.777924,
+     "tokens": 2213.28818893,
+     "liquidity": "13129236535660",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xD04b3D91f370Cd080cB4e809C22DB0f5F9882173",
+     "usdc": 0.266626,
+     "tokens": 0.01803793,
+     "liquidity": "380393975",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x40e8D293cA4e0ccE3221EB13A78BFF1D0d2B70a7",
+     "usdc": 58.497821,
+     "tokens": 16.01550909,
+     "liquidity": "14124709781",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "IONQc",
+   "name": "IonQ, Inc.",
+   "stock": "0xb20000000000000000000058F143099d5F79b0ec",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "FIGRc",
+   "name": "Figure Technology Solutions, Inc.",
+   "stock": "0xb2000000000000000000005A41bef59807119850",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NOKc",
+   "name": "Nokia Corporation",
+   "stock": "0xB2000000000000000000005ac674f707E357409c",
+   "decimals": 8,
+   "multiplier": 1.0019604756256093,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x37607D455d791470ab53Bb48b929730A226E166f",
+     "usdc": 50.677404,
+     "tokens": 5.56565655,
+     "liquidity": "1427014147",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xc541eAc49f32D46C1E2f88952f22215Ef0f2Db71",
+     "usdc": 0.044399,
+     "tokens": 269.07264215,
+     "liquidity": "15522",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x6953934FEB82786b294ff6e4698C6e4381E5c1B7",
+     "usdc": 77.508529,
+     "tokens": 7.04306069,
+     "liquidity": "868410",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 3000,
+     "pool": "0xd639b73f487f1E8F67f81550464667190Cf30507",
+     "usdc": 0.000172,
+     "tokens": 0.2625796,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0x3b7fBa7cd6Ff6F1689b8A3CEd89a34390037063B",
+     "usdc": 0.000067,
+     "tokens": 0.5659284,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "NDSNc",
+   "name": "Nordson Corporation",
+   "stock": "0xb2000000000000000000005B1E5aD3c6aeaBedDd",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "MNSTc",
+   "name": "Monster Beverage Corporation",
+   "stock": "0xb2000000000000000000005BCdE0a6926919FEF9",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "RBLXc",
+   "name": "Roblox Corporation",
+   "stock": "0xB2000000000000000000005bd7AE89b9E6189Bb5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 1,
+     "pool": "0xAD67Bf320E660d58281Fa1E9AD0D744A6fFb4CCe",
+     "usdc": 0.000004,
+     "tokens": 1e-7,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x70AE409e23f9549779Ad5e8f7584548201Eed697",
+     "usdc": 1.977924,
+     "tokens": 0.0774869,
+     "liquidity": "11684789",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 50,
+     "pool": "0x62F947cA5Db75f26E70CbE1791a05DFC9E44C7D2",
+     "usdc": 113.327625,
+     "tokens": 7.54417651,
+     "liquidity": "411809450",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x51642769e591Fe72275219750E0FB469adD35441",
+     "usdc": 0.013776,
+     "tokens": 0.00015722,
+     "liquidity": "6178",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x54dC3FdAeD298cA9a945771aE994f558a8f61e83",
+     "usdc": 33.865498,
+     "tokens": 4.88681164,
+     "liquidity": "1483547381",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "DNUTc",
+   "name": "Krispy Kreme, Inc.",
+   "stock": "0xB2000000000000000000005c41b0018612629072",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "YUMc",
+   "name": "YUM! Brands, Inc.",
+   "stock": "0xB2000000000000000000005C8324136dE0f4134a",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AEOc",
+   "name": "American Eagle Outfitters, Inc.",
+   "stock": "0xB2000000000000000000006064f8EC027f042294",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "YETIc",
+   "name": "YETI Holdings, Inc.",
+   "stock": "0xb200000000000000000000613C15F118DF2b189B",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "VALEc",
+   "name": "Vale S.A.",
+   "stock": "0xB20000000000000000000063376b142C0764B489",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x3661657bF106b84d473353f7f077139307367b5C",
+     "usdc": 20.450515,
+     "tokens": 1.24288998,
+     "liquidity": "354851998",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x0F48336b76ee52Fa6bb19edf5AF358529Df57574",
+     "usdc": 0.025842,
+     "tokens": 0.00055085,
+     "liquidity": "13648",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x41D45D7b57d33573792Cc374001a82afbf0e6710",
+     "usdc": 47.327567,
+     "tokens": 3.02064749,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "REGNc",
+   "name": "Regeneron Pharmaceuticals, Inc.",
+   "stock": "0xb2000000000000000000006377b3C06A3e3e9ae5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CRMc",
+   "name": "Salesforce, Inc.",
+   "stock": "0xB2000000000000000000006432a3a7991e718DBB",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PURRc",
+   "name": "Hyperliquid Strategies Inc",
+   "stock": "0xB20000000000000000000065ca0F772a5502E976",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SMCIc",
+   "name": "Super Micro Computer, Inc.",
+   "stock": "0xB20000000000000000000065F11d53A1e442bB84",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "RDDTc",
+   "name": "Reddit, Inc.",
+   "stock": "0xb20000000000000000000066242d4067724cB7A1",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x66D6065b2ff03Cf3E7424f9c3150aff8275b189D",
+     "usdc": 4.903043,
+     "tokens": 16.17571988,
+     "liquidity": "14472183",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x2C0009a907d2616740D1F5db90CA9Dfe8e3Cbc20",
+     "usdc": 0.081931,
+     "tokens": 0.01230108,
+     "liquidity": "79942",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x40FbDd107d0582763FE42d4371D059B5eb48be87",
+     "usdc": 36.746994,
+     "tokens": 0.10664542,
+     "liquidity": "206730",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "LUNRc",
+   "name": "Intuitive Machines, Inc.",
+   "stock": "0xB200000000000000000000674E1325DBdF06B309",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PZZAc",
+   "name": "Papa John’s International, Inc.",
+   "stock": "0xb20000000000000000000068987dacde1dB79Cd4",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CIFRc",
+   "name": "Cipher Digital Inc.",
+   "stock": "0xB200000000000000000000690275843B6e246286",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "FLNCc",
+   "name": "Fluence Energy, Inc.",
+   "stock": "0xB200000000000000000000695b10DD3E1B0EA070",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ELFc",
+   "name": "e.l.f. Beauty, Inc.",
+   "stock": "0xb2000000000000000000006b7f6966EE0453E251",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TERc",
+   "name": "Teradyne, Inc.",
+   "stock": "0xB2000000000000000000006BC65AF32d24870A2d",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PATHc",
+   "name": "UiPath, Inc.",
+   "stock": "0xB2000000000000000000006D02167C4864e72bD2",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "GLXYc",
+   "name": "Galaxy Digital Inc.",
+   "stock": "0xB2000000000000000000006de7888c3FffD803ac",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "HUTc",
+   "name": "Hut 8 Corp.",
+   "stock": "0xb2000000000000000000006Ee1C139a723872e09",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "HOODc",
+   "name": "Robinhood Markets, Inc.",
+   "stock": "0xb2000000000000000000006F944897540579D3f2",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x25B45fF27bd03dAfa0C0bf458762FFD0911fA9de",
+     "usdc": 121501.813918,
+     "tokens": 2009.3279382,
+     "liquidity": "7414579996439",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0x100AdA2b807efbB10dd3B28Aa75689eD07F60D71",
+     "usdc": 8098.160058,
+     "tokens": 80.91022907,
+     "liquidity": "99530159847",
+     "out5": "7028133",
+     "out500": "698714226"
+    }
+   ]
+  },
+  {
+   "symbol": "CBRSc",
+   "name": "Cerebras Systems Inc.",
+   "stock": "0xb200000000000000000000720133EeDF525f93E2",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x13F6980268F1c629416be0218DEAE018B8d0ceA4",
+     "usdc": 28.623336,
+     "tokens": 0.45749595,
+     "liquidity": "217431421",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 50,
+     "pool": "0x329F3d79E7e9343FA7e1Fa7ef9BC22B6F5c9287f",
+     "usdc": 0.000022,
+     "tokens": 2.9e-7,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "AIc",
+   "name": "C3.ai, Inc.",
+   "stock": "0xb20000000000000000000072B5C2B2D18Ee8A2a5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BALLc",
+   "name": "Ball Corporation",
+   "stock": "0xb200000000000000000000747BFfA52Fe2C2510B",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ZSc",
+   "name": "Zscaler, Inc.",
+   "stock": "0xB20000000000000000000076A288B15B61Ec78F6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "GMEc",
+   "name": "GameStop Corp.",
+   "stock": "0xb2000000000000000000007790ed6E48e06eD935",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xe1199A8B3cC490e2538AdBD24c4853f78Cbcaa07",
+     "usdc": 105007.693574,
+     "tokens": 4139.84619878,
+     "liquidity": "5478250154912",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xbBe3491582DD226bB35C6bC14AfB825941390f45",
+     "usdc": 0.649903,
+     "tokens": 20.01777956,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x3E36246fD9F897B108bE0ECA0ce88df817367E79",
+     "usdc": 4.768561,
+     "tokens": 0.16554108,
+     "liquidity": "709108",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "BIIBc",
+   "name": "Biogen Inc.",
+   "stock": "0xB20000000000000000000077bbd6469ecFE8c0b4",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "IBRXc",
+   "name": "ImmunityBio, Inc.",
+   "stock": "0xB20000000000000000000077D13D6c79B6C11c5A",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NVDAc",
+   "name": "NVIDIA Corporation",
+   "stock": "0xb20000000000000000000078ee7ce2fE4908108C",
+   "decimals": 8,
+   "multiplier": 1.0005379395763694,
+   "feed": "0x04689a41629776563E6822F76f2e57D148d28513",
+   "nav": 126.33332315,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 1,
+     "pool": "0x14251C616cC0Dbba04436c3fBEd901779EFeCB8f",
+     "usdc": 0.000273,
+     "tokens": 0.00000235,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xF668e21993f0ACd7ab00BB1cFbAeD0df28A3C8EC",
+     "usdc": 142988.316926,
+     "tokens": 31285.76647426,
+     "liquidity": "25202652564985",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 50,
+     "pool": "0xCf7a059fc3609fBec819132d6ABFbc6D142777FB",
+     "usdc": 0.000013,
+     "tokens": 2.1e-7,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0x5e7BB104d84c7CB9B682AaC2F3d509f5F406809A",
+     "param": 10,
+     "pool": "0xE90123Cd45e3ef8Ef3CC621Cc9be2100c8A89F8c",
+     "usdc": 0.000024,
+     "tokens": 3.7e-7,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x6ad159BB312153Ec89AB0D7b13775A2766F0EAB7",
+     "usdc": 0.000003,
+     "tokens": 2e-8,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 200,
+     "pool": "0x204B5342c46A7E1BE3988E60aCB2b7aaCa2e40AB",
+     "usdc": 0.000543,
+     "tokens": 0.00000517,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x853F5f1B92b16714Fe6CDA67CAad0856B83C7ab9",
+     "usdc": 17935.746656,
+     "tokens": 1755.96033374,
+     "liquidity": "768024281",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 100,
+     "pool": "0xAC6AF12677222dc351c3F0B6B0b73c82dc90c656",
+     "usdc": 0.000009,
+     "tokens": 1.1e-7,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 500,
+     "pool": "0xD3085c0C2605CEf89F02A742AcDfAc95DcA79BcD",
+     "usdc": 0.002512,
+     "tokens": 0.00000622,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 3000,
+     "pool": "0x60661b315553EB81872deEA9a66d567Cf0CCd33B",
+     "usdc": 8657.375114,
+     "tokens": 490.12788683,
+     "liquidity": "182453777322",
+     "out5": "3939076",
+     "out500": "392964397"
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0x9778AAd868418FF6c996294Ce62c9Ed2B96896D1",
+     "usdc": 0.000098,
+     "tokens": 6e-7,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "VSTc",
+   "name": "Vistra Corp.",
+   "stock": "0xB20000000000000000000079DC24fe2FBD09110f",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xc93f7aF9bD8966B5DDF1a4267A5b3b14a302C5F7",
+     "usdc": 0,
+     "tokens": 0,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "UPSTc",
+   "name": "Upstart Holdings, Inc.",
+   "stock": "0xB2000000000000000000007A8a3Ab2d3b319036D",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ENPHc",
+   "name": "Enphase Energy, Inc.",
+   "stock": "0xB2000000000000000000007a90b2D9Ed101035A8",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SPCXc",
+   "name": "Space Exploration Technologies Corp.",
+   "stock": "0xb2000000000000000000007b9fcbd005511aCBd5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": "0x6A634B235903C4ad6376892180d6fF8612e3Fa68",
+   "nav": 138.04035,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x880dB7Dda4407D99508574E680d067D1164B3cFE",
+     "usdc": 489730.119586,
+     "tokens": 4081.93035742,
+     "liquidity": "10478231386623",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x0bf58fe0FAc935Ac69595c19B12Ba0d75E3F8c0E",
+     "usdc": 13736.114672,
+     "tokens": 820.9162372,
+     "liquidity": "22594316831",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 500,
+     "pool": "0x668B2702A77D6fd83f5DF3a41437463A8eA5CF7f",
+     "usdc": 0.000491,
+     "tokens": 1e-8,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 3000,
+     "pool": "0xE08e2EDA9ce04009274Cf6E6543F9A234Bd910D2",
+     "usdc": 9.439541,
+     "tokens": 0.0315049,
+     "liquidity": "214758487",
+     "out5": "2756868",
+     "out500": "2756868"
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0x127a12FC0953ab2ab89558c67Ba6D597D7140431",
+     "usdc": 22547.907699,
+     "tokens": 45.73275846,
+     "liquidity": "57998345230",
+     "out5": "3565726",
+     "out500": "354009256"
+    }
+   ]
+  },
+  {
+   "symbol": "APLDc",
+   "name": "Applied Digital Corporation",
+   "stock": "0xb2000000000000000000007Cbdf8fa3861E51721",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PLTRc",
+   "name": "Palantir Technologies Inc.",
+   "stock": "0xb2000000000000000000007d16372840dF4dAbbe",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xA0473ceD0cd1bfB857e3E04B5FA4b6aF18C5e44d",
+     "usdc": 120285.56202,
+     "tokens": 1188.08485257,
+     "liquidity": "635181599406",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x7a45AD56cf6fbd600C9C3a4A71765825B24Be492",
+     "usdc": 0.000015,
+     "tokens": 1.5e-7,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x650cc267AA248191978013d5Ae421e5Dc2A6e242",
+     "usdc": 4515.609336,
+     "tokens": 23.65091761,
+     "liquidity": "304206",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0x3F466d9dBc030E76Cbf927D48d8551aE25C916A6",
+     "usdc": 0.000012,
+     "tokens": 5e-8,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "EATc",
+   "name": "Brinker International, Inc.",
+   "stock": "0xB200000000000000000000808E9CCA9ED8e4Da61",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CIENc",
+   "name": "Ciena Corporation",
+   "stock": "0xB2000000000000000000008258e8647CEa5F4A19",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NOWc",
+   "name": "ServiceNow, Inc.",
+   "stock": "0xB20000000000000000000082Cd2C7801305808Df",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xe2935CD42271a31afDeDAEebc1e491214202E6b0",
+     "usdc": 106471.389305,
+     "tokens": 1339.97184234,
+     "liquidity": "21479864884",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "ONc",
+   "name": "ON Semiconductor Corporation",
+   "stock": "0xB20000000000000000000085367ee92c15B5F613",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "MDBc",
+   "name": "MongoDB, Inc.",
+   "stock": "0xB20000000000000000000086ffFb23cBfbb1F1D8",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "UAAc",
+   "name": "Under Armour, Inc.",
+   "stock": "0xb200000000000000000000879A74C76C73a27d71",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "WWc",
+   "name": "WW International, Inc.",
+   "stock": "0xb20000000000000000000089221e238277d52515",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AFRMc",
+   "name": "Affirm Holdings, Inc.",
+   "stock": "0xb200000000000000000000896d4cF2f1866d9bCe",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "Wc",
+   "name": "Wayfair Inc.",
+   "stock": "0xb20000000000000000000089BC72C3E637a02AdB",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ACHRc",
+   "name": "Archer Aviation Inc.",
+   "stock": "0xb2000000000000000000008a494D531D88cF55d6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TTDc",
+   "name": "The Trade Desk, Inc.",
+   "stock": "0xB2000000000000000000008baF7bb82e4C37743f",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "METAc",
+   "name": "Meta Platforms Inc.",
+   "stock": "0xb2000000000000000000008bC8786B856E61707C",
+   "decimals": 8,
+   "multiplier": 1.0003137922895982,
+   "feed": "0x6526aE6797A76123638b863AeE4dD27Ba4E4b27D",
+   "nav": 646.61333863,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xd072410fa13D242e1d53721Bcf7AF02e3455DC96",
+     "usdc": 442656.45485,
+     "tokens": 1012.40499209,
+     "liquidity": "7996236398619",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xEAF57753BC382E0324a1D43F72E7027705a2273E",
+     "usdc": 16417.574227,
+     "tokens": 115.11939301,
+     "liquidity": "77842419402",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 100,
+     "pool": "0xe3B613E025f5BECcD64AC800CF87998bD461CC5F",
+     "usdc": 0.000001,
+     "tokens": 0,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 3000,
+     "pool": "0x583919ec1975a1238C50e1940911894ee6912476",
+     "usdc": 3617.229528,
+     "tokens": 4.27464325,
+     "liquidity": "51975985067",
+     "out5": "770468",
+     "out500": "76758351"
+    }
+   ]
+  },
+  {
+   "symbol": "GLWc",
+   "name": "Corning Incorporated",
+   "stock": "0xB2000000000000000000008C06c1B3E7590ac982",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NVOc",
+   "name": "Novo Nordisk A/S",
+   "stock": "0xb2000000000000000000008D5328e9208773dC58",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x96807fB4f728cb28d92287bAb0DE16E6053E9451",
+     "usdc": 7.08939,
+     "tokens": 0.19049435,
+     "liquidity": "385567249",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 50,
+     "pool": "0x560f3eE3F9D36f44aB0910174cD92590DE3f210A",
+     "usdc": 0.000001,
+     "tokens": 0,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 100,
+     "pool": "0x20c41910665D5B6985e93Cd3D050cd147D312460",
+     "usdc": 0.000002,
+     "tokens": 3e-8,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xc1ba39D668F14Eee2462CA5877402e4a7c4d1f34",
+     "usdc": 0.027065,
+     "tokens": 0.00024971,
+     "liquidity": "8091",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x1160E2E589A32F830FccfD0ff559C17183ee36bc",
+     "usdc": 58.015481,
+     "tokens": 0.83171103,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "WOLFc",
+   "name": "Wolfspeed, Inc.",
+   "stock": "0xB2000000000000000000008Df9Bc22Db1d7dA2a5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PMc",
+   "name": "Philip Morris International Inc.",
+   "stock": "0xB2000000000000000000008FC2A8C23cf5937b66",
+   "decimals": 8,
+   "multiplier": 1.558821201905387,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x39699cbB97EE8d5789Cdf7B685eCc86e111ea9C6",
+     "usdc": 6.01155,
+     "tokens": 0.00137639,
+     "liquidity": "909457",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x88274b1e6cadE876082537fC158ceba48338219f",
+     "usdc": 0.000178,
+     "tokens": 0.00000374,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x904800b9BeBAb0B2934640F68b9A3113fE29e938",
+     "usdc": 2.498617,
+     "tokens": 0.00018353,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "WDCc",
+   "name": "Western Digital Corporation",
+   "stock": "0xb2000000000000000000008fde21a1F5c69FeC0b",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x8468bFD8A3c5bB04C44dabF3329D7902F340B12b",
+     "usdc": 105010.783065,
+     "tokens": 350.50474183,
+     "liquidity": "642356487",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "Uc",
+   "name": "Unity Software Inc.",
+   "stock": "0xB200000000000000000000902F48CBa1f39149F7",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "JNJc",
+   "name": "Johnson & Johnson",
+   "stock": "0xb20000000000000000000090658e3f9b29E2f5C2",
+   "decimals": 8,
+   "multiplier": 1.0032393118804348,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "OKLOc",
+   "name": "Oklo Inc.",
+   "stock": "0xB2000000000000000000009188EDFd2FCc8cc81e",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PTONc",
+   "name": "Peloton Interactive, Inc.",
+   "stock": "0xB2000000000000000000009272A491812842Aa84",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x3F6cadd2f4Ad1c193C367830781ca9E58886a004",
+     "usdc": 1.406092,
+     "tokens": 0.24105641,
+     "liquidity": "5819612",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xEE92b832044F82c1734794163E6A4Bd34364F60a",
+     "usdc": 0.000358,
+     "tokens": 0.00000273,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x10B3775429169386728a44bb5BC9e2458c75A72a",
+     "usdc": 2.710254,
+     "tokens": 0.00930811,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "SRPTc",
+   "name": "Sarepta Therapeutics, Inc.",
+   "stock": "0xB200000000000000000000964b7F3f335d7e70B5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SMRc",
+   "name": "NuScale Power Corporation",
+   "stock": "0xb200000000000000000000978546Fe604b8dcbC6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "VKTXc",
+   "name": "Viking Therapeutics, Inc.",
+   "stock": "0xb200000000000000000000979eF4Dd6A001b58b1",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "INTUc",
+   "name": "Intuit Inc.",
+   "stock": "0xb200000000000000000000989432cD85947EE845",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "LULUc",
+   "name": "lululemon athletica inc.",
+   "stock": "0xB200000000000000000000989dc22D3656717734",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "HPQc",
+   "name": "HP Inc.",
+   "stock": "0xB2000000000000000000009a3602cF5d020afA98",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AMATc",
+   "name": "Applied Materials, Inc.",
+   "stock": "0xb2000000000000000000009C1A6794874DdAb197",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PRc",
+   "name": "Permian Resources Corporation",
+   "stock": "0xB200000000000000000000a0390525880C1ac72B",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "COMPc",
+   "name": "Compass, Inc.",
+   "stock": "0xB200000000000000000000A1d16a625A68F38811",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SONYc",
+   "name": "Sony Group Corporation",
+   "stock": "0xb200000000000000000000a26326a922FFA87f6C",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xdB753B8271Be0D43468DB23E8c158a231eda8294",
+     "usdc": 16.694909,
+     "tokens": 1.30556423,
+     "liquidity": "7276013443",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x26Dd2AC81eA9a212afC84848893EdC21c5A76FDC",
+     "usdc": 27.277081,
+     "tokens": 0.91097664,
+     "liquidity": "1141249398",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x82077fBAE3613c06E05A9dd4f75e1686bf1Ec20b",
+     "usdc": 67.157166,
+     "tokens": 1.53832211,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "MARAc",
+   "name": "MARA Holdings, Inc.",
+   "stock": "0xB200000000000000000000a310e034E09186Fb2d",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CHWYc",
+   "name": "Chewy, Inc.",
+   "stock": "0xb200000000000000000000A5E12a1842DfcDb118",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "DUOLc",
+   "name": "Duolingo, Inc.",
+   "stock": "0xb200000000000000000000A613D12dEAfBBb1Db7",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x57828A9a1700d7aAeeB817E8bF3346ce7799AbC1",
+     "usdc": 5.713163,
+     "tokens": 0.03230061,
+     "liquidity": "4136095",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x169995aDcF6FE3d5C2FdA949c1dFEbA29f41e106",
+     "usdc": 0.000641,
+     "tokens": 0.00000695,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xCd6caba6Dbc490f2A4CCdB33836030E1600F46c0",
+     "usdc": 4.205817,
+     "tokens": 0.00821321,
+     "liquidity": "139982971",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "KODKc",
+   "name": "Eastman Kodak Company",
+   "stock": "0xb200000000000000000000a63E35E673e3776B88",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "KRMNc",
+   "name": "Karman Holdings Inc.",
+   "stock": "0xB200000000000000000000A70e43DfF7aCC203B0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "COHRc",
+   "name": "Coherent Corp.",
+   "stock": "0xB200000000000000000000A8C925F62e6D194715",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x61F2123880FA27f29cD747DB10Ad38DD25B55ce2",
+     "usdc": 0,
+     "tokens": 0,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "MSFTc",
+   "name": "Microsoft Corporation",
+   "stock": "0xB200000000000000000000Ab99cFa739E253872B",
+   "decimals": 8,
+   "multiplier": 1.001392837859284,
+   "feed": "0xeB10A6c9aa7E537aEd766C08c35Dae35B321b18c",
+   "nav": 444.12523403,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x2740C0faAb738F6e346e545fDE02aEF9B1A01ee7",
+     "usdc": 13551.479624,
+     "tokens": 342.96036028,
+     "liquidity": "3276175078358",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x7103eB3c9590d1281f7dc03b2A9EE27C39dF5D54",
+     "usdc": 6341.604804,
+     "tokens": 16.84289111,
+     "liquidity": "2601527384",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0xD73cBeCC0F62C7C1704332ED119514d6d84DC607",
+     "usdc": 2348.136135,
+     "tokens": 16.22747346,
+     "liquidity": "14087366479",
+     "out5": "1107546",
+     "out500": "109933045"
+    }
+   ]
+  },
+  {
+   "symbol": "GILDc",
+   "name": "Gilead Sciences, Inc.",
+   "stock": "0xb200000000000000000000AcccFe56da68b19a0D",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "FSLRc",
+   "name": "First Solar, Inc.",
+   "stock": "0xb200000000000000000000b096f2f6021Ac39617",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ASTSc",
+   "name": "AST SpaceMobile, Inc.",
+   "stock": "0xB200000000000000000000B1a29cF17A1819288a",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xe501c69Fa9254fde5d49596bC836ed0a11E53438",
+     "usdc": 5.158324,
+     "tokens": 0.26850786,
+     "liquidity": "23022881",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xD10042824199f7B04a764e11659eC810618970e8",
+     "usdc": 0.000454,
+     "tokens": 0.00002985,
+     "liquidity": "13090062",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x32E1a7f7721bE09440526E28a0bB825bcD0415C4",
+     "usdc": 1.827707,
+     "tokens": 0.16934488,
+     "liquidity": "520485",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "RUNc",
+   "name": "Sunrun Inc.",
+   "stock": "0xb200000000000000000000b1b9200405Fb52A8cF",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "VRTc",
+   "name": "Vertiv Holdings Co",
+   "stock": "0xB200000000000000000000b2E8dBA585B1ffB158",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "INFQc",
+   "name": "Infleqtion, Inc.",
+   "stock": "0xb200000000000000000000b387255897C96fA9B1",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SGc",
+   "name": "Sweetgreen, Inc.",
+   "stock": "0xB200000000000000000000b57f99Acec3A7490D0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "WOOFc",
+   "name": "Petco Health and Wellness Company, Inc.",
+   "stock": "0xB200000000000000000000b5e07d13B2D68D60Dd",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "VRTXc",
+   "name": "Vertex Pharmaceuticals Incorporated",
+   "stock": "0xb200000000000000000000B92922f6d0c592a456",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "GAPc",
+   "name": "The Gap, Inc.",
+   "stock": "0xb200000000000000000000bBA79A25EdfD4B66c0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "RIOTc",
+   "name": "Riot Platforms, Inc.",
+   "stock": "0xb200000000000000000000bd0C7627b663c581A6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "QSc",
+   "name": "QuantumScape Corporation",
+   "stock": "0xb200000000000000000000bD938fa95e3E20c5A1",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "DASHc",
+   "name": "DoorDash, Inc.",
+   "stock": "0xb200000000000000000000bf391678bf2e38CedB",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CLFc",
+   "name": "Cleveland-Cliffs Inc.",
+   "stock": "0xb200000000000000000000bf75A42183508f2614",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "RGTIc",
+   "name": "Rigetti Computing, Inc.",
+   "stock": "0xb200000000000000000000C22fFF2785Bb27b39A",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AAPLc",
+   "name": "Apple Inc.",
+   "stock": "0xb200000000000000000000C2e324d24d7eEcd1fb",
+   "decimals": 8,
+   "multiplier": 1.0005003893019802,
+   "feed": "0x787f13dEa48Db0897CbCDD985de77809D837F988",
+   "nav": 343.32295921,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xF5FCB9CDAFcE67d50AfEf298F88E709d2B946BA6",
+     "usdc": 75589.245444,
+     "tokens": 639.40377924,
+     "liquidity": "15799466585034",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 200,
+     "pool": "0x8FeaCB3AAC9499bA4F53aa16e9CD38c36C57765E",
+     "usdc": 6.555561,
+     "tokens": 0.00017817,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xA3b1E3f9747065e2073722Ff4c9027d3eA4994F0",
+     "usdc": 44324.739782,
+     "tokens": 31.64646713,
+     "liquidity": "94827110632",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 100,
+     "pool": "0x41CC7D3162989a25701CEacd3c7104483b2298aE",
+     "usdc": 0.000001,
+     "tokens": 7e-8,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 3000,
+     "pool": "0x97F35d1E92795327614BE000cd18cba1Be2c1931",
+     "usdc": 7487.175016,
+     "tokens": 40.64461431,
+     "liquidity": "288456400124",
+     "out5": "1451044",
+     "out500": "144970596"
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0x7cB5eB63cef446168EB29f892e5759789B29bFD4",
+     "usdc": 0.000039,
+     "tokens": 6.9e-7,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "ADIc",
+   "name": "Analog Devices, Inc.",
+   "stock": "0xB200000000000000000000c33e458d1f892A7917",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "UNHc",
+   "name": "UnitedHealth Group Incorporated",
+   "stock": "0xb200000000000000000000c367d37d07150182A2",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BUDc",
+   "name": "Anheuser-Busch InBev SA/NV",
+   "stock": "0xB200000000000000000000c36ce081Dd09e86cA2",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xD9CA199152cCbE421b56414e30becC80baF5269E",
+     "usdc": 37.240445,
+     "tokens": 0.14625944,
+     "liquidity": "298107156",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x5ee52963d3d33196a47Fad722ABB897E0FA395d9",
+     "usdc": 0.026875,
+     "tokens": 0.00018068,
+     "liquidity": "5682",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x8Db1D11064499eE14Da9867e1422e1A13d30D078",
+     "usdc": 35.533302,
+     "tokens": 0.24695228,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "SBUXc",
+   "name": "Starbucks Corporation",
+   "stock": "0xb200000000000000000000C3dE197eAC6faA1e64",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NVAXc",
+   "name": "Novavax Inc",
+   "stock": "0xB200000000000000000000C597c476FCf9Aed3a8",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xB5b4f0faed7081eE9CE265AD01645942d2Fc881B",
+     "usdc": 1.17894,
+     "tokens": 0.65158773,
+     "liquidity": "4226410",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x52eF114e784d30dBA40285f499084D33B67d320c",
+     "usdc": 0.000408,
+     "tokens": 0.00000519,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x707d263E69CF72fE570aaB3E497440dd21eDC4ac",
+     "usdc": 1.565415,
+     "tokens": 0.19926328,
+     "liquidity": "895617",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "PLUGc",
+   "name": "Plug Power Inc.",
+   "stock": "0xB200000000000000000000C6dbAe193C95C4E056",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TGTc",
+   "name": "Target Corporation",
+   "stock": "0xb200000000000000000000c715439d0CC5A8c67d",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PDDc",
+   "name": "PDD Holdings Inc.",
+   "stock": "0xB200000000000000000000c8A7223510467D8563",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x39449c01De2D20aE6c3165142306d3b1F962Ba60",
+     "usdc": 129.662714,
+     "tokens": 0.22323464,
+     "liquidity": "487200528",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x84608BE6d655ee05032303FE7f0D6F3A51c2CF51",
+     "usdc": 0.027686,
+     "tokens": 0.00019114,
+     "liquidity": "5651",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xD5ab4e868aD6455143F8F8EC6D5C51A018935627",
+     "usdc": 79.527886,
+     "tokens": 0.58653131,
+     "liquidity": "12662590183",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "QUBTc",
+   "name": "Quantum Computing Inc.",
+   "stock": "0xb200000000000000000000CA425ab42e07C35bC3",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xFEC155cD70C04bc64623c12a6daAa05cd01b840d",
+     "usdc": 124.775726,
+     "tokens": 23.02617912,
+     "liquidity": "7010414520",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xe42Cbc27fBe686340DA23dF13195dB0E410Ee935",
+     "usdc": 0.000234,
+     "tokens": 0.00000223,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x688096fEa5031BCb0367160872c0243b554Cd861",
+     "usdc": 1.697445,
+     "tokens": 0.35109315,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "BILIc",
+   "name": "Bilibili Inc.",
+   "stock": "0xb200000000000000000000ca7C6D1438e7245eb6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xceF2299c18FB988b88Ec9346C5422Ce0a027FD71",
+     "usdc": 8.521822,
+     "tokens": 1.14348944,
+     "liquidity": "321819306",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x32A3cE6C3a8D6c24C4A51A5cF2869410CbF4D637",
+     "usdc": 0.028459,
+     "tokens": 0.00252367,
+     "liquidity": "12697",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xfB9bdB41f412A49d68C0eD7C1EFFC2418593CAC4",
+     "usdc": 61.871865,
+     "tokens": 4.07490999,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "UBERc",
+   "name": "Uber Technologies, Inc.",
+   "stock": "0xb200000000000000000000cAE20cb1446462e24c",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x10658504d00D3D65610c0FD72a81B6926109117A",
+     "usdc": 105145.601884,
+     "tokens": 1728.45723706,
+     "liquidity": "186601361",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "PLc",
+   "name": "Planet Labs PBC",
+   "stock": "0xB200000000000000000000cB6B2f4e33f0471556",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "RDWc",
+   "name": "Redwire Corporation",
+   "stock": "0xB200000000000000000000cd7dFaef0423F1f103",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AMCc",
+   "name": "AMC Entertainment Holdings, Inc.",
+   "stock": "0xB200000000000000000000CD7e6b8042cb7c2BB5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "Fc",
+   "name": "Ford Motor Company",
+   "stock": "0xB200000000000000000000CE4f8fC7ba5cA0359b",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AAOIc",
+   "name": "Applied Optoelectronics Inc",
+   "stock": "0xb200000000000000000000cf36D05963A3E2205c",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xfb35D41801893197b5A4d477D0Bf6737D2AD6106",
+     "usdc": 105059.450603,
+     "tokens": 3040.46977799,
+     "liquidity": "2196831047",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "AURc",
+   "name": "Aurora Innovation, Inc.",
+   "stock": "0xb200000000000000000000cF62D7125cC77D2F96",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TEMc",
+   "name": "Tempus AI, Inc.",
+   "stock": "0xb200000000000000000000d033253ABB1104107b",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BIDUc",
+   "name": "Baidu, Inc.",
+   "stock": "0xb200000000000000000000d2b7D9aeE52F6C6BEf",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x4ECCE586FB11078c810c32FB2Cd0555fB7b5F8b4",
+     "usdc": 39.054531,
+     "tokens": 0.15976046,
+     "liquidity": "206334944",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xD47b8F13ffC3198148B138D3f07CC89C92042950",
+     "usdc": 0.029668,
+     "tokens": 0.00034749,
+     "liquidity": "5457",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x6707a3524360C50d7ef8B6849A3Bb4Ed16dfc58d",
+     "usdc": 49.164313,
+     "tokens": 0.49332594,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "MCDc",
+   "name": "McDonald's Corporation",
+   "stock": "0xb200000000000000000000d2f4cf2f7DEBB244BB",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x743f16eE460aB7401321e7F35c3FD187Eff7d711",
+     "usdc": 110357.641626,
+     "tokens": 392.61803608,
+     "liquidity": "1857017023875",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "LUVc",
+   "name": "Southwest Airlines Company",
+   "stock": "0xb200000000000000000000d5c0393796E92FCAB0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "LIc",
+   "name": "Li Auto Inc.",
+   "stock": "0xb200000000000000000000D61eFD9F54A23ef9eB",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x606586b722AB48e2E1f81363De4A46d4113E7B5b",
+     "usdc": 21.234165,
+     "tokens": 0.44570935,
+     "liquidity": "348134109",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xD71b2D9cB3532477Df77AE26e780963CCe784a0c",
+     "usdc": 0.098344,
+     "tokens": 0.00057156,
+     "liquidity": "14727",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xE769C06dE929eE2cE8988c7BbF768eefD6C6e7c5",
+     "usdc": 32.626052,
+     "tokens": 2.56571875,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "HPEc",
+   "name": "Hewlett Packard Enterprise Company",
+   "stock": "0xB200000000000000000000d8aEccF70906AB125d",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AMZNc",
+   "name": "Amazon.com Inc.",
+   "stock": "0xb200000000000000000000d9192b6B456483C2E8",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": "0x06A8E4b3aBB3B7543d8396FB2B763d22820cB295",
+   "nav": 249.512525,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x532e0F46d1e528507FC9454d5847C231f23bDDf6",
+     "usdc": 428055.417498,
+     "tokens": 4483.29134249,
+     "liquidity": "24483479532782",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x22Cf9B71933caC55b69f7cD9C6beB45A6Dde5c76",
+     "usdc": 0.005259,
+     "tokens": 0.00546981,
+     "liquidity": "8644965117",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xd03Bc8C7F2FAedCe2aac81bF0444AEA08Ea06E9b",
+     "usdc": 13586.670991,
+     "tokens": 53.18034569,
+     "liquidity": "6677127436",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 3000,
+     "pool": "0xeC50990e07792BeB4038DB9F4342a2ed2883B2B9",
+     "usdc": 0.000028,
+     "tokens": 2.7e-7,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0x7F030e5fD657795C0937a3e8af2929Fd90DA91C7",
+     "usdc": 6007.292114,
+     "tokens": 29.3489308,
+     "liquidity": "51587837823",
+     "out5": "1963836",
+     "out500": "195215607"
+    }
+   ]
+  },
+  {
+   "symbol": "SAPc",
+   "name": "SAP SE",
+   "stock": "0xb200000000000000000000da6F64c306234127E0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xCf177760210200E34EC3860299c24E7770E7A49a",
+     "usdc": 18.481125,
+     "tokens": 0.13849416,
+     "liquidity": "483117480",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x21313A06B7f8ed38D8bC1fb8Be2fBD847634A6ec",
+     "usdc": 10.047199,
+     "tokens": 0.17323782,
+     "liquidity": "225513939",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x5F85D0A6cF143284a9efE4c35116D109b73054f0",
+     "usdc": 37.582293,
+     "tokens": 0.16118201,
+     "liquidity": "119203462",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "CEGc",
+   "name": "Constellation Energy Corporation",
+   "stock": "0xb200000000000000000000Da9874B62B55e791b5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "KLACc",
+   "name": "KLA Corporation",
+   "stock": "0xB200000000000000000000DBa9e310296C1066C0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "GTLBc",
+   "name": "GitLab Inc.",
+   "stock": "0xb200000000000000000000df14B76C292A32982d",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TAPc",
+   "name": "Molson Coors Beverage Company",
+   "stock": "0xb200000000000000000000e0B9460c97F38f412F",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PUMPc",
+   "name": "ProPetro Holding Corp.",
+   "stock": "0xB200000000000000000000E1b0b17fD671771813",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "MRNAc",
+   "name": "Moderna, Inc.",
+   "stock": "0xB200000000000000000000e215e9B76ecBA02468",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x4ae3780242F43ef63C471Fb8c2E9D30ec5fd5821",
+     "usdc": 117346.727266,
+     "tokens": 509.89591638,
+     "liquidity": "1991836809436",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x4506545bFaf122F4A035af51C462125900951179",
+     "usdc": 0.000413,
+     "tokens": 0.00000365,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x48Ce615C4fCa451BbE07DE395896307A04c97bC9",
+     "usdc": 4.209333,
+     "tokens": 0.01172278,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "ZBRAc",
+   "name": "Zebra Technologies Corporation",
+   "stock": "0xb200000000000000000000e2C4CB0F18B68Cc776",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BACc",
+   "name": "Bank of America Corporation",
+   "stock": "0xB200000000000000000000E3e784CDF88Df2959d",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CMGc",
+   "name": "Chipotle Mexican Grill, Inc.",
+   "stock": "0xB200000000000000000000E4A60215E10D6D8c2b",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "RTXc",
+   "name": "RTX Corporation",
+   "stock": "0xB200000000000000000000e6Eb8A05D09d73DAD5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ANETc",
+   "name": "Arista Networks, Inc.",
+   "stock": "0xB200000000000000000000E71D4E45D1421251cb",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "WRDc",
+   "name": "WeRide Inc.",
+   "stock": "0xb200000000000000000000e88EFe88D8aDE3f0dA",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xd26b3ddd97B3A2726f895eD11A0450F865bC9Aa6",
+     "usdc": 40.643658,
+     "tokens": 27.16260872,
+     "liquidity": "7808504009",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xbc440AFf9A79cCed69d5B21c7B71e60BD0278EFB",
+     "usdc": 0.040278,
+     "tokens": 0.00106296,
+     "liquidity": "22786",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xc7e365dDAd8837369e035838841a9f5569840455",
+     "usdc": 36.843358,
+     "tokens": 6.76423448,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "RKLBc",
+   "name": "Rocket Lab Corporation",
+   "stock": "0xb200000000000000000000e8E50CBbb9a3861a3C",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xBd22Fe454E744DeD505EAb1beb291A7457b383Ba",
+     "usdc": 5.927498,
+     "tokens": 0.25897822,
+     "liquidity": "278590727",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "BMNRc",
+   "name": "BitMine Immersion Technologies, Inc.",
+   "stock": "0xB200000000000000000000eA2df44A307CaB279C",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xFDd2Ae1D7e30F66a68597C3D658521F333D80e1b",
+     "usdc": 0.391782,
+     "tokens": 0.04034798,
+     "liquidity": "1248360",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "MRVLc",
+   "name": "Marvell Technology, Inc.",
+   "stock": "0xB200000000000000000000eC3c4c7395Cc609813",
+   "decimals": 8,
+   "multiplier": 1.0000018650482796,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x611ab290422d534D9595b01e648911fefA963137",
+     "usdc": 110668.2307,
+     "tokens": 779.27177364,
+     "liquidity": "111078913448",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xDFbE5887d9CCc48a4B491D0DF6D0fB5b2235F0cC",
+     "usdc": 0.000497,
+     "tokens": 0.0000059,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xCc9078dad779656cE0174aC5B8BA466bE80b598a",
+     "usdc": 2.808225,
+     "tokens": 1.50711645,
+     "liquidity": "197522",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "COPc",
+   "name": "ConocoPhillips",
+   "stock": "0xB200000000000000000000eC622942B76a2d3b21",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "LITEc",
+   "name": "Lumentum Holdings Inc",
+   "stock": "0xB200000000000000000000eDA6C2c6F11E0F838f",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x16B8228cD097865d8F5A534B95e42e17D84551b0",
+     "usdc": 104815.372276,
+     "tokens": 193.90344871,
+     "liquidity": "1446350525809",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "FIZZc",
+   "name": "National Beverage Corp.",
+   "stock": "0xB200000000000000000000ee6fD7De967ea1A0DC",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CRWVc",
+   "name": "CoreWeave, Inc.",
+   "stock": "0xB200000000000000000000F111184A74720787E6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x4D942B4239e0894E5a80ca2b3944e3467F4Ee464",
+     "usdc": 104916.810401,
+     "tokens": 2356.956656,
+     "liquidity": "2839068780927",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "LLYc",
+   "name": "Eli Lilly & Co",
+   "stock": "0xB200000000000000000000f1a0F91e34892E4718",
+   "decimals": 8,
+   "multiplier": 1.0006685752240911,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x2b7ee4623ec6AfbC1e587b2668c0ED8F3ff44949",
+     "usdc": 110190.949668,
+     "tokens": 81.93454789,
+     "liquidity": "41137208583",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x92B8c276cc7f9C7FE7Bd5D8180BCe26Ea8ded53A",
+     "usdc": 0.364782,
+     "tokens": 0.0021967,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x41bd4E64e15AC4Df8Ca7634B1705A7f044D9C639",
+     "usdc": 110.977291,
+     "tokens": 0.0803565,
+     "liquidity": "102010",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0x7785f63cddbd3Ace1458643561bf99beb4902dB8",
+     "usdc": 548.777988,
+     "tokens": 0.43235044,
+     "liquidity": "4463142801",
+     "out5": "357825",
+     "out500": "34734174"
+    }
+   ]
+  },
+  {
+   "symbol": "CAKEc",
+   "name": "Cheesecake Factory Inc",
+   "stock": "0xb200000000000000000000f215E4C890CFb7176B",
+   "decimals": 8,
+   "multiplier": 1.001716356027849,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xFE71091EAC447767C959972D4fD068c8Ddf78AdC",
+     "usdc": 1.527584,
+     "tokens": 0.00470354,
+     "liquidity": "847538",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x2ADcc65bc9FF2821777E39F9146490035b5DD3b1",
+     "usdc": 0.000741,
+     "tokens": 0.00000767,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xbc2894c5cdcD3709eC1f2d9DbCfdc3C92Ba875d0",
+     "usdc": 0.871676,
+     "tokens": 0.00205944,
+     "liquidity": "1793",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "HSAIc",
+   "name": "Hesai Group",
+   "stock": "0xb200000000000000000000f3049F4aa834b23b64",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x1A915356DACAaC1252fB63c4193b2DD1e5F136f6",
+     "usdc": 25.303385,
+     "tokens": 0.96871215,
+     "liquidity": "305245672",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xDc8D2C31de17bf4dF00C05E4E132BCEA22F24c3b",
+     "usdc": 0.048711,
+     "tokens": 0.00058436,
+     "liquidity": "12654",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xcceBF4b71faD11f0f4156760E580B3140288e95b",
+     "usdc": 46.738089,
+     "tokens": 3.14899557,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "GEc",
+   "name": "General Electric Company",
+   "stock": "0xb200000000000000000000F5049c6a6F3a47348d",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "INFYc",
+   "name": "Infosys Limited",
+   "stock": "0xb200000000000000000000F6b0417af5F52341FC",
+   "decimals": 8,
+   "multiplier": 1.0216429909252833,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x60D2616466d555E86d561054c5625a3a2965C4EB",
+     "usdc": 26.491638,
+     "tokens": 0.74471201,
+     "liquidity": "358639586",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x356cC16Fe38A6ad0eB25e655759dD963F8D674BF",
+     "usdc": 3.244196,
+     "tokens": 0.0015273,
+     "liquidity": "15238",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x5040c73e6C047B07Dd583a0Aa67A48918C6307eC",
+     "usdc": 53.115883,
+     "tokens": 3.45170427,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "TTWOc",
+   "name": "Take-Two Interactive Software, Inc.",
+   "stock": "0xB200000000000000000000f720C26062Bc3067Da",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x18907cAE5a9c7b45F85c5d2e1F7508C27c134f83",
+     "usdc": 115605.791347,
+     "tokens": 560.7918902,
+     "liquidity": "13581435786810",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0xAdeCCF7f97380f24c0590EA78aE6717c7DF29fc8",
+     "usdc": 0.002831,
+     "tokens": 0.00000203,
+     "liquidity": "11715275",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xB61A76509fA69FaC5b6269c34cFFc1BBD2e71E91",
+     "usdc": 4.760739,
+     "tokens": 0.01434394,
+     "liquidity": "243184",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0x16029E9CbB52A971fAd6Ab7F6C0A939e9E5A5a09",
+     "usdc": 4249.081081,
+     "tokens": 35.26794901,
+     "liquidity": "97632436662",
+     "out5": "2183231",
+     "out500": "217675034"
+    }
+   ]
+  },
+  {
+   "symbol": "CLSKc",
+   "name": "CleanSpark, Inc.",
+   "stock": "0xB200000000000000000000fa63cFFF5c794dbB95",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "HYMCc",
+   "name": "Hycroft Mining Holding Corporation",
+   "stock": "0xb200000000000000000000fbC17101E786511A5E",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AVGOc",
+   "name": "Broadcom Inc.",
+   "stock": "0xB200000000000000000000Fc737aeA6196aB5a4c",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x086A1447D0851F0aeA9D09D6c547fEC8E97be413",
+     "usdc": 107593.304674,
+     "tokens": 333.67765349,
+     "liquidity": "81017597605",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x1f4a5e3112AE53cA2864c89d5C0AEf85282b4C62",
+     "usdc": 0.059949,
+     "tokens": 0.00020221,
+     "liquidity": "10594393",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0xBd4Dece7A36BF778f4B6bde86a39fCB7A72dEcAe",
+     "usdc": 6.015612,
+     "tokens": 2.72039407,
+     "liquidity": "83132956",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "EMRc",
+   "name": "Emerson Electric Co.",
+   "stock": "0xB200000000000000000000FCD9C2A4Ee4A2B5481",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BAc",
+   "name": "The Boeing Company",
+   "stock": "0xB200000000000000000000Fd10D35a781efB5C2F",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "MUc",
+   "name": "Micron Technology Inc.",
+   "stock": "0xb200000000000000000000Fd2f87532B90095211",
+   "decimals": 8,
+   "multiplier": 1.0001006811764792,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 1,
+     "pool": "0xe688bE902E2b2bd6a5189c2CCFc12c8C9548164B",
+     "usdc": 0.000414,
+     "tokens": 0.00000161,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x41e21950362B1014bC629252ecFFF8fcA5F1646C",
+     "usdc": 171975.808246,
+     "tokens": 473.99402823,
+     "liquidity": "1150124636467",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 1,
+     "pool": "0x9538748459610919B728FB6a1133D7ebE9A40540",
+     "usdc": 0.000016,
+     "tokens": 1.3e-7,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "slipstream",
+     "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+     "param": 10,
+     "pool": "0x17e1bEB2cD65493Da73ed4BbbC7BEcAAa0F91C73",
+     "usdc": 8053.568166,
+     "tokens": 105.90461918,
+     "liquidity": "236054",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 3000,
+     "pool": "0x74a5d4857d1266fD472C15bc58E70C52Bbb22139",
+     "usdc": 0.000002,
+     "tokens": 2e-8,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    },
+    {
+     "venue": "uniswap-v3",
+     "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+     "param": 10000,
+     "pool": "0x8fAc72F692B6fA8ebc54806563883fB3265130aA",
+     "usdc": 2893.747643,
+     "tokens": 1.80449417,
+     "liquidity": "11276851219",
+     "out5": "681931",
+     "out500": "67071029"
+    }
+   ]
+  },
+  {
+   "symbol": "VVVc",
+   "name": "Valvoline Inc",
+   "stock": "0xb200000000000000000000FEC679b39992F67627",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CVNAc",
+   "name": "Carvana Co.",
+   "stock": "0xb200000000000000000000Ffb10718f880A48274",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "KOc",
+   "name": "The Coca-Cola Company",
+   "stock": "0xb200000000000000000000ffef181DB6dC5ed6A3",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x59C7a81E752fCa11b89E29Fa98E56A6f2eAD5fb3",
+     "usdc": 107152.426505,
+     "tokens": 1140.00407709,
+     "liquidity": "2855057967373",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "ABNBc",
+   "name": "Airbnb, Inc.",
+   "stock": "0xb200000000000000000000045beafafBE0Dc7664",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "DOCNc",
+   "name": "DigitalOcean Holdings, Inc.",
+   "stock": "0xB20000000000000000000005bEFA57b9B871E737",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "COHUc",
+   "name": "Cohu, Inc.",
+   "stock": "0xb20000000000000000000007b4Fcc48E2d70dCc6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BJc",
+   "name": "BJ's Wholesale Club Holdings, Inc.",
+   "stock": "0xB200000000000000000000082f7FEA8F2eE8f438",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "MIRc",
+   "name": "Mirion Technologies, Inc.",
+   "stock": "0xb20000000000000000000009614107be6f562BA8",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TRONc",
+   "name": "Tron Inc.",
+   "stock": "0xb2000000000000000000000A22ac22D031B657DA",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "DISc",
+   "name": "The Walt Disney Company",
+   "stock": "0xb2000000000000000000000bD75bF439A38bF7DF",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x574879c22bF20E08049cE9C6e2C1cD14C23cF37c",
+     "usdc": 1.000001,
+     "tokens": 0,
+     "liquidity": "949806",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "SEZLc",
+   "name": "Sezzle Inc.",
+   "stock": "0xb2000000000000000000000C1F8aCD3c4496a762",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SLSc",
+   "name": "SELLAS Life Sciences Group, Inc.",
+   "stock": "0xB2000000000000000000000C431e2a7c0CE7Ea31",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SHAZc",
+   "name": "SharonAI Holdings Inc.",
+   "stock": "0xB2000000000000000000000D9947c759429e7fE5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "MNKDc",
+   "name": "MannKind Corporation",
+   "stock": "0xB2000000000000000000000Da4a3Bd919C4C4408",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SMTCc",
+   "name": "Semtech Corporation",
+   "stock": "0xB2000000000000000000000DcE8Fb127AdA8c4b0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NUVBc",
+   "name": "Nuvation Bio Inc.",
+   "stock": "0xB2000000000000000000000dE6A780902Db4eC09",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ZMc",
+   "name": "Zoom Communications, Inc.",
+   "stock": "0xB2000000000000000000000E63b7B0b6BC5B9213",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "INBXc",
+   "name": "Inhibrx Biosciences, Inc.",
+   "stock": "0xb2000000000000000000000EE7e0F15C17cfeaA7",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ABSIc",
+   "name": "Absci Corporation",
+   "stock": "0xb20000000000000000000010718397ACA876A20a",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "XXIc",
+   "name": "Twenty One Capital, Inc.",
+   "stock": "0xB200000000000000000000115bf2283265FB04Db",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ALNTc",
+   "name": "Allient Inc.",
+   "stock": "0xB20000000000000000000011EEA811eAEdb29156",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "LYVc",
+   "name": "Live Nation Entertainment, Inc.",
+   "stock": "0xb2000000000000000000001347ccD9e83d5Bf3e0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CSCOc",
+   "name": "Cisco Systems, Inc.",
+   "stock": "0xb20000000000000000000015776Ea82655C4F034",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SGMTc",
+   "name": "Sagimet Biosciences Inc.",
+   "stock": "0xb200000000000000000000159dec51624452ddAe",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AEHRc",
+   "name": "Aehr Test Systems",
+   "stock": "0xb2000000000000000000001775Bd17f2289DE527",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "OMERc",
+   "name": "Omeros Corporation",
+   "stock": "0xb200000000000000000000178D4c37485ea47eF6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "IONSc",
+   "name": "Ionis Pharmaceuticals, Inc.",
+   "stock": "0xB2000000000000000000001997390508A5617d47",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SERVc",
+   "name": "Serve Robotics Inc.",
+   "stock": "0xB2000000000000000000001A114de6d32433F3C0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "DHRc",
+   "name": "Danaher Corporation",
+   "stock": "0xB2000000000000000000001bcF0441201d513Fa5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "MVISc",
+   "name": "MicroVision, Inc.",
+   "stock": "0xB2000000000000000000001BCf8E5022d7f61919",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CHPTc",
+   "name": "ChargePoint Holdings, Inc.",
+   "stock": "0xB2000000000000000000001cA01a48688eC7D3CC",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ZVRAc",
+   "name": "Zevra Therapeutics, Inc.",
+   "stock": "0xb2000000000000000000001d39F29001E6c42fdf",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PINSc",
+   "name": "Pinterest, Inc.",
+   "stock": "0xB2000000000000000000001dFD8c413Ecd6EC630",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "FWDIc",
+   "name": "Forward Industries, Inc.",
+   "stock": "0xB2000000000000000000001e838D4bEb66cf8FB7",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TWLOc",
+   "name": "Twilio Inc.",
+   "stock": "0xB2000000000000000000001Efb895a436EF861c6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TNDMc",
+   "name": "Tandem Diabetes Care, Inc.",
+   "stock": "0xB2000000000000000000001F6B9c31e43560a924",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SOCc",
+   "name": "Sable Offshore Corp.",
+   "stock": "0xb2000000000000000000001fAb744De0b829EeD1",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "RRc",
+   "name": "Richtech Robotics Inc.",
+   "stock": "0xB20000000000000000000020790305A981E88a67",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "REALc",
+   "name": "The RealReal, Inc.",
+   "stock": "0xb200000000000000000000211a2ED33FAD95B0B3",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "MRCYc",
+   "name": "Mercury Systems, Inc.",
+   "stock": "0xb2000000000000000000002367B60cad6aad1575",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "DTEc",
+   "name": "DTE Energy Company",
+   "stock": "0xB200000000000000000000238d18CEEdc0d8fFb5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CGNXc",
+   "name": "Cognex Corporation",
+   "stock": "0xB2000000000000000000002451aF655AE942308D",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "HUBSc",
+   "name": "HubSpot, Inc.",
+   "stock": "0xB2000000000000000000002505CADf02C8a515ED",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "GTc",
+   "name": "The Goodyear Tire & Rubber Company",
+   "stock": "0xb200000000000000000000264d3A9dea68aA6631",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "FMCc",
+   "name": "FMC Corporation",
+   "stock": "0xB2000000000000000000002756093a39E13E08c6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "WINGc",
+   "name": "Wingstop Inc.",
+   "stock": "0xB200000000000000000000281C973bf2555dD94B",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "UCTTc",
+   "name": "Ultra Clean Holdings, Inc.",
+   "stock": "0xB200000000000000000000285Cb300d7e27dA1eE",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "OPNWc",
+   "name": "OpenWorld, Inc.",
+   "stock": "0xb2000000000000000000002a3E91E59fFc3CeD94",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "VSTMc",
+   "name": "Verastem, Inc.",
+   "stock": "0xb2000000000000000000002aF8913bDeef12eE0A",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SIDUc",
+   "name": "Sidus Space, Inc.",
+   "stock": "0xb2000000000000000000002B9AC07a0544688079",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ASSTc",
+   "name": "Strive, Inc.",
+   "stock": "0xb2000000000000000000002Cd78D7C981e97c330",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "IMMXc",
+   "name": "Immix Biopharma, Inc.",
+   "stock": "0xB2000000000000000000002dD78499a8d966BedE",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TRIPc",
+   "name": "Tripadvisor, Inc.",
+   "stock": "0xb2000000000000000000002f12AfA8f583b6CE85",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "OPADc",
+   "name": "Offerpad Solutions Inc.",
+   "stock": "0xB2000000000000000000003086b1355bd43e25Da",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "VCc",
+   "name": "Visteon Corporation",
+   "stock": "0xb20000000000000000000030945cB9c538D0B326",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "WUc",
+   "name": "The Western Union Company",
+   "stock": "0xb20000000000000000000033be01089Cf02a2025",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ANABc",
+   "name": "AnaptysBio, Inc.",
+   "stock": "0xB20000000000000000000033C413E9C60Ca72224",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "WAYc",
+   "name": "Waystar Holding Corp.",
+   "stock": "0xB2000000000000000000003496C04Fcfee6997E0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PRMEc",
+   "name": "Prime Medicine, Inc.",
+   "stock": "0xb200000000000000000000351bd76098B359ADa8",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CRMDc",
+   "name": "CorMedix Inc.",
+   "stock": "0xb200000000000000000000386f243773D48a4Be7",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CPNGc",
+   "name": "Coupang, Inc.",
+   "stock": "0xB20000000000000000000038e9982fE875b7E066",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TGTXc",
+   "name": "TG Therapeutics, Inc.",
+   "stock": "0xb2000000000000000000003A67b9f116f25513d6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NRGVc",
+   "name": "Energy Vault Holdings, Inc.",
+   "stock": "0xB2000000000000000000003ac3D02891f0FC785e",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "UMACc",
+   "name": "Unusual Machines, Inc.",
+   "stock": "0xb2000000000000000000003aE0817C304acBB1DE",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CVXc",
+   "name": "Chevron Corporation",
+   "stock": "0xB2000000000000000000003bf350E420c13e431a",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x01FdfDddd59A0EDed43326dFb1A0f8Dd2eA7180A",
+     "usdc": 0,
+     "tokens": 0,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "WRBYc",
+   "name": "Warby Parker Inc.",
+   "stock": "0xb2000000000000000000003c2DF8C09102157d48",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "HRBc",
+   "name": "H&R Block, Inc.",
+   "stock": "0xB2000000000000000000003C5564b8161680C86D",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "YOUc",
+   "name": "CLEAR Secure, Inc.",
+   "stock": "0xb2000000000000000000003cdB2c0F94e4EBf605",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ILMNc",
+   "name": "Illumina, Inc.",
+   "stock": "0xB2000000000000000000003D1693A46B844F5e56",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "FIGSc",
+   "name": "FIGS, Inc.",
+   "stock": "0xB2000000000000000000003EbE6a3A1Df07DB619",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "UIc",
+   "name": "Ubiquiti Inc.",
+   "stock": "0xb2000000000000000000003fC6f17C8B775bcA78",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "VIRc",
+   "name": "Vir Biotechnology, Inc.",
+   "stock": "0xb2000000000000000000004092621cfc02e8A521",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BFLYc",
+   "name": "Butterfly Network, Inc.",
+   "stock": "0xB200000000000000000000410E01834928d10349",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "QUITc",
+   "name": "Achieve Life Sciences, Inc.",
+   "stock": "0xb200000000000000000000426663e7212288FA97",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "WDAYc",
+   "name": "Workday, Inc.",
+   "stock": "0xB200000000000000000000439057aBbEbD3164E6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "OSCRc",
+   "name": "Oscar Health, Inc.",
+   "stock": "0xb20000000000000000000044a262A1D7CA6ABFBe",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "GRPNc",
+   "name": "Groupon, Inc.",
+   "stock": "0xB2000000000000000000004637e5A787885C720D",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "HROWc",
+   "name": "Harrow, Inc.",
+   "stock": "0xb200000000000000000000469f676008E89bC8EC",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ANNXc",
+   "name": "Annexon, Inc.",
+   "stock": "0xB200000000000000000000473F033036350312Da",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SYMc",
+   "name": "Symbotic Inc.",
+   "stock": "0xb20000000000000000000047984EcaE84db5fcF9",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "HALOc",
+   "name": "Halozyme Therapeutics, Inc.",
+   "stock": "0xB20000000000000000000047a6EDD44359F79A9e",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ROOTc",
+   "name": "Root, Inc.",
+   "stock": "0xB2000000000000000000004AA2B559CA0a0bbF5D",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "XNCRc",
+   "name": "Xencor, Inc.",
+   "stock": "0xb2000000000000000000004bfc005c86Bb282E68",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BLNKc",
+   "name": "Blink Charging Co.",
+   "stock": "0xB2000000000000000000004EC7c19212979672F9",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "VPGc",
+   "name": "Vishay Precision Group, Inc.",
+   "stock": "0xb20000000000000000000051B531471096C5CAf6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NUTXc",
+   "name": "Nutex Health Inc.",
+   "stock": "0xb200000000000000000000539D7f7f8a135f3a0c",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "Vc",
+   "name": "Visa Inc.",
+   "stock": "0xB20000000000000000000054b11Fd279a4f7D4EF",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xF38a7A2d5A05C111417146bC090Ed0Ff8f3c7F4b",
+     "usdc": 0,
+     "tokens": 0,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "GAMEc",
+   "name": "GameSquare Holdings, Inc.",
+   "stock": "0xb2000000000000000000005550e8506124236271",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "KOPNc",
+   "name": "Kopin Corporation",
+   "stock": "0xB200000000000000000000584316B78ae62565Fd",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CADLc",
+   "name": "Candel Therapeutics, Inc.",
+   "stock": "0xb200000000000000000000593460934fEC1b43Dc",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "RGENc",
+   "name": "Repligen Corporation",
+   "stock": "0xB2000000000000000000005A70Ea01741AD171eD",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SNDXc",
+   "name": "Syndax Pharmaceuticals, Inc.",
+   "stock": "0xB2000000000000000000005B8CEcE4a5F9306bb4",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SHAKc",
+   "name": "Shake Shack Inc.",
+   "stock": "0xb2000000000000000000005C16DD6f675BF8Ceb7",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BILLc",
+   "name": "BILL Holdings, Inc.",
+   "stock": "0xb2000000000000000000005d391f5778C856A625",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NNc",
+   "name": "NextNav Inc.",
+   "stock": "0xB2000000000000000000005D6Afb89705Cd203eA",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CATc",
+   "name": "Caterpillar Inc.",
+   "stock": "0xB2000000000000000000005de7f2E0AcA219c070",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SAILc",
+   "name": "SailPoint, Inc.",
+   "stock": "0xb2000000000000000000005f70980A7864dA6FA6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "RXTc",
+   "name": "Rackspace Technology, Inc.",
+   "stock": "0xb200000000000000000000604233eC314D321265",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PRAXc",
+   "name": "Praxis Precision Medicines, Inc.",
+   "stock": "0xb20000000000000000000060b0B6e14c9BBd1939",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "VICRc",
+   "name": "Vicor Corporation",
+   "stock": "0xB20000000000000000000062f12d594eC5f0d9dF",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "WHRc",
+   "name": "Whirlpool Corporation",
+   "stock": "0xb2000000000000000000006448A906E8942850fa",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "YELPc",
+   "name": "Yelp Inc.",
+   "stock": "0xB2000000000000000000006454926Ad8576DC50e",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BXc",
+   "name": "Blackstone Inc.",
+   "stock": "0xB200000000000000000000645c1Ec509E4261682",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0xcCe7AA61e7AC446aE4DB52f36Ee54b01dD60192D",
+     "usdc": 0,
+     "tokens": 0,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "JBLUc",
+   "name": "JetBlue Airways Corporation",
+   "stock": "0xB20000000000000000000064832d0d2d38E2F4fc",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "XOMc",
+   "name": "ExxonMobil Holdings Corporation",
+   "stock": "0xb20000000000000000000065F7d0D6aac5fD4Bfd",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BCRXc",
+   "name": "BioCryst Pharmaceuticals, Inc.",
+   "stock": "0xb200000000000000000000675818e8a4AcA737B0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "XYZc",
+   "name": "Block, Inc.",
+   "stock": "0xB20000000000000000000067C8C151f24E1c9924",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NNEc",
+   "name": "NANO Nuclear Energy Inc.",
+   "stock": "0xB20000000000000000000069d694d397b9388dAC",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "KURAc",
+   "name": "Kura Oncology, Inc.",
+   "stock": "0xB2000000000000000000006B1E307720e41eA08C",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ZBIOc",
+   "name": "Zenas BioPharma, Inc.",
+   "stock": "0xb2000000000000000000006c1C35e679F48aF867",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PEPc",
+   "name": "PepsiCo, Inc.",
+   "stock": "0xB2000000000000000000006d1bC7Faa266Eb099D",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CLDXc",
+   "name": "Celldex Therapeutics, Inc.",
+   "stock": "0xB2000000000000000000006e57824DaFb1b66f21",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "YSSc",
+   "name": "York Space Systems Inc",
+   "stock": "0xB2000000000000000000006EFB1cC2586965aE78",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NKEc",
+   "name": "NIKE, Inc.",
+   "stock": "0xB20000000000000000000071F6c75C5892b09Beb",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TTMIc",
+   "name": "TTM Technologies, Inc.",
+   "stock": "0xB2000000000000000000007292D3D91c6b559058",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "EBAYc",
+   "name": "eBay Inc.",
+   "stock": "0xB2000000000000000000007578836b0Ff7780EB4",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PCTc",
+   "name": "PureCycle Technologies, Inc.",
+   "stock": "0xB200000000000000000000796c05DD2536C7f91c",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "IRWDc",
+   "name": "Ironwood Pharmaceuticals, Inc.",
+   "stock": "0xb2000000000000000000007B4Cae7584CdAE2eE9",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AMPXc",
+   "name": "Amprius Technologies, Inc.",
+   "stock": "0xB2000000000000000000007c7088757Cb3703648",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "LXRXc",
+   "name": "Lexicon Pharmaceuticals, Inc.",
+   "stock": "0xB2000000000000000000007C9127667922FD7982",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NEXTc",
+   "name": "NextDecade Corporation",
+   "stock": "0xb2000000000000000000007c92881e458338B34d",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AVTXc",
+   "name": "Avalo Therapeutics, Inc.",
+   "stock": "0xB2000000000000000000007cB36dD99e733e56c6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "GSATc",
+   "name": "Globalstar, Inc.",
+   "stock": "0xb2000000000000000000007E032680bAd472032f",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CORTc",
+   "name": "Corcept Therapeutics Incorporated",
+   "stock": "0xB2000000000000000000007EcCD52cEda8960c32",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BYNDc",
+   "name": "Beyond Meat, Inc.",
+   "stock": "0xB200000000000000000000801830b13b8E493423",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "RHc",
+   "name": "RH",
+   "stock": "0xB20000000000000000000080bAE0f654B5cC762C",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "LCIDc",
+   "name": "Lucid Group, Inc.",
+   "stock": "0xB20000000000000000000081050Ac3d4395Df527",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "IOTc",
+   "name": "Samsara Inc.",
+   "stock": "0xB200000000000000000000828945c9970fe196b3",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "DXCc",
+   "name": "DXC Technology Company",
+   "stock": "0xb2000000000000000000008292436d44743BFd96",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "GERNc",
+   "name": "Geron Corporation",
+   "stock": "0xB2000000000000000000008310362a22b2F33304",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "COLLc",
+   "name": "Collegium Pharmaceutical, Inc.",
+   "stock": "0xB200000000000000000000837A87D5b129bf756e",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "DRIc",
+   "name": "Darden Restaurants, Inc.",
+   "stock": "0xB2000000000000000000008451dB06977dEF7b3A",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "DKSc",
+   "name": "DICK'S Sporting Goods, Inc.",
+   "stock": "0xB2000000000000000000008463bf2557B483AbF9",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BZFDc",
+   "name": "BuzzFeed, Inc.",
+   "stock": "0xB20000000000000000000084B031036E4dc7515B",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "OCULc",
+   "name": "Ocular Therapeutix, Inc.",
+   "stock": "0xB20000000000000000000085C5CA3Cb8C1C14a4e",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PLAYc",
+   "name": "Dave & Buster’s Entertainment, Inc.",
+   "stock": "0xB20000000000000000000087d144F2C70cd1A5F6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BBAIc",
+   "name": "BigBear.ai Holdings, Inc.",
+   "stock": "0xb200000000000000000000898eD394469DB1845C",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "WMTc",
+   "name": "Walmart Inc.",
+   "stock": "0xb2000000000000000000008a7508619c717A7106",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x706CEB50cA070dF00463498bD2748d580AB5A0B4",
+     "usdc": 1.000001,
+     "tokens": 0,
+     "liquidity": "899879",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "AVEXc",
+   "name": "AEVEX Corp",
+   "stock": "0xB2000000000000000000008ac730EE94bDd662d3",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PANWc",
+   "name": "Palo Alto Networks, Inc.",
+   "stock": "0xb2000000000000000000008b934a18e189efe90f",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "FOURc",
+   "name": "Shift4 Payments, Inc.",
+   "stock": "0xB2000000000000000000008C02BE39ba2CbdA822",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BNCc",
+   "name": "BNB Standard Corporation",
+   "stock": "0xb2000000000000000000008c1bAD82Fa061F818a",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "Sc",
+   "name": "SentinelOne, Inc.",
+   "stock": "0xb2000000000000000000008CaE79B36e9269Eb86",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NRGc",
+   "name": "NRG Energy, Inc.",
+   "stock": "0xb2000000000000000000008cE554342C043602a4",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "MDGLc",
+   "name": "Madrigal Pharmaceuticals, Inc.",
+   "stock": "0xB2000000000000000000008D426f3543BaBeE7bB",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "UPSc",
+   "name": "United Parcel Service, Inc.",
+   "stock": "0xb2000000000000000000008D84C0d360848dBbdE",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CELCc",
+   "name": "Celcuity Inc.",
+   "stock": "0xb2000000000000000000008f7ee7D4321CEcF830",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BBWIc",
+   "name": "Bath & Body Works, Inc.",
+   "stock": "0xb200000000000000000000935d115e89010E4e0C",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "USDEc",
+   "name": "StablecoinX Inc.",
+   "stock": "0xB2000000000000000000009426B660396eBCf343",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CACIc",
+   "name": "CACI International Inc",
+   "stock": "0xB200000000000000000000945159687D4C2d43D0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "FPSc",
+   "name": "Forgent Power Solutions, Inc.",
+   "stock": "0xb20000000000000000000095528Fb26aC48Bda96",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ACIc",
+   "name": "Albertsons Companies, Inc.",
+   "stock": "0xB200000000000000000000964eeD57D188766e55",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "RIGLc",
+   "name": "Rigel Pharmaceuticals, Inc.",
+   "stock": "0xB200000000000000000000966Cbe5b99Be9b981a",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SVRAc",
+   "name": "Savara Inc.",
+   "stock": "0xb20000000000000000000096a4B561977B9Cf205",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "OLLIc",
+   "name": "Ollie's Bargain Outlet Holdings, Inc.",
+   "stock": "0xB20000000000000000000097CA7d4003399C67E6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "RMBSc",
+   "name": "Rambus Inc.",
+   "stock": "0xb2000000000000000000009A011B0f3d531e045A",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ARQTc",
+   "name": "Arcutis Biotherapeutics, Inc.",
+   "stock": "0xB2000000000000000000009a939D1e9e1b909251",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ALLc",
+   "name": "The Allstate Corporation",
+   "stock": "0xb2000000000000000000009B05748Ece723cc6A6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NKTRc",
+   "name": "Nektar Therapeutics",
+   "stock": "0xb2000000000000000000009B6D9e39d1667cabE1",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "DAVEc",
+   "name": "Dave Inc.",
+   "stock": "0xb2000000000000000000009BBA9A926f19cfF8e7",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "GEMIc",
+   "name": "Gemini Space Station, Inc.",
+   "stock": "0xB2000000000000000000009C52748e1D1Cbd5fd6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AXPc",
+   "name": "American Express Company",
+   "stock": "0xb2000000000000000000009CFe164A21cB5a11C5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "IBMc",
+   "name": "International Business Machines Corporation",
+   "stock": "0xb2000000000000000000009DB9ea88c3583B1EC8",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PSc",
+   "name": "Pershing Square Inc.",
+   "stock": "0xb200000000000000000000A071d80FA5B480c448",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CRWDc",
+   "name": "CrowdStrike Holdings, Inc.",
+   "stock": "0xb200000000000000000000A0dE75786C9f8fC58c",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x579DDB21ae2aCE4D0694b7FCB64491a585815959",
+     "usdc": 0,
+     "tokens": 0,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "TWSTc",
+   "name": "Twist Bioscience Corporation",
+   "stock": "0xB200000000000000000000A15628dCEA6934EDE0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SKYDc",
+   "name": "Skydance Corporation",
+   "stock": "0xB200000000000000000000a21B5ae62fEA392B73",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "INCYc",
+   "name": "Incyte Corporation",
+   "stock": "0xb200000000000000000000A2fda6767891924F2d",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "GHc",
+   "name": "Guardant Health, Inc.",
+   "stock": "0xb200000000000000000000a38C42528965929536",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "EXELc",
+   "name": "Exelixis, Inc.",
+   "stock": "0xB200000000000000000000a396b64e3df80d5f0f",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TDOCc",
+   "name": "Teladoc Health, Inc.",
+   "stock": "0xB200000000000000000000A49b5EED0c1CF792BA",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AXTIc",
+   "name": "AXT Inc",
+   "stock": "0xb200000000000000000000A640Ec8C1de0EFb484",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": [
+    {
+     "venue": "slipstream",
+     "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+     "param": 10,
+     "pool": "0x4837dB33b205cD6f3d2C7564925233942B311BeA",
+     "usdc": 0,
+     "tokens": 0,
+     "liquidity": "0",
+     "out5": null,
+     "out500": null
+    }
+   ]
+  },
+  {
+   "symbol": "RCATc",
+   "name": "Red Cat Holdings, Inc.",
+   "stock": "0xB200000000000000000000a67C3271F0584F6C1D",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "GSc",
+   "name": "The Goldman Sachs Group, Inc.",
+   "stock": "0xB200000000000000000000a82a0C88DD258eD141",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "KMBc",
+   "name": "Kimberly-Clark Corporation",
+   "stock": "0xB200000000000000000000A8F1c97d05a15e89e2",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "KDc",
+   "name": "Kyndryl Holdings, Inc.",
+   "stock": "0xB200000000000000000000A8fff5B07C6c45a5d2",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "VSXYc",
+   "name": "Victoria's Secret & Co.",
+   "stock": "0xB200000000000000000000a9dabFD3F0c5f21304",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TMDXc",
+   "name": "TransMedics Group, Inc.",
+   "stock": "0xb200000000000000000000AA0aA80F99c33081E1",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ADSKc",
+   "name": "Autodesk, Inc.",
+   "stock": "0xb200000000000000000000aA6470078CC929CF50",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "HONc",
+   "name": "Honeywell International Inc.",
+   "stock": "0xB200000000000000000000aB665a0775E19F0Dc5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SPHRc",
+   "name": "Sphere Entertainment Co.",
+   "stock": "0xb200000000000000000000aBaDF9B1FDb845DB73",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PCVXc",
+   "name": "Vaxcyte, Inc.",
+   "stock": "0xB200000000000000000000AC0B2Fac555D4BF264",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "EVERc",
+   "name": "EverQuote, Inc.",
+   "stock": "0xb200000000000000000000ad4Ca95Ce451578243",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "HDc",
+   "name": "The Home Depot, Inc.",
+   "stock": "0xB200000000000000000000b11c7e7295fE11fBa7",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "OWLc",
+   "name": "Blue Owl Capital Inc.",
+   "stock": "0xb200000000000000000000b1E11478cdd89Ef7B2",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "JACKc",
+   "name": "Jack in the Box Inc.",
+   "stock": "0xb200000000000000000000B44f193b3fFdF17037",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AAPc",
+   "name": "Advance Auto Parts, Inc.",
+   "stock": "0xB200000000000000000000B576d2d93De1e93c8e",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PHATc",
+   "name": "Phathom Pharmaceuticals, Inc.",
+   "stock": "0xB200000000000000000000b5D38f253f432Df018",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "RBRKc",
+   "name": "Rubrik, Inc.",
+   "stock": "0xb200000000000000000000B6354bC256DbCD93a8",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "DECKc",
+   "name": "Deckers Outdoor Corporation",
+   "stock": "0xb200000000000000000000B85ffF48d4a26C3145",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TKOc",
+   "name": "TKO Group Holdings, Inc.",
+   "stock": "0xB200000000000000000000b8f841940325DB6B2c",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "LWLGc",
+   "name": "Lightwave Logic, Inc.",
+   "stock": "0xb200000000000000000000Ba4309E1E35bc09F54",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ETSYc",
+   "name": "Etsy, Inc.",
+   "stock": "0xB200000000000000000000Ba75b2046AAD1C0a13",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ENVXc",
+   "name": "Enovix Corporation",
+   "stock": "0xB200000000000000000000BBc68170Eb0b049E42",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SANAc",
+   "name": "Sana Biotechnology, Inc.",
+   "stock": "0xb200000000000000000000Bc043Cf5053540A588",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BKSYc",
+   "name": "BlackSky Technology Inc.",
+   "stock": "0xB200000000000000000000bC4d895DF1eEeD1d06",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TRAXc",
+   "name": "First Tracks Biotherapeutics, Inc.",
+   "stock": "0xb200000000000000000000BD0Af43E19c4F94A77",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ACMRc",
+   "name": "ACM Research, Inc.",
+   "stock": "0xB200000000000000000000Bd0EA991Ec5B5A8A03",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "IPGPc",
+   "name": "IPG Photonics Corporation",
+   "stock": "0xB200000000000000000000bD3B33215F594C3864",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SMMTc",
+   "name": "Summit Therapeutics Inc.",
+   "stock": "0xb200000000000000000000Bd5C201c8b3030EfC2",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NCNOc",
+   "name": "nCino, Inc.",
+   "stock": "0xB200000000000000000000BE12213c22Be20Bd15",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "IRONc",
+   "name": "Disc Medicine, Inc.",
+   "stock": "0xb200000000000000000000bfeaBea0524c94AF03",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PGc",
+   "name": "The Procter & Gamble Company",
+   "stock": "0xb200000000000000000000c25611C4BdA138d298",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "LOVEc",
+   "name": "The Lovesac Company",
+   "stock": "0xb200000000000000000000C3e498043bb44E8CbF",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NOCc",
+   "name": "Northrop Grumman Corporation",
+   "stock": "0xb200000000000000000000C5B17C065e5378d2A5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "GLUEc",
+   "name": "Monte Rosa Therapeutics, Inc.",
+   "stock": "0xb200000000000000000000c5C66837C8cEbF2Dfe",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AXSMc",
+   "name": "Axsome Therapeutics, Inc.",
+   "stock": "0xb200000000000000000000c6a2d6413925fC136f",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "WGSc",
+   "name": "GeneDx Holdings Corp.",
+   "stock": "0xB200000000000000000000c6F4B26Bd2BE77F18D",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "INODc",
+   "name": "Innodata Inc.",
+   "stock": "0xB200000000000000000000c72eF08AAE0A18AAcF",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TDCc",
+   "name": "Teradata Corporation",
+   "stock": "0xb200000000000000000000C7AE77BA53222f80B0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "MEDc",
+   "name": "Medifast, Inc.",
+   "stock": "0xb200000000000000000000C7d6120C543159aC73",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "DNAc",
+   "name": "Ginkgo Bioworks Holdings, Inc.",
+   "stock": "0xB200000000000000000000CC17EEa8c9495E1499",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TNGXc",
+   "name": "Tango Therapeutics, Inc.",
+   "stock": "0xb200000000000000000000cD740c7A29AfAe38a4",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "UALc",
+   "name": "United Airlines Holdings, Inc.",
+   "stock": "0xb200000000000000000000Cdbf3E786FF34DBE51",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "TOSTc",
+   "name": "Toast, Inc.",
+   "stock": "0xB200000000000000000000cF2593D5FFC13Bd817",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CRVSc",
+   "name": "Corvus Pharmaceuticals, Inc.",
+   "stock": "0xB200000000000000000000Cf9b4854BEb312e351",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "RLAYc",
+   "name": "Relay Therapeutics, Inc.",
+   "stock": "0xb200000000000000000000cFc4750e6EDbA676e2",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AVAVc",
+   "name": "AeroVironment, Inc.",
+   "stock": "0xb200000000000000000000D0d00a5e1f2D2eb61A",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SWKSc",
+   "name": "Skyworks Solutions, Inc.",
+   "stock": "0xB200000000000000000000d154b5666b2d1e5A02",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ADMAc",
+   "name": "ADMA Biologics, Inc.",
+   "stock": "0xB200000000000000000000d227F83fe318931fc7",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "HEc",
+   "name": "Hawaiian Electric Industries, Inc.",
+   "stock": "0xb200000000000000000000D2a1ee1F57Be718E71",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "WTIc",
+   "name": "W&T Offshore, Inc.",
+   "stock": "0xb200000000000000000000d2f94f19Aa759f4690",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "QDELc",
+   "name": "QuidelOrtho Corporation",
+   "stock": "0xB200000000000000000000D4D6980d75a55A8a66",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ABTc",
+   "name": "Abbott Laboratories",
+   "stock": "0xb200000000000000000000D6351D2Eb7ED29bf0b",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SPCEc",
+   "name": "Virgin Galactic Holdings, Inc.",
+   "stock": "0xb200000000000000000000d65c9253b025Af8C56",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "USARc",
+   "name": "USA Rare Earth, Inc.",
+   "stock": "0xB200000000000000000000D80D163781a37A20F6",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ONTOc",
+   "name": "Onto Innovation Inc.",
+   "stock": "0xb200000000000000000000d8E05C498d81D2ee89",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BEAMc",
+   "name": "Beam Therapeutics Inc.",
+   "stock": "0xB200000000000000000000dA21e7163dC02c0616",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "LFMDc",
+   "name": "LifeMD, Inc.",
+   "stock": "0xB200000000000000000000db15c02E133a9dAB99",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AMBQc",
+   "name": "Ambiq Micro, Inc.",
+   "stock": "0xB200000000000000000000dB2EEE4ED9679CA6B5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SMc",
+   "name": "SM Energy Company",
+   "stock": "0xb200000000000000000000DD40740E9c445E211b",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SLDPc",
+   "name": "Solid Power, Inc.",
+   "stock": "0xb200000000000000000000dF3EB2AF7316B29122",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "WKHSc",
+   "name": "Workhorse Group Inc.",
+   "stock": "0xb200000000000000000000DfA6C77AEa5329D187",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "GDc",
+   "name": "General Dynamics Corporation",
+   "stock": "0xB200000000000000000000E0B3220a95204331e5",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "OLMAc",
+   "name": "Olema Oncology, Inc.",
+   "stock": "0xB200000000000000000000E27eE68303D79914F1",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CCc",
+   "name": "The Chemours Company",
+   "stock": "0xB200000000000000000000E359b2ca361E1905C9",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SAMc",
+   "name": "The Boston Beer Company, Inc.",
+   "stock": "0xb200000000000000000000e410ae30ABDdA3Aee0",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "KTOSc",
+   "name": "Kratos Defense & Security Solutions, Inc.",
+   "stock": "0xB200000000000000000000e47c019ec313AaD347",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "MANEc",
+   "name": "Veradermics, Incorporated",
+   "stock": "0xb200000000000000000000E547F9DC9499D79625",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ARDXc",
+   "name": "Ardelyx, Inc.",
+   "stock": "0xb200000000000000000000e649C3975Da76D336D",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "NTAPc",
+   "name": "NetApp, Inc.",
+   "stock": "0xb200000000000000000000e6D729A9705303bd2B",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "EPAMc",
+   "name": "EPAM Systems, Inc.",
+   "stock": "0xB200000000000000000000e6EEB25F3917454Cc7",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ONDSc",
+   "name": "Ondas Inc.",
+   "stock": "0xB200000000000000000000e7137cA231c5e35f25",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "ESc",
+   "name": "Eversource Energy",
+   "stock": "0xb200000000000000000000E90b1aC2DA02106417",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "UTHRc",
+   "name": "United Therapeutics Corporation",
+   "stock": "0xB200000000000000000000eBF10bd33CCB8e1eAd",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SPBc",
+   "name": "Spectrum Brands Holdings, Inc.",
+   "stock": "0xb200000000000000000000Ec3cD781ACaD151fDC",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "Pc",
+   "name": "Everpure, Inc.",
+   "stock": "0xB200000000000000000000edA6Af31FC74a03054",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PTGXc",
+   "name": "Protagonist Therapeutics, Inc.",
+   "stock": "0xB200000000000000000000eE08e8330c9BD8dE2A",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "MIRMc",
+   "name": "Mirum Pharmaceuticals, Inc.",
+   "stock": "0xb200000000000000000000eE36d68cbA26e46C1A",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "MTNc",
+   "name": "Vail Resorts, Inc.",
+   "stock": "0xb200000000000000000000EE80a37e1f888644b3",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "PENGc",
+   "name": "Penguin Solutions, Inc.",
+   "stock": "0xb200000000000000000000EF65AFE26a07bab24e",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "VERAc",
+   "name": "Vera Therapeutics, Inc.",
+   "stock": "0xB200000000000000000000Ef7F9A89256Fa06887",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "VRDNc",
+   "name": "Viridian Therapeutics, Inc.",
+   "stock": "0xb200000000000000000000ef8D64f65302eC1FB2",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "GPROc",
+   "name": "GoPro, Inc.",
+   "stock": "0xB200000000000000000000F0e13d9C1cdfd211C8",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "INSMc",
+   "name": "Insmed Incorporated",
+   "stock": "0xB200000000000000000000f172eB345a07c963Ea",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "AMTMc",
+   "name": "Amentum Holdings, Inc.",
+   "stock": "0xb200000000000000000000f239D2Fe4655cDdec9",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "HSYc",
+   "name": "The Hershey Company",
+   "stock": "0xb200000000000000000000F327a373aa86Ac86A8",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "CANc",
+   "name": "Canaan Inc.",
+   "stock": "0xB200000000000000000000f32d61BA597EDdFbfd",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "SOc",
+   "name": "The Southern Company",
+   "stock": "0xB200000000000000000000F814b4666c2d70a670",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BWc",
+   "name": "Babcock & Wilcox Enterprises, Inc.",
+   "stock": "0xb200000000000000000000F9274fE22C626373F2",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "LEUc",
+   "name": "Centrus Energy Corp.",
+   "stock": "0xB200000000000000000000fab55ad3773F2c8eF1",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "JPMc",
+   "name": "JPMorgan Chase & Co.",
+   "stock": "0xB200000000000000000000FDe956536A25725156",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "OPRAc",
+   "name": "Opera Limited",
+   "stock": "0xB200000000000000000000fE6b283199e6BD432d",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "BOXc",
+   "name": "Box, Inc.",
+   "stock": "0xb200000000000000000000Fe850D3B1339314e46",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  },
+  {
+   "symbol": "FUBOc",
+   "name": "FuboTV Inc.",
+   "stock": "0xB200000000000000000000FfADA41C4ed20B8D0F",
+   "decimals": 8,
+   "multiplier": 1,
+   "feed": null,
+   "nav": null,
+   "pools": []
+  }
+ ]
+}

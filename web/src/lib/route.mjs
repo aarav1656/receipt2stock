@@ -1,0 +1,34 @@
+// KyberSwap aggregator route on Base: finds whatever liquidity a stock token has (Aerodrome Slipstream, FermiSwap, Uniswap).
+export const USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
+export const ROUTER = "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5";
+const KYBER = "https://aggregator-api.kyberswap.com/base/api/v1";
+const HEADERS = { "x-client-id": "receipt2stock", "content-type": "application/json" };
+
+async function call(url, init) {
+  for (let i = 0; ; i++) {
+    const r = await fetch(url, { ...init, headers: HEADERS, cache: "no-store" });
+    if (r.status === 429 && i < 4) {
+      await new Promise((f) => setTimeout(f, 1000 * 2 ** i));
+      continue;
+    }
+    return r.json();
+  }
+}
+
+// null when no liquidity source can fill the order
+export async function quote(tokenOut, usdcIn) {
+  const d = await call(`${KYBER}/routes?tokenIn=${USDC}&tokenOut=${tokenOut}&amountIn=${usdcIn}`);
+  if (d.code === 4008 || d.code === 4010) return null;
+  if (d.code !== 0) throw new Error(`quote failed: ${d.message}`);
+  if (d.data.routerAddress.toLowerCase() !== ROUTER.toLowerCase()) throw new Error("unexpected router " + d.data.routerAddress);
+  return { amountOut: BigInt(d.data.routeSummary.amountOut), summary: d.data.routeSummary };
+}
+
+export async function swapCalldata(summary, sender, recipient, slippageBps = 100) {
+  const d = await call(`${KYBER}/route/build`, {
+    method: "POST",
+    body: JSON.stringify({ routeSummary: summary, sender, recipient, slippageTolerance: slippageBps }),
+  });
+  if (d.code !== 0) throw new Error(`route build failed: ${d.message}`);
+  return d.data.data;
+}
