@@ -177,4 +177,4 @@ Any mail server can deliver too: `POST /api/inbound?to=<address>` with the raw R
 
 ## Who can use it
 
-Receipt2Stock serves people outside the United States and its territories. The site and its API check the visitor's country and turn US requests away with HTTP 451; the mail endpoint only acts for accounts that passed that check. Tokenized stocks give economic exposure to shares, not voting or company rights.
+Receipt2Stock serves people outside the United States and its territories. Setup, the app and its API check the visitor's country and turn US requests away with HTTP 451; the mail endpoint only acts for accounts that passed that check. Tokenized stocks give economic exposure to shares, not voting or company rights.

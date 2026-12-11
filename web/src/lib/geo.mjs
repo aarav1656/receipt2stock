@@ -21,8 +21,10 @@ export async function countryOf(headers, env = process.env, fetcher = fetch) {
   }
 }
 
-// Google reviews the OAuth app from the US and must be able to read the privacy policy. Reading it enables nothing.
-export const exempt = (pathname) => pathname === "/privacy" || pathname === "/icon.svg";
+// Pages a US visitor may read: the landing, the brand list, the privacy policy (Google reviews the OAuth app from the
+// US) and shared cards. Nothing on them connects a wallet, an inbox or a buy; /start, the app and every other API stay closed.
+const READ_ONLY = /^\/($|brands$|privacy$|icon\.svg$|opengraph-image[^/]*$|api\/brands$|c\/0x[0-9a-fA-F]{64}(\/opengraph-image[^/]*)?$)/;
+export const exempt = (pathname) => READ_ONLY.test(pathname);
 
 export function blocked(country, env = process.env) {
   if (country) return US.has(country.toUpperCase());
