@@ -3,6 +3,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { erc20Abi, getAddress, type Address, type Hex } from "viem";
 import { USDC, client } from "./chain";
 import { execute, isUsed, type Permission } from "./execute";
+import { dkimSummary, mailbox, recipients } from "./hostinger.mjs";
 import { add, allocation, cleanSettings, due, refund, DEFAULT_SETTINGS } from "./ledger.mjs";
 import { readConfirmation, readMail, Rejected } from "./mail.mjs";
 import { BRANDS } from "./merchants.mjs";
@@ -195,16 +196,48 @@ async function resend(path: string) {
   return r.json();
 }
 
-// the hosted inbox for the forwarding addresses; any other mail server can POST to /api/inbound instead
-async function pullMail() {
-  if (!process.env.RESEND_API_KEY) return;
+type Incoming = { id: string; open: () => Promise<{ raw: Buffer; to: string[] }> };
+
+// the hosted inboxes for the forwarding addresses; any other mail server can POST to /api/inbound instead
+async function resendInbox(): Promise<Incoming[]> {
+  if (!process.env.RESEND_API_KEY) return [];
   const { data } = await resend("?limit=100");
-  const seen = new Set(read().seenMail);
-  for (const mail of data.filter((m: { id: string }) => !seen.has(m.id)).reverse()) {
-    try {
+  return data.reverse().map((mail: { id: string }) => ({
+    id: mail.id,
+    open: async () => {
       const detail = await resend("/" + mail.id);
       const raw = Buffer.from(await (await fetch(detail.raw.download_url)).arrayBuffer());
-      await ingestMail(raw, [...(detail.to ?? []), ...(detail.received_for ?? [])]);
+      return { raw, to: [...(detail.to ?? []), ...(detail.received_for ?? [])] };
+    },
+  }));
+}
+
+async function hostingerInbox(): Promise<Incoming[]> {
+  if (!process.env.HOSTINGER_MAIL_TOKEN) return [];
+  const found: Incoming[] = [];
+  for (const folder of ["INBOX", "INBOX.Junk"]) {
+    const { data } = await (await mailbox(folder + "/messages?perPage=100")).json();
+    for (const mail of data.reverse() as { uid: number; to: { address: string }[] }[]) {
+      found.push({
+        id: "hostinger:" + folder + ":" + mail.uid,
+        open: async () => {
+          const raw = Buffer.from(await (await mailbox(folder + "/messages/" + mail.uid + "/source")).arrayBuffer());
+          return { raw, to: recipients(raw, mail.to.map((t) => t.address), process.env.INBOUND_DOMAIN!) };
+        },
+      });
+    }
+  }
+  return found;
+}
+
+async function pull(inbox: () => Promise<Incoming[]>) {
+  const seen = new Set(read().seenMail);
+  for (const mail of (await inbox()).filter((m) => !seen.has(m.id))) {
+    try {
+      const { raw, to } = await mail.open();
+      const result = await ingestMail(raw, to);
+      const why = "proof" in result ? result.proof : "reason" in result ? result.reason : "";
+      console.log("mail", mail.id, "dkim", await dkimSummary(raw), "->", result.status, why ?? "");
     } catch (e) {
       console.error("mail", mail.id, (e as Error).message); // not marked seen, so the next tick tries again
       continue;
@@ -216,6 +249,14 @@ async function pullMail() {
     });
   }
 }
+
+// one pull at a time: the ticker and the mail webhook both ask
+let pulling: Promise<void> = Promise.resolve();
+export const pullMail = () =>
+  (pulling = pulling.catch(() => {}).then(async () => {
+    await pull(resendInbox);
+    await pull(hostingerInbox);
+  }));
 
 export async function tick() {
   const users = Object.values(read().users).filter((u) => u.permission);

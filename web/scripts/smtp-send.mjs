@@ -7,11 +7,13 @@ export async function smtpSend(raw, to) {
   const socket = connect(25, mx.exchange);
   socket.setTimeout(30_000, () => socket.destroy(new Error("SMTP timed out")));
   let buffer = "";
+  let said = "";
   const waiting = [];
   socket.on("data", (d) => {
     buffer += d;
     const done = buffer.match(/^(\d{3}) .*\r\n/m);
     if (done) {
+      said = buffer.trim();
       waiting.shift()?.resolve(done[1]);
       buffer = "";
     }
@@ -22,7 +24,7 @@ export async function smtpSend(raw, to) {
       waiting.push({ resolve, reject });
       if (line !== null) socket.write(line + "\r\n");
     }).then((code) => {
-      if (!code.startsWith(want)) throw new Error("SMTP " + code + " after " + String(line).slice(0, 20));
+      if (!code.startsWith(want)) throw new Error("SMTP " + said + " after " + String(line).slice(0, 20));
     });
   // lines end in CRLF and a leading dot is doubled (RFC 5321 4.5.2)
   const body = raw.toString("latin1").replace(/\r?\n/g, "\r\n").replace(/^\./gm, "..").replace(/\r\n$/, "");
