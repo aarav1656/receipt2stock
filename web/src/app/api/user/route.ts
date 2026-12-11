@@ -1,27 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getAddress, isAddress, isAddressEqual, type Address } from "viem";
+import { isAddress, isAddressEqual, type Address } from "viem";
 import { BUYER, USDC, buyerAbi, client } from "@/lib/chain";
+import { bad, owner, view } from "@/lib/api";
 import { BRANDS } from "@/lib/merchants.mjs";
-import { active, recentPayments, register, setPayee, stop, updateSettings, userOf, type User } from "@/lib/engine";
+import { join, recentPayments, register, setPayee, stop, updateSettings, userOf } from "@/lib/engine";
 import type { Permission } from "@/lib/execute";
-import { check } from "@/lib/session.mjs";
-
-const bad = (error: string, status = 400) => NextResponse.json({ error }, { status });
-
-const view = (user: User) => ({
-  email: user.inbox + "@" + process.env.INBOUND_DOMAIN,
-  active: active(user),
-  settings: user.settings,
-  payees: user.payees ?? {},
-  items: user.items.slice(-100).reverse().map(({ batch, batchAt, retryAt, ...item }) => item),
-});
-
-// every route below acts only for the wallet that signed the session
-function owner(req: NextRequest, account: unknown): Address | null {
-  const secret = process.env.SESSION_SECRET;
-  if (typeof account !== "string" || !isAddress(account) || !secret) return null;
-  return check(secret, req.headers.get("x-session"), account) ? getAddress(account) : null;
-}
 
 // whether the wallet set a weekly limit; the RPC read can trail the wallet's receipt by a block or two
 async function limited(account: Address) {
@@ -49,7 +32,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const body = (await req.json().catch(() => null)) as { account?: string; permission?: Permission; signature?: `0x${string}`; settings?: unknown; allowance?: boolean; payee?: { address?: string; merchant?: string } } | null;
+  const body = (await req.json().catch(() => null)) as { account?: string; permission?: Permission; signature?: `0x${string}`; settings?: unknown; allowance?: boolean; join?: boolean; payee?: { address?: string; merchant?: string } } | null;
   const account = owner(req, body?.account);
   if (!account) return bad("authorize the agent again", 401);
   const { permission: p, signature, settings, payee, allowance } = body!;
@@ -61,6 +44,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ user: view(await setPayee(account, address, merchant)) });
   }
   if (!process.env.INBOUND_DOMAIN) return bad("INBOUND_DOMAIN is not set", 500);
+  // a record with no allowance, for the forwarding address and wallet payees
+  if (body!.join) return NextResponse.json({ user: view(await join(account)) });
   if (allowance) {
     if (!(await limited(account))) return bad("set a weekly limit for this app from your wallet first");
     return NextResponse.json({ user: view(await register(account, null, null, settings)) });

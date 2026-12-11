@@ -61,10 +61,16 @@ export async function extract(input) {
   throw new Error("the vision model is unavailable (" + failure.slice(0, 60) + ")");
 }
 
+let fx = { at: 0, rates: {} };
 export async function toUsd(total, currency) {
   if (currency === "USD") return total;
-  const r = await fetch("https://open.er-api.com/v6/latest/USD");
-  const rate = (await r.json()).rates?.[currency];
+  // a year of receipts converts at once, so the table is read once an hour
+  if (Date.now() - fx.at > 3_600_000) {
+    const r = await fetch("https://open.er-api.com/v6/latest/USD");
+    fx = { at: Date.now(), rates: (await r.json()).rates ?? {} };
+    if (!Object.keys(fx.rates).length) fx.at = 0;
+  }
+  const rate = fx.rates[currency];
   if (!rate) throw new Error("no exchange rate for " + currency);
   return total / rate;
 }

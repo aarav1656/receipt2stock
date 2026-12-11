@@ -74,5 +74,5 @@ export async function onboard({ chain, transport, agent, userKey, app, spender, 
   // what a mail server does with a forwarded message
   const deliver = async (raw) => (await fetch(app + "/api/inbound?to=" + encodeURIComponent(email), { method: "POST", headers: { "content-type": "message/rfc822" }, body: raw })).json();
 
-  return { address, owner, email, api, deliver, usdcOf, mined, pay };
+  return { address, owner, session, email, api, deliver, usdcOf, mined, pay };
 }

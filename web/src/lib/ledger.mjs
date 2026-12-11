@@ -22,6 +22,28 @@ export function allocation(usd, settings) {
 
 export const known = (user, key) => user.refunded.includes(key) || user.items.some((i) => i.key === key);
 
+// A receipt read from a mailbox that was sent before the mailbox was connected is history: it shows what the user
+// paid and never sets aside USDC.
+export const arrival = (sent, connectedAt) => (sent >= connectedAt ? "live" : "history");
+
+const YEAR = 365 * 86_400_000;
+// What the user paid each company in the last 12 months, from merchant signed receipts only.
+export function yearOf(items, now = Date.now()) {
+  const by = new Map();
+  let since = now;
+  for (const i of items) {
+    const at = i.sent ?? i.at;
+    const usd = i.usd ?? (i.currency === "USD" ? i.total : undefined);
+    if ((i.source !== "email" && i.source !== "inbox") || !["history", "pending", "bought"].includes(i.status) || !(usd > 0) || !(now - at < YEAR)) continue;
+    const m = by.get(i.merchant) ?? { merchant: i.merchant, symbol: i.symbol, count: 0, totalUsd: 0, lastAt: 0 };
+    by.set(i.merchant, { ...m, count: m.count + 1, totalUsd: m.totalUsd + usd, lastAt: Math.max(m.lastAt, at) });
+    since = Math.min(since, at);
+  }
+  const cents = (n) => Math.round(n * 100) / 100;
+  const merchants = [...by.values()].map((m) => ({ ...m, totalUsd: cents(m.totalUsd) })).sort((a, b) => b.totalUsd - a.totalUsd);
+  return { since, totalUsd: cents(merchants.reduce((s, m) => s + m.totalUsd, 0)), purchases: merchants.reduce((s, m) => s + m.count, 0), merchants };
+}
+
 // false when this purchase already counted, or was refunded before its receipt arrived
 export function add(user, item) {
   if (known(user, item.key)) return false;
@@ -32,7 +54,7 @@ export function add(user, item) {
 // A refund cancels what has not bought yet; what already bought stays and is marked.
 export function refund(user, key) {
   if (!user.refunded.includes(key)) user.refunded.push(key);
-  const hit = user.items.filter((i) => i.key === key && (i.status === "pending" || i.status === "bought"));
+  const hit = user.items.filter((i) => i.key === key && ["pending", "bought", "history"].includes(i.status));
   for (const i of hit) i.status = i.status === "pending" ? "cancelled" : "refunded";
   return hit.length;
 }

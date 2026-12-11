@@ -9,4 +9,13 @@ export async function register() {
     setTimeout(loop, every);
   };
   setTimeout(loop, every);
+
+  // mailboxes have their own loop, so a long first scan never delays a buy
+  const { syncAll } = await import("./lib/inboxes");
+  const inboxEvery = Number(process.env.R2S_INBOX_SYNC_MS) || 180_000;
+  const inboxes = async () => {
+    await syncAll().catch((e: Error) => console.error("inbox scan", e.message));
+    setTimeout(inboxes, inboxEvery);
+  };
+  setTimeout(inboxes, Math.min(inboxEvery, 10_000));
 }

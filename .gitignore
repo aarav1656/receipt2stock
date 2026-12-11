@@ -2,6 +2,7 @@
 .env*.local
 node_modules
 .next
+.next-*
 .data/
 web/test/mail/
 .progress/

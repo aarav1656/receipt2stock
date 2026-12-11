@@ -3,33 +3,37 @@ import { createHash, randomBytes } from "node:crypto";
 import { createPublicClient, erc20Abi, getAddress, http, type Address, type Hex } from "viem";
 import { BUYER, USDC, client } from "./chain";
 import { execute, isUsed, type Permission } from "./execute";
-import { add, allocation, cleanSettings, due, refund, DEFAULT_SETTINGS } from "./ledger.mjs";
+import { add, allocation, arrival, cleanSettings, due, refund, DEFAULT_SETTINGS } from "./ledger.mjs";
 import { dkimSummary, readConfirmation, readMail, Rejected } from "./mail.mjs";
 import { BRANDS } from "./merchants.mjs";
 import { toUsd } from "./receipt.mjs";
 import { load, locked, save } from "./store.mjs";
 
 export type Item = {
-  key: string; at: number; source: "email" | "wallet" | "photo" | "gmail"; merchant: string;
-  status: "pending" | "bought" | "cancelled" | "refunded" | "skipped" | "info";
-  symbol?: string; units?: string; total?: number; currency?: string; proof?: string; note?: string;
+  key: string; at: number; source: "email" | "inbox" | "wallet" | "photo" | "gmail"; merchant: string;
+  status: "pending" | "bought" | "cancelled" | "refunded" | "skipped" | "info" | "history";
+  symbol?: string; units?: string; total?: number; currency?: string; usd?: number; proof?: string; note?: string;
   tx?: string; shares?: number; batch?: Hex; batchAt?: number; retryAt?: number; link?: string; code?: string;
   plan?: string; yearly?: boolean; sent?: number; // a subscription named on the receipt, and when it was sent
 };
 export type Settings = typeof DEFAULT_SETTINGS;
+export type Provider = "gmail";
+// a connected mailbox: a Composio connection id, or our own encrypted refresh token
+export type Linked = { email: string; connection?: string; token?: string; connectedAt: number; lastSyncAt?: number; state: "scanning" | "live" | "error"; scanned: number; seen: string[]; error?: string };
 export type User = {
   account: Address; inbox: string; permission: Permission | null; signature: Hex | null; settings: Settings;
   allowance?: boolean; // a browser or mobile wallet: USDC approval and onchain weekly limit instead of a spend permission
   refunded: string[]; items: Item[]; watchFromBlock: string;
   payees?: Record<string, string>; // address the user pays -> merchant name
+  linked?: Partial<Record<Provider, Linked>>;
 };
 type State = { users: Record<string, User>; inboxes: Record<string, string>; seenMail: string[] };
 
 const sha = (s: string) => ("0x" + createHash("sha256").update(s).digest("hex")) as Hex;
 const read = () => load() as State;
-const KEEP = 500; // feed entries per user
+const KEEP = 3000; // feed entries per user, enough for a year of receipts
 
-function change<T>(account: string, fn: (user: User, state: State) => T) {
+export function change<T>(account: string, fn: (user: User, state: State) => T) {
   return locked(() => {
     const state = read();
     const user = state.users[account.toLowerCase()];
@@ -46,7 +50,23 @@ function change<T>(account: string, fn: (user: User, state: State) => T) {
 }
 
 export const userOf = (account: string): User | undefined => read().users[account.toLowerCase()];
+export const users = () => Object.values(read().users);
 export const active = (user?: User) => !!user && (!!user.permission || !!user.allowance);
+
+const fresh = (account: Address, block: bigint): User => ({ account: getAddress(account), inbox: "r" + randomBytes(10).toString("hex"), permission: null, signature: null, settings: DEFAULT_SETTINGS, refunded: [], items: [], watchFromBlock: String(block + 1n) });
+
+// A record without an allowance: enough to connect a mailbox or take forwarded receipts before authorizing.
+export async function join(account: Address) {
+  const block = await client.getBlockNumber();
+  return locked(() => {
+    const state = read();
+    const key = account.toLowerCase();
+    const user = (state.users[key] ??= fresh(account, block));
+    state.inboxes[user.inbox] = key;
+    save(state);
+    return user;
+  });
+}
 
 // permission null: the wallet authorized with approve and setWeeklyLimit
 export async function register(account: Address, permission: Permission | null, signature: Hex | null, settings: unknown) {
@@ -55,7 +75,7 @@ export async function register(account: Address, permission: Permission | null, 
     const state = read();
     const key = account.toLowerCase();
     const old = state.users[key];
-    const user: User = old ?? { account: getAddress(account), inbox: "r" + randomBytes(10).toString("hex"), permission: null, signature: null, settings: DEFAULT_SETTINGS, refunded: [], items: [], watchFromBlock: String(block + 1n) };
+    const user: User = old ?? fresh(account, block);
     if (!active(old)) user.watchFromBlock = String(block + 1n);
     Object.assign(user, { permission, signature, allowance: !permission, settings: cleanSettings(settings as Settings) });
     state.users[key] = user;
@@ -77,7 +97,7 @@ export async function addPurchase(account: string, p: Purchase) {
   return change(account, (user) => {
     const units = allocation(usd, user.settings);
     if (units === 0n) return "too-small" as const;
-    return add(user, { ...p, at: Date.now(), status: "pending", units: String(units) }) ? ("added" as const) : ("duplicate" as const);
+    return add(user, { ...p, usd, at: Date.now(), status: "pending", units: String(units) }) ? ("added" as const) : ("duplicate" as const);
   });
 }
 
@@ -95,30 +115,51 @@ export async function ingestMail(raw: Buffer, to: string[]) {
       await note(account, { key: sha("gmail|" + confirm.link + confirm.code), source: "gmail", merchant: "Gmail", status: "info", note: "Forwarding confirmation", ...(confirm.link && { link: confirm.link }), ...(confirm.code && { code: confirm.code }) });
       return { status: "confirmation" as const };
     }
-    const mail = await readMail(raw, { maxAgeDays: Number(process.env.R2S_MAX_AGE_DAYS) || 14 });
-    const proof = mail.via === "dkim" ? "DKIM verified, " + mail.domain : "ARC verified by " + mail.via.slice(4) + ", " + mail.domain;
-    const seen = { merchant: mail.brand, symbol: mail.symbol, proof };
-
-    if (mail.kind === "refund") {
-      const hit = await change(account, (user) => refund(user, mail.key));
-      if (!hit) await note(account, { ...seen, key: sha("refund|" + mail.key), source: "email", status: "skipped", note: "Refund notice: " + mail.subject });
-      return { status: "refund" as const, cancelled: hit };
-    }
-    if (mail.kind !== "receipt") return { status: "not-a-receipt" as const, merchant: mail.brand };
-    if (!mail.amount) {
-      await note(account, { ...seen, key: mail.key, source: "email", status: "skipped", note: "No total found in " + mail.subject });
-      return { status: "no-total" as const, merchant: mail.brand };
-    }
-    const added = await addPurchase(account, { ...seen, ...mail.amount, key: mail.key, source: "email", sent: mail.sent, plan: mail.plan, yearly: mail.yearly });
-    if (added !== "added") return { status: added, merchant: mail.brand };
-    await flush(account);
-    const item = userOf(account)!.items.find((i) => i.key === mail.key)!;
-    return { status: item.status, merchant: mail.brand, symbol: mail.symbol, proof, ...mail.amount, usdc: Number(item.units) / 1e6, shares: item.shares, tx: item.tx, note: item.note };
+    return await ingest(account, await readMail(raw, { maxAgeDays: Number(process.env.R2S_MAX_AGE_DAYS) || 14 }), "email");
   } catch (e) {
     if (!(e instanceof Rejected)) throw e;
     await note(account, { key: sha(raw.toString("latin1")), source: "email", merchant: "Unverified mail", status: "skipped", note: e.message });
     return { status: "rejected" as const, reason: e.message };
   }
+}
+
+// A message read from the user's own connected mailbox. Mail that proves nothing leaves no trace.
+export async function ingestRaw(account: string, raw: Buffer, { connectedAt }: { source: "inbox"; connectedAt: number }) {
+  try {
+    const mail = await readMail(raw, { maxAgeDays: Number(process.env.R2S_INBOX_MAX_AGE_DAYS) || 400 });
+    return await ingest(account, mail, "inbox", arrival(mail.sent, connectedAt) === "history");
+  } catch (e) {
+    if (!(e instanceof Rejected)) throw e;
+    return { status: "rejected" as const, reason: e.message };
+  }
+}
+
+// One path for every source: dedupe by order across all of them, refunds, then buy or remember.
+async function ingest(account: string, mail: Awaited<ReturnType<typeof readMail>>, source: "email" | "inbox", old = false) {
+  const proof = mail.via === "dkim" ? "DKIM verified, " + mail.domain : "ARC verified by " + mail.via.slice(4) + ", " + mail.domain;
+  const seen = { merchant: mail.brand, symbol: mail.symbol, proof };
+
+  if (mail.kind === "refund") {
+    const hit = await change(account, (user) => refund(user, mail.key));
+    if (!hit && !old) await note(account, { ...seen, key: sha("refund|" + mail.key), source, status: "skipped", note: "Refund notice: " + mail.subject });
+    return { status: "refund" as const, cancelled: hit };
+  }
+  if (mail.kind !== "receipt") return { status: "not-a-receipt" as const, merchant: mail.brand };
+  if (!mail.amount) {
+    if (!old) await note(account, { ...seen, key: mail.key, source, status: "skipped", note: "No total found in " + mail.subject });
+    return { status: "no-total" as const, merchant: mail.brand };
+  }
+  const purchase = { ...seen, ...mail.amount, key: mail.key, source, sent: mail.sent, plan: mail.plan, yearly: mail.yearly };
+  if (old) {
+    const usd = await toUsd(mail.amount.total, mail.amount.currency);
+    const added = await change(account, (user) => add(user, { ...purchase, usd, at: mail.sent, status: "history" }));
+    return { status: added ? ("history" as const) : ("duplicate" as const), merchant: mail.brand };
+  }
+  const added = await addPurchase(account, purchase);
+  if (added !== "added") return { status: added, merchant: mail.brand };
+  await flush(account);
+  const item = userOf(account)!.items.find((i) => i.key === mail.key)!;
+  return { status: item.status, merchant: mail.brand, symbol: mail.symbol, proof, ...mail.amount, usdc: Number(item.units) / 1e6, shares: item.shares, tx: item.tx, note: item.note };
 }
 
 const memoOf = (items: Item[]) => [...new Set(items.map((i) => i.merchant))].join(" + ").slice(0, 40);
@@ -246,11 +287,11 @@ export async function pullMail() {
 }
 
 export async function tick() {
-  const users = Object.values(read().users).filter(active);
-  if (!users.length) return;
+  const live = users().filter(active);
+  if (!live.length) return;
   // a few confirmations behind the tip, so a payment is never counted from a dropped block
   const head = (await client.getBlockNumber()) - BigInt(process.env.R2S_CONFIRMATIONS ?? 3);
-  const jobs = [...users.map((u) => () => watchWallet(u, head)), ...users.map((u) => () => flush(u.account))];
+  const jobs = [...live.map((u) => () => watchWallet(u, head)), ...live.map((u) => () => flush(u.account))];
   // one failing source must not stop the others
   for (const job of jobs) await job().catch((e: Error) => console.error("tick", e.message.split("\n")[0]));
 }

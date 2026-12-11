@@ -3,28 +3,155 @@
 //   node scripts/e2e-anvil.mjs            a Coinbase Smart Wallet with a Spend Permission
 //   node scripts/e2e-anvil.mjs --eoa      a plain wallet with a USDC approval and a weekly limit
 //   node scripts/e2e-anvil.mjs --smtp     first sends the Apple email over real SMTP to the hosted inbox
+//   node scripts/e2e-anvil.mjs --composio the inbox journey through Composio instead of our own Google OAuth client
+// Each run ends with a second user who connects a mailbox: history shows and never buys, a new receipt buys.
 // Needs anvil >= 1.9.0 (ANVIL_BIN) and `forge build` in ../contracts.
 import { spawn, execFileSync } from "node:child_process";
-import { existsSync, openSync, rmSync } from "node:fs";
+import { existsSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { connect } from "node:net";
 import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { randomBytes } from "node:crypto";
 import { createPublicClient, createWalletClient, http, getContractAddress, parseAbi } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { base } from "viem/chains";
 import { erc20, limitAbi, onboard } from "./flow.mjs";
 import { fixture } from "./mail-fixtures.mjs";
 import { smtpSend } from "./smtp-send.mjs";
+import { SCOPE } from "../src/lib/inbox.mjs";
 import { USDC } from "../src/lib/route.mjs";
 
 const web = new URL("..", import.meta.url).pathname;
 if (existsSync(web + "../.env")) process.loadEnvFile(web + "../.env");
 const WHALE = "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb"; // Morpho Blue
 const SHOP = "0x" + "5a".repeat(20); // stands for the address a user pays in a shop
-const RPC = "http://127.0.0.1:8548";
-const APP = "http://localhost:3127";
+const RPC = "http://127.0.0.1:8555";
+const APP = "http://localhost:3105";
+const MAIL = 8556; // stands in for Google's token and Gmail endpoints, serving the real signed sample mail
 const DATA = "/tmp/r2s-e2e-data";
 const overSmtp = process.argv.includes("--smtp");
 const eoa = process.argv.includes("--eoa");
+const viaGoogle = !process.argv.includes("--composio"); // our own OAuth client is the default
+
+// the mailbox of the second user: whatever is pushed here is what Gmail returns
+const mailbox = [];
+let ended = 0; // grants given up: a revoke at Google, or a deleted Composio connection
+let linkedCallback = "";
+const gmail = (path) => {
+  if (path.startsWith("profile")) return { emailAddress: "buyer@example.com" };
+  const id = path.match(/^messages\/(\w+)/)?.[1];
+  if (id) return { raw: mailbox.find((m) => m.id === id).raw.toString("base64url") };
+  return { messages: mailbox.map((m) => ({ id: m.id })) };
+};
+const mail = createServer(async (req, res) => {
+  const url = new URL(req.url, "http://x");
+  const json = (body) => res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(body));
+  let text = "";
+  for await (const chunk of req) text += chunk;
+  // Composio
+  if (url.pathname === "/api/v3.1/connected_accounts/link") {
+    linkedCallback = JSON.parse(text).callback_url;
+    return json({ redirect_url: "https://connect.composio.dev/link/e2e", connected_account_id: "ca_e2e" });
+  }
+  if (url.pathname === "/api/v3.1/connected_accounts/ca_e2e") return req.method === "DELETE" ? (ended++, json({ success: true })) : json({ status: "ACTIVE" });
+  if (url.pathname === "/api/v3.1/tools/execute/proxy") return json({ status: 200, headers: {}, data: gmail(JSON.parse(text).endpoint.split("/users/me/")[1]) });
+  // Google
+  if (url.pathname === "/token") return json({ access_token: "access-e2e", refresh_token: "refresh-e2e", scope: SCOPE });
+  if (url.pathname === "/revoke") return (ended++, json({}));
+  if (req.headers.authorization !== "Bearer access-e2e") return res.writeHead(401).end();
+  return json(gmail(url.pathname.split("/users/me/")[1] + url.search));
+});
+
+async function inboxJourney({ chain, agent, env, anvil, ui }) {
+  const userKey = generatePrivateKey();
+  await anvil("anvil_setBalance", [privateKeyToAccount(userKey).address, "0xde0b6b3a7640000"]);
+  const user = await onboard({
+    chain, transport: http(RPC), agent, userKey, eoa, app: APP, spender: env.NEXT_PUBLIC_BUYER_ADDRESS,
+    fund: 20_000_000n, settings: { mode: "flat", flat: 1, threshold: 1 },
+  });
+  const view = async () => (await user.api("GET")).body.user;
+  const usdc = () => user.usdcOf(user.address);
+  const start0 = await usdc();
+  const post = (path, body, session = user.session) => fetch(APP + path, { method: "POST", headers: { "x-session": session }, body: JSON.stringify({ account: user.address, ...body }) });
+
+  assert.equal((await post("/api/inbox", { provider: "gmail" }, "forged")).status, 401, "no session, no connect link");
+  // starts a connection and returns the address the consent screen would send this browser back to
+  const start = async () => {
+    const r = await post("/api/inbox", { provider: "gmail" });
+    assert.equal(r.status, 200);
+    const consent = new URL((await r.json()).url);
+    const cookie = r.headers.get("set-cookie").split(";")[0];
+    if (viaGoogle) {
+      assert.equal(consent.searchParams.get("scope"), SCOPE);
+      return { cookie, back: APP + "/api/inbox/callback?code=e2e&state=" + encodeURIComponent(consent.searchParams.get("state")) };
+    }
+    return { cookie, back: linkedCallback + "&status=success&connected_account_id=ca_e2e" };
+  };
+  const callback = async (back, cookie) => {
+    const r = await fetch(back, { headers: cookie ? { cookie } : {}, redirect: "manual" });
+    assert.equal(r.status, 303);
+    return new URL(r.headers.get("location")).searchParams.get("inbox");
+  };
+
+  // a consent link opened in another browser, or a state naming another wallet, connects nothing
+  const stolen = await start();
+  assert.equal(await callback(stolen.back, ""), "failed");
+  if (!viaGoogle) {
+    assert.equal(ended, 1, "the grant made through a link opened elsewhere is deleted");
+    assert.equal(await callback(stolen.back, stolen.cookie), "failed", "and its starter cannot claim it");
+    const swapped = await start();
+    assert.equal(await callback(swapped.back.replace("ca_e2e", "ca_someone_else"), swapped.cookie), "failed");
+  }
+  const mine = await start();
+  assert.equal(await callback(mine.back.replace(/state=0x../, "state=0x00"), mine.cookie), "failed");
+  assert.equal((await view()).sources.inboxes.length, 0);
+  assert.equal((await view()).sources.access, viaGoogle ? "read" : "full");
+
+  const endedBefore = ended;
+  mailbox.push({ id: "01", raw: await fixture("doordash") });
+  assert.equal(await callback(mine.back, mine.cookie), "connected");
+  const history = await until("the first scan", async () => {
+    const v = await view();
+    return v.sources.inboxes[0].state === "live" && v;
+  });
+  assert.deepEqual(history.items.map((i) => [i.merchant, i.status, i.source]), [["DoorDash", "history", "inbox"]]);
+  assert.deepEqual([history.year.purchases, history.year.totalUsd, history.year.merchants[0].merchant], [1, 61.26, "DoorDash"]);
+  await wait(9000); // two ticks
+  assert.equal(await usdc(), start0, "a receipt from before the connect never buys");
+  assert.equal((await user.deliver(await fixture("doordash"))).status, "duplicate", "forwarding a history receipt buys nothing either");
+  console.log("\n[inbox history]", JSON.stringify(history.year));
+
+  // the samples are years old, so the connection is dated before them to stand for a purchase made after connecting
+  const file = DATA + "/state.json";
+  assert.ok(!readFileSync(file, "utf8").includes("refresh-e2e"), "the refresh token is stored encrypted");
+  const saved = JSON.parse(readFileSync(file, "utf8"));
+  saved.users[user.address.toLowerCase()].linked.gmail.connectedAt = Date.parse("2000-01-01");
+  writeFileSync(file, JSON.stringify(saved));
+  const apple = await fixture("apple");
+  const tampered = Buffer.from(apple.toString("latin1").replace("CHF=A03.00", "CHF=A09.00"), "latin1");
+  assert.notDeepEqual(tampered, apple);
+  mailbox.push({ id: "02", raw: tampered }, { id: "03", raw: apple });
+  const bought = await until("the inbox buy", async () => {
+    const v = await view();
+    return v.items.some((i) => i.merchant === "Apple" && i.status === "bought") && v.sources.inboxes[0].scanned === 3 && v;
+  });
+  assert.ok((await ui("AAPLc", user.address)) > 0n);
+  assert.equal(start0 - (await usdc()), 1_000_000n, "one purchase, one USDC; the tampered copy bought nothing");
+  assert.equal(bought.items.filter((i) => i.merchant === "Apple").length, 1);
+  for (const secret of ["refresh-e2e", "ca_e2e", env.COMPOSIO_API_KEY]) assert.ok(!JSON.stringify(bought).includes(secret), "no grant or key in a response");
+  console.log("[inbox live]", JSON.stringify(bought.items.find((i) => i.merchant === "Apple")));
+
+  const gone = await fetch(APP + "/api/inbox?provider=gmail&account=" + user.address, { method: "DELETE", headers: { "x-session": user.session } });
+  assert.equal(gone.status, 200);
+  assert.equal((await gone.json()).user.sources.inboxes.length, 0);
+  assert.equal(ended - endedBefore, 1, "disconnect ends the grant");
+  const brands = (await (await fetch(APP + "/api/brands")).json()).brands;
+  assert.ok(brands.length > 40 && brands.every((b) => b.buyable && b.parent && b.domains.length));
+  console.log("[inbox via " + (viaGoogle ? "Google" : "Composio") + "] disconnected;", brands.length, "brands on /api/brands");
+}
+
+// building into a second directory makes Next add it to these two files
+const touched = ["tsconfig.json", "next-env.d.ts"].map((f) => [web + f, readFileSync(web + f)]);
 
 const children = [];
 const start = (cmd, args, env, log) => {
@@ -45,9 +172,10 @@ const until = async (what, probe, seconds = 120) => {
 const busy = (port) => new Promise((f) => connect(port, "127.0.0.1").once("connect", function () { this.end(); f(true); }).once("error", () => f(false)));
 
 try {
-  for (const port of [8548, 3127]) assert.ok(!(await busy(port)), "port " + port + " is already taken");
+  for (const port of [8555, 3105, MAIL]) assert.ok(!(await busy(port)), "port " + port + " is already taken");
   rmSync(DATA, { recursive: true, force: true });
-  start(process.env.ANVIL_BIN ?? "anvil", ["--fork-url", process.env.FORK_URL ?? "https://mainnet.base.org", "--port", "8548"], process.env, "/tmp/r2s-anvil.log");
+  mail.listen(MAIL, "127.0.0.1");
+  start(process.env.ANVIL_BIN ?? "anvil", ["--fork-url", process.env.FORK_URL ?? "https://mainnet.base.org", "--port", "8555"], process.env, "/tmp/r2s-anvil.log");
   const chain = createPublicClient({ chain: base, transport: http(RPC) });
   await until("anvil", () => chain.getBlockNumber());
   const anvil = (method, params) => chain.request({ method, params });
@@ -69,17 +197,28 @@ try {
     R2S_CONFIRMATIONS: "0",
     R2S_LOOKBACK_BLOCKS: "3", // only the fork's own blocks
     R2S_MAX_AGE_DAYS: "100000", // the sample emails are real, so they are not new
+    R2S_INBOX_MAX_AGE_DAYS: "100000",
+    R2S_INBOX_SYNC_MS: "4000",
+    R2S_GOOGLE_BASE: "http://127.0.0.1:" + MAIL,
+    R2S_COMPOSIO_BASE: "http://127.0.0.1:" + MAIL,
+    R2S_GMAIL_PROVIDER: viaGoogle ? "" : "composio", // unset must mean our own client
+    COMPOSIO_API_KEY: "e2e-composio-key",
+    COMPOSIO_GMAIL_AUTH_CONFIG: "ac_e2e",
+    GOOGLE_CLIENT_ID: "e2e-client",
+    GOOGLE_CLIENT_SECRET: "e2e-secret",
+    R2S_TOKEN_KEY: randomBytes(32).toString("hex"),
+    NEXT_DIST_DIR: ".next-e2e",
   };
   execFileSync("node", ["scripts/deploy.mjs"], { cwd: web, env, stdio: ["ignore", "ignore", "inherit"] });
   execFileSync("npx", ["next", "build"], { cwd: web, env, stdio: ["ignore", openSync("/tmp/r2s-build.log", "w"), "inherit"] });
-  start("npx", ["next", "start", "-p", "3127"], env, "/tmp/r2s-app.log");
+  start("npx", ["next", "start", "-p", "3105"], env, "/tmp/r2s-app.log");
   await until("the app", () => fetch(APP));
 
   // the agent wallet starts with 20 USDC from a large holder, as a funded mainnet agent would
   const wallet = createWalletClient({ chain: base, transport: http(RPC) });
   await anvil("anvil_impersonateAccount", [WHALE]);
   await anvil("anvil_setBalance", [WHALE, "0xde0b6b3a7640000"]);
-  await chain.waitForTransactionReceipt({ hash: await wallet.writeContract({ account: WHALE, address: USDC, abi: erc20, functionName: "transfer", args: [agent.address, 20_000_000n] }) });
+  await chain.waitForTransactionReceipt({ hash: await wallet.writeContract({ account: WHALE, address: USDC, abi: erc20, functionName: "transfer", args: [agent.address, 40_000_000n] }) });
 
   const userKey = generatePrivateKey();
   await anvil("anvil_setBalance", [privateKeyToAccount(userKey).address, "0xde0b6b3a7640000"]); // gas for the user's own transactions
@@ -93,7 +232,7 @@ try {
 
   const items = async () => (await user.api("GET")).body.user.items;
   const tokens = (await (await fetch("https://api.coinbase.com/v1/tokenized-stocks?page_size=500")).json()).tokens;
-  const ui = (symbol) => chain.readContract({ address: tokens.find((t) => t.symbol === symbol).contract_address, abi: parseAbi(["function balanceOfUI(address) view returns (uint256)"]), functionName: "balanceOfUI", args: [user.address] });
+  const ui = (symbol, holder = user.address) => chain.readContract({ address: tokens.find((t) => t.symbol === symbol).contract_address, abi: parseAbi(["function balanceOfUI(address) view returns (uint256)"]), functionName: "balanceOfUI", args: [holder] });
   const usdc = () => user.usdcOf(user.address);
   const start0 = await usdc();
 
@@ -179,13 +318,19 @@ try {
 
   const card = await (await fetch(APP + "/c/" + tx)).text();
   console.log("\nshare card:", card.match(/<title>(.*?)<\/title>/)[1]);
-  const png = await fetch(APP + "/c/" + tx + "/opengraph-image");
+  // the image address is whatever the page advertises; route groups add a suffix to it
+  const image = new URL(card.match(/property="og:image" content="([^"]+)"/)[1].replaceAll("&amp;", "&"));
+  const png = await fetch(APP + image.pathname + image.search);
   assert.equal(png.headers.get("content-type"), "image/png");
 
   console.log("\nactivity feed:");
   for (const i of (await items()).reverse()) console.log(" ", i.merchant, "(" + (i.proof ?? i.source) + ")", i.total ?? "", i.currency ?? "", "->", i.status, i.symbol ?? "", i.shares?.toFixed(6) ?? "", i.tx ? i.tx.slice(0, 18) + "…" : (i.note ?? ""));
+  await inboxJourney({ chain, agent, env, anvil, ui });
+
   console.log("\nE2E PASS");
 } finally {
   for (const c of children) c.kill();
+  mail.close();
+  for (const [f, body] of touched) writeFileSync(f, body);
 }
 process.exit(0);
