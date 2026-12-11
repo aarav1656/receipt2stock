@@ -9,7 +9,7 @@ import { money } from "@/components/format";
 import { useR2S } from "./account";
 import { ConnectButtons, Forwarding, InboxRow } from "./inbox";
 import { Reveal } from "./year";
-import { ErrorNote, Skeleton, Wallets } from "./ui";
+import { ErrorNote, ReceiptRow, Skeleton, Wallets } from "./ui";
 
 const STEPS = ["Wallet", "Weekly limit", "Inbox"];
 
@@ -94,7 +94,7 @@ function ConsentGuide() {
   );
 }
 
-const SCAN_BRANDS = ["Netflix", "Uber", "Amazon", "Apple", "Google", "DoorDash"];
+const SCAN_BRANDS = ["Netflix", "Uber", "Amazon", "Apple", "Google"];
 
 function InboxStep({ failed }: { failed: string | null }) {
   const r = useR2S();
@@ -103,13 +103,18 @@ function InboxStep({ failed }: { failed: string | null }) {
   const year = r.user?.year;
 
   if (scanning.length) {
+    // receipts the scan has verified so far, newest first; each one lands as it is found
+    const found = (r.user?.items ?? []).filter((i) => i.source === "inbox");
     return (
       <>
         <h1>Reading your receipts</h1>
-        <p className="lede" role="status">{scanning.reduce((s, i) => s + i.scanned, 0)} messages from supported merchants checked so far.</p>
+        <p className="lede" role="status">{scanning.reduce((s, i) => s + i.scanned, 0)} messages from supported merchants checked, {found.length} {found.length === 1 ? "receipt" : "receipts"} verified.</p>
         <div className="scan" aria-hidden="true">
           {SCAN_BRANDS.map((name, i) => <span key={name} style={{ animationDelay: i * 0.35 + "s" }}><Logo name={name} size={48} /></span>)}
         </div>
+        {found.length > 0 && <ul className="slips rise" aria-label="Receipts found">{found.slice(0, 5).map((i) => <ReceiptRow key={i.key} i={i} />)}</ul>}
+        <p className="muted">A full year can take a few minutes. You can leave this page and it keeps reading.</p>
+        <Link className="btn ghost" href="/home">Open my home</Link>
         <ul className="rows">{inboxes.map((i) => <InboxRow key={i.provider} inbox={i} />)}</ul>
       </>
     );

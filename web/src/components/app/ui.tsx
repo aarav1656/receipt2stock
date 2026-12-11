@@ -59,7 +59,7 @@ export function Wallets() {
           <li key={c.uid}>
             <button disabled={isPending} onClick={() => connect({ connector: c, chainId: 8453 })}>
               {c.icon ? <img src={c.icon.trim()} alt="" width={32} height={32} /> : <i style={{ background: MARKS[c.type] }} aria-hidden="true" />}
-              <span>{c.type === "walletConnect" ? "Phone wallet (WalletConnect)" : c.name}</span>
+              <span>{c.type === "walletConnect" ? "WalletConnect" : c.name}</span>
               <ArrowUpRight size={18} aria-hidden="true" />
             </button>
           </li>

@@ -30,8 +30,9 @@ const line = (y: Year) => `I paid ${y.merchants.length} ${y.merchants.length ===
 
 function download(y: Year) {
   const canvas = document.createElement("canvas");
+  const rows = Math.min(y.merchants.length, 8);
   canvas.width = 1200;
-  canvas.height = 1500;
+  canvas.height = 780 + rows * 92;
   const g = canvas.getContext("2d")!;
   const face = getComputedStyle(document.body).fontFamily;
   const text = (s: string, x: number, yy: number, size: number, color: string, weight = 500, align: CanvasTextAlign = "left") => {
@@ -41,9 +42,9 @@ function download(y: Year) {
     g.fillText(s, x, yy);
   };
   g.fillStyle = "#1f3ae0";
-  g.fillRect(0, 0, 1200, 1500);
+  g.fillRect(0, 0, 1200, canvas.height);
   g.fillStyle = "#ffffff";
-  g.fillRect(80, 80, 1040, 1340);
+  g.fillRect(80, 80, 1040, canvas.height - 160);
   text("My year in companies", 150, 210, 56, "#0e1221", 750);
   text("since " + day(y.since), 150, 262, 30, "#656b82");
   text(money(y.totalUsd), 150, 400, 112, "#0e1221", 800);
@@ -53,7 +54,7 @@ function download(y: Year) {
     text(m.merchant + " → " + ticker(m.symbol), 150, top, 40, "#0e1221", 650);
     text(money(m.totalUsd), 1050, top, 40, "#0e1221", 650, "right");
   });
-  text("Receipt2Stock", 150, 1350, 36, "#1f3ae0", 800);
+  text("Receipt2Stock", 150, canvas.height - 150, 36, "#1f3ae0", 800);
   const a = document.createElement("a");
   a.href = canvas.toDataURL("image/png");
   a.download = "my-year-in-companies.png";

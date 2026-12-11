@@ -6,6 +6,20 @@
 
 Set it up once, and your receipt emails buy tokenized stock in the companies you pay: your Netflix receipt buys Netflix, your ride buys Uber, your iCloud bill buys Apple. Coinbase Tokenized Stocks, bought with USDC on Base, straight into your own wallet. Zero taps per purchase, in any country where the tokens are offered.
 
+## The app
+
+| Page | What it does |
+|---|---|
+| [`/`](https://receipt2stock-production.up.railway.app) | Pick what you pay and watch the receipt turn into shares, priced from Chainlink NAV on Base and the market scan |
+| `/start` | Wallet, weekly limit, one tap inbox connect, then your year in companies as the receipts land |
+| `/home` | What your wallet holds, this week's allowance, what is filling up toward the next buy |
+| `/activity` | Every receipt with its proof and Basescan link, filtered by source and status |
+| `/year` | What you paid each company in twelve months, with an image to share |
+| `/subscriptions` | Repeating bills and the shares they add each month and year |
+| [`/brands`](https://receipt2stock-production.up.railway.app/brands) | Every supported brand and the listed company it buys |
+| `/settings` | Inboxes, forwarding address, wallet payments, limits, stop the agent |
+| [`/privacy`](https://receipt2stock-production.up.railway.app/privacy) | What is read, what is stored, how to disconnect |
+
 ## Set up once
 
 1. Connect any Base wallet. Base Account comes first, every installed browser wallet is listed by name (EIP-6963: MetaMask, Rabby, Rainbow and the rest), and phone wallets connect over WalletConnect.

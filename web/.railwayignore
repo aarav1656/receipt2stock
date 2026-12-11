@@ -1,0 +1,9 @@
+node_modules
+.next
+.next-*
+.data
+.qa
+.taste-skill
+.uicraft-read.json
+design-research
+test/mail

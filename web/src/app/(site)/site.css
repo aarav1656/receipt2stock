@@ -1,3 +1,4 @@
+/* Hallmark · macrostructure: waterline poster · genre: modern-minimal · theme: custom (cool white, cobalt) · nav: wordmark, links, action · footer: wordmark close */
 .site-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; padding: 0 max(24px, calc((100% - 1240px) / 2)); }
 .site-top nav { display: flex; gap: 28px; }
 .site-top nav a { color: var(--ink); text-decoration: none; font-weight: 550; font-size: 16px; }
