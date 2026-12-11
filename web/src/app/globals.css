@@ -17,6 +17,11 @@ button:disabled { opacity: 0.5; cursor: wait; }
 a { color: inherit; }
 :focus-visible, .photo:focus-within { outline: 3px solid var(--leaf); outline-offset: 3px; }
 
+.wallets { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: 100%; }
+.wallets button { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; }
+.wallets img, .wallets i { width: 28px; height: 28px; border-radius: 7px; flex: none; }
+.wallets button span { overflow-wrap: anywhere; }
+
 .photo { display: block; margin-top: 24px; font-size: 13px; cursor: pointer; opacity: 0.8; }
 .photo span { text-decoration: underline; }
 .photo input { position: absolute; opacity: 0; width: 1px; height: 1px; }

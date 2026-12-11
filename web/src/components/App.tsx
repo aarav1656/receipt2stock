@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useAccount, useConnect, useDisconnect, useReadContracts, useSignMessage, useWriteContract } from "wagmi";
+import { useAccount, useConnect, useDisconnect, useReadContracts, useSignMessage, useSwitchChain, useWriteContract, type Connector } from "wagmi";
+import { erc20Abi, type Hex } from "viem";
 import { requestSpendPermission } from "@base-org/account/spend-permission";
 import { spendPermissionManagerAbi, spendPermissionManagerAddress } from "@/lib/spm";
-import { BUYER, DATA_SUFFIX, USDC, stockAbi } from "@/lib/chain";
+import { BUYER, DATA_SUFFIX, USDC, buyerAbi, client, stockAbi } from "@/lib/chain";
 import { sessionMessage } from "@/lib/session-message.mjs";
 import { BRANDS } from "@/lib/merchants.mjs";
 import { subscriptions } from "@/lib/subscriptions.mjs";
@@ -27,7 +28,8 @@ const DEFAULTS: Settings = { mode: "flat", flat: 1, pct: 10, cap: 5, threshold: 
 
 export function App() {
   const { address, connector } = useAccount();
-  const { connectors, connect, isPending: connecting } = useConnect();
+  const { connectors, connect, isPending: connecting, error: connectError } = useConnect();
+  const { switchChainAsync } = useSwitchChain();
   const { disconnect } = useDisconnect();
   const { signMessageAsync } = useSignMessage();
   const { writeContractAsync } = useWriteContract();
@@ -82,34 +84,59 @@ export function App() {
     setBusy("");
   }
 
+  // Base Account signs a Spend Permission; every other wallet approves USDC and sets an onchain weekly limit
+  const smart = connector?.type === "baseAccount";
+
+  const mined = async (hash: Hex) => {
+    const receipt = await client.waitForTransactionReceipt({ hash });
+    if (receipt.status !== "success") throw new Error("that transaction reverted, try again");
+  };
+
   const authorize = () =>
     run("Waiting for your wallet", async () => {
       if (!address || !connector || !BUYER) return;
+      await switchChainAsync({ chainId: 8453 });
       const expires = Date.now() + 30 * 86_400_000;
       const signed = await signMessageAsync({ message: sessionMessage(window.location.host, address, expires) });
       const r = await fetch("/api/session", { method: "POST", body: JSON.stringify({ account: address, expires, signature: signed }) });
       const { session, error } = await r.json();
       if (!session) throw new Error(error);
-      const provider = (await connector.getProvider()) as Parameters<typeof requestSpendPermission>[0]["provider"];
-      const sp = await requestSpendPermission({
-        provider, account: address, spender: BUYER, token: USDC, chainId: 8453,
-        allowance: BigInt(Math.round(weekly * 1e6)), periodInDays: 7,
-      });
-      const permission = sp.permission as Permission;
-      await call("POST", session, { account: address, permission, signature: sp.signature, settings });
-      const next = { session, permission };
+      const units = BigInt(Math.round(weekly * 1e6));
+      let next: Grant;
+      if (smart) {
+        const provider = (await connector.getProvider()) as Parameters<typeof requestSpendPermission>[0]["provider"];
+        const sp = await requestSpendPermission({ provider, account: address, spender: BUYER, token: USDC, chainId: 8453, allowance: units, periodInDays: 7 });
+        const permission = sp.permission as Permission;
+        await call("POST", session, { account: address, permission, signature: sp.signature, settings });
+        next = { session, permission };
+      } else {
+        // a year of weekly limits; the contract still releases only one week's worth in any week
+        const year = units * 52n;
+        const approved = await client.readContract({ address: USDC, abi: erc20Abi, functionName: "allowance", args: [address, BUYER] });
+        if (approved < year) {
+          setBusy("Approve USDC in your wallet");
+          await mined(await writeContractAsync({ address: USDC, abi: erc20Abi, functionName: "approve", args: [BUYER, year], chainId: 8453, dataSuffix: DATA_SUFFIX }));
+        }
+        setBusy("Set your weekly limit in your wallet");
+        await mined(await writeContractAsync({ address: BUYER, abi: buyerAbi, functionName: "setWeeklyLimit", args: [units], chainId: 8453, dataSuffix: DATA_SUFFIX }));
+        await call("POST", session, { account: address, allowance: true, settings });
+        next = { session };
+      }
       localStorage.setItem(key(address), JSON.stringify(next));
       setGrant(next);
     });
 
   const revoke = () =>
     run("Revoking", async () => {
-      if (!address || !grant?.permission) return;
+      if (!address || !grant) return;
+      await switchChainAsync({ chainId: 8453 });
       const p = grant.permission;
-      await writeContractAsync({
-        address: spendPermissionManagerAddress, abi: spendPermissionManagerAbi, functionName: "revoke",
-        args: [{ ...p, allowance: BigInt(p.allowance), salt: BigInt(p.salt) }], dataSuffix: DATA_SUFFIX,
-      });
+      await mined(p
+        ? await writeContractAsync({
+            address: spendPermissionManagerAddress, abi: spendPermissionManagerAbi, functionName: "revoke",
+            args: [{ ...p, allowance: BigInt(p.allowance), salt: BigInt(p.salt) }], dataSuffix: DATA_SUFFIX,
+          })
+        : await writeContractAsync({ address: BUYER!, abi: buyerAbi, functionName: "revoke", dataSuffix: DATA_SUFFIX }));
       await call("DELETE", grant.session);
       localStorage.removeItem(key(address));
       setGrant(null);
@@ -156,7 +183,7 @@ export function App() {
         {address ? (
           <button className="link" onClick={() => disconnect()}>{address.slice(0, 6)}…{address.slice(-4)} · sign out</button>
         ) : (
-          <button className="link" disabled={connecting} onClick={() => connect({ connector: connectors[0] })}>Sign in with Base</button>
+          <a className="link" href="#wallets">Connect wallet</a>
         )}
       </header>
 
@@ -177,14 +204,20 @@ export function App() {
 
       <ol className="steps">
         <Step n={1} title="Connect your wallet" done={!!address}>
-          {!address && <button disabled={connecting} onClick={() => connect({ connector: connectors[0] })}>Sign in with Base</button>}
+          {!address && <Wallets connectors={connectors} busy={connecting} pick={(c) => connect({ connector: c, chainId: 8453 })} />}
+          {connectError && !address && <p className="error" role="alert">{connectError.message.split("\n")[0]}</p>}
         </Step>
-        <Step n={2} title="Grant a weekly allowance" done={on}>
+        <Step n={2} title={!address ? "Grant a weekly allowance" : smart ? "Sign a weekly allowance" : "Approve USDC and set a weekly limit"} done={on}>
           {address && !on && (
             <>
               <label>Up to $<input type="number" min={1} value={weekly} onChange={(e) => setWeekly(+e.target.value)} /> a week</label>
               <button onClick={() => void authorize()} disabled={!!busy || !BUYER}>{busy || "Let receipts buy for me"}</button>
-              <small>One signature. The allowance only turns into stock delivered to your wallet. By signing you confirm you are not a US person.</small>
+              <small>
+                {smart
+                  ? "One signature. The allowance only turns into stock delivered to your wallet."
+                  : "Sign in, approve USDC, set the limit. The contract takes at most that much in any week, only as stock delivered to your wallet. Needs a little ETH on Base for gas."}
+                {" "}By signing you confirm you are not a US person.
+              </small>
             </>
           )}
           {on && (
@@ -297,6 +330,25 @@ export function App() {
 
       <footer>Tokenized stocks give economic exposure, not voting or company rights. Not offered to US persons. Not investment advice.</footer>
     </main>
+  );
+}
+
+const MARKS: Record<string, string> = { baseAccount: "#0000ff", walletConnect: "#3b99fc" };
+
+// Base Account first, then every installed browser wallet, then WalletConnect for phones.
+function Wallets({ connectors, busy, pick }: { connectors: readonly Connector[]; busy: boolean; pick: (c: Connector) => void }) {
+  const rank = (c: Connector) => (c.type === "baseAccount" ? 0 : c.type === "walletConnect" ? 2 : 1);
+  return (
+    <ul className="wallets" id="wallets">
+      {[...connectors].sort((a, b) => rank(a) - rank(b)).map((c) => (
+        <li key={c.uid}>
+          <button disabled={busy} onClick={() => pick(c)}>
+            {c.icon ? <img src={c.icon.trim()} alt="" width={28} height={28} /> : <i style={{ background: MARKS[c.type] }} aria-hidden="true" />}
+            <span>{c.type === "walletConnect" ? "Phone wallet (WalletConnect)" : c.name}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 

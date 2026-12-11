@@ -13,6 +13,7 @@
   "dependencies": {
     "@base-org/account": "latest",
     "@tanstack/react-query": "^5.108.2",
+    "@walletconnect/ethereum-provider": "^2.26.1",
     "mailauth": "^8.2.0",
     "next": "^16.4.6",
     "ox": "^1.8.19",

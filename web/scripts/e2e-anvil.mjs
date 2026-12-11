@@ -1,16 +1,17 @@
 // End to end on a Base mainnet fork: real signed merchant emails go into the running app and real B20 stock
-// tokens come out in a real Coinbase Smart Wallet, with no action by the user after onboarding.
-//   node scripts/e2e-anvil.mjs            delivers to /api/inbound
+// tokens come out in the user's wallet, with no action by the user after onboarding.
+//   node scripts/e2e-anvil.mjs            a Coinbase Smart Wallet with a Spend Permission
+//   node scripts/e2e-anvil.mjs --eoa      a plain wallet with a USDC approval and a weekly limit
 //   node scripts/e2e-anvil.mjs --smtp     first sends the Apple email over real SMTP to the hosted inbox
 // Needs anvil >= 1.9.0 (ANVIL_BIN) and `forge build` in ../contracts.
 import { spawn, execFileSync } from "node:child_process";
 import { existsSync, openSync, rmSync } from "node:fs";
 import { connect } from "node:net";
 import assert from "node:assert/strict";
-import { createPublicClient, createWalletClient, encodeFunctionData, http, getContractAddress, parseAbi } from "viem";
+import { createPublicClient, createWalletClient, http, getContractAddress, parseAbi } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { base } from "viem/chains";
-import { erc20, onboard } from "./flow.mjs";
+import { erc20, limitAbi, onboard } from "./flow.mjs";
 import { fixture } from "./mail-fixtures.mjs";
 import { smtpSend } from "./smtp-send.mjs";
 import { USDC } from "../src/lib/route.mjs";
@@ -23,6 +24,7 @@ const RPC = "http://127.0.0.1:8548";
 const APP = "http://localhost:3127";
 const DATA = "/tmp/r2s-e2e-data";
 const overSmtp = process.argv.includes("--smtp");
+const eoa = process.argv.includes("--eoa");
 
 const children = [];
 const start = (cmd, args, env, log) => {
@@ -80,8 +82,10 @@ try {
   await anvil("anvil_setBalance", [WHALE, "0xde0b6b3a7640000"]);
   await chain.waitForTransactionReceipt({ hash: await wallet.writeContract({ account: WHALE, address: USDC, abi: erc20, functionName: "transfer", args: [agent.address, 20_000_000n] }) });
 
+  const userKey = generatePrivateKey();
+  await anvil("anvil_setBalance", [privateKeyToAccount(userKey).address, "0xde0b6b3a7640000"]); // gas for the user's own transactions
   const user = await onboard({
-    chain, transport: http(RPC), agent, userKey: generatePrivateKey(), app: APP, spender: env.NEXT_PUBLIC_BUYER_ADDRESS,
+    chain, transport: http(RPC), agent, userKey, eoa, app: APP, spender: env.NEXT_PUBLIC_BUYER_ADDRESS,
     fund: 20_000_000n, settings: { mode: "flat", flat: 1, threshold: 2 },
   });
   const us = await user.api("POST", { settings: {} }, { "x-vercel-ip-country": "US" });
@@ -90,8 +94,8 @@ try {
 
   const items = async () => (await user.api("GET")).body.user.items;
   const tokens = (await (await fetch("https://api.coinbase.com/v1/tokenized-stocks?page_size=500")).json()).tokens;
-  const ui = (symbol) => chain.readContract({ address: tokens.find((t) => t.symbol === symbol).contract_address, abi: parseAbi(["function balanceOfUI(address) view returns (uint256)"]), functionName: "balanceOfUI", args: [user.smart.address] });
-  const usdc = () => user.usdcOf(user.smart.address);
+  const ui = (symbol) => chain.readContract({ address: tokens.find((t) => t.symbol === symbol).contract_address, abi: parseAbi(["function balanceOfUI(address) view returns (uint256)"]), functionName: "balanceOfUI", args: [user.address] });
+  const usdc = () => user.usdcOf(user.address);
   const start0 = await usdc();
 
   // 1. a real Apple invoice arrives: 1 USDC is set aside, the AAPL bucket is not full yet
@@ -107,9 +111,7 @@ try {
   assert.equal(await usdc(), start0, "nothing is spent below the threshold");
 
   // 2. the user pays a shop from their own wallet; the app lists that address, the user names it once
-  await anvil("anvil_setBalance", [user.owner.address, "0xde0b6b3a7640000"]);
-  const payShop = async (units) => user.mined(await user.wallet.writeContract({ account: user.owner, address: user.smart.address, abi: parseAbi(["function execute(address,uint256,bytes) payable"]), functionName: "execute", args: [USDC, 0n, encodeFunctionData({ abi: erc20, functionName: "transfer", args: [SHOP, units] })] }));
-  await payShop(1_000_000n);
+  await user.pay(SHOP, 1_000_000n);
   const listed = await user.api("GET", null, {}, "&payments");
   assert.deepEqual(listed.body.payments?.map((p) => [p.address.toLowerCase(), p.usdc]), [[SHOP, 1]], JSON.stringify(listed.body));
   console.log("\n[recent payments]", JSON.stringify(listed.body.payments));
@@ -118,7 +120,7 @@ try {
   assert.equal(named.code, 200, JSON.stringify(named.body));
   const before = await ui("AAPLc");
   // the next payment counts: the bucket fills and AAPL is bought
-  await payShop(3_000_000n);
+  await user.pay(SHOP, 3_000_000n);
   const bought = await until("the AAPL buy", async () => {
     const all = await items();
     return all.filter((i) => i.symbol === "AAPLc" && i.status === "bought").length === 2 && all;
@@ -169,6 +171,12 @@ try {
     console.log("[" + symbol + "]", item.status, "balanceOfUI", await ui(symbol), item.tx ?? item.note);
   }
   assert.equal(beforeRest - (await usdc()), expected, "only completed buys spend");
+
+  if (eoa) {
+    const left = await chain.readContract({ address: env.NEXT_PUBLIC_BUYER_ADDRESS, abi: limitAbi, functionName: "spendable", args: [user.address] });
+    assert.equal(left, 10_000_000n - (start0 - (await usdc()) - 4_000_000n), "every buy counts against the weekly limit");
+    console.log("[weekly limit] left this week", Number(left) / 1e6, "of 10 USDC");
+  }
 
   const card = await (await fetch(APP + "/c/" + tx)).text();
   console.log("\nshare card:", card.match(/<title>(.*?)<\/title>/)[1]);

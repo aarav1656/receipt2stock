@@ -20,6 +20,7 @@ export type Item = {
 export type Settings = typeof DEFAULT_SETTINGS;
 export type User = {
   account: Address; inbox: string; permission: Permission | null; signature: Hex | null; settings: Settings;
+  allowance?: boolean; // a browser or mobile wallet: USDC approval and onchain weekly limit instead of a spend permission
   refunded: string[]; items: Item[]; watchFromBlock: string;
   payees?: Record<string, string>; // address the user pays -> merchant name
 };
@@ -46,16 +47,18 @@ function change<T>(account: string, fn: (user: User, state: State) => T) {
 }
 
 export const userOf = (account: string): User | undefined => read().users[account.toLowerCase()];
+export const active = (user?: User) => !!user && (!!user.permission || !!user.allowance);
 
-export async function register(account: Address, permission: Permission, signature: Hex, settings: unknown) {
+// permission null: the wallet authorized with approve and setWeeklyLimit
+export async function register(account: Address, permission: Permission | null, signature: Hex | null, settings: unknown) {
   const block = await client.getBlockNumber();
   return locked(() => {
     const state = read();
     const key = account.toLowerCase();
     const old = state.users[key];
     const user: User = old ?? { account: getAddress(account), inbox: "r" + randomBytes(10).toString("hex"), permission: null, signature: null, settings: DEFAULT_SETTINGS, refunded: [], items: [], watchFromBlock: String(block + 1n) };
-    if (!old?.permission) user.watchFromBlock = String(block + 1n);
-    Object.assign(user, { permission, signature, settings: cleanSettings(settings as Settings) });
+    if (!active(old)) user.watchFromBlock = String(block + 1n);
+    Object.assign(user, { permission, signature, allowance: !permission, settings: cleanSettings(settings as Settings) });
     state.users[key] = user;
     state.inboxes[user.inbox] = key;
     save(state);
@@ -63,7 +66,7 @@ export async function register(account: Address, permission: Permission, signatu
   });
 }
 
-export const stop = (account: string) => change(account, (user) => ({ ...Object.assign(user, { permission: null, signature: null }) }));
+export const stop = (account: string) => change(account, (user) => ({ ...Object.assign(user, { permission: null, signature: null, allowance: false }) }));
 
 export const updateSettings = (account: string, settings: unknown) =>
   change(account, (user) => ({ ...Object.assign(user, { settings: cleanSettings(settings as Settings) }) }));
@@ -126,7 +129,8 @@ export function flush(account: string) {
   return locked(async () => {
     const state = read();
     const user = state.users[account.toLowerCase()];
-    if (!user?.permission || !user.signature) return;
+    if (!user || !active(user)) return;
+    const grant = user.permission && user.signature ? { permission: user.permission, signature: user.signature } : null;
     const now = Date.now();
 
     // a buy that was sent but never recorded (restart, timeout) is settled from the contract before anything else
@@ -145,7 +149,7 @@ export function flush(account: string) {
       for (const i of items) Object.assign(i, { batch: id, batchAt: now });
       save(state);
       try {
-        const done = await execute(user.permission, user.signature, bucket.symbol, bucket.units, id, memoOf(items));
+        const done = await execute(user.account, grant, bucket.symbol, bucket.units, id, memoOf(items));
         for (const i of items) {
           Object.assign(i, { status: "bought", tx: done.tx, shares: (done.shares * Number(i.units)) / Number(bucket.units), note: undefined });
         }
@@ -281,7 +285,7 @@ export const pullMail = () =>
   }));
 
 export async function tick() {
-  const users = Object.values(read().users).filter((u) => u.permission);
+  const users = Object.values(read().users).filter(active);
   if (!users.length) return;
   // a few confirmations behind the tip, so a payment is never counted from a dropped block
   const head = (await client.getBlockNumber()) - BigInt(process.env.R2S_CONFIRMATIONS ?? 3);

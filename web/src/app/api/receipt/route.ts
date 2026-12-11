@@ -1,6 +1,6 @@
 // In-store fallback: a photo or pasted text of a receipt that never arrives by email.
 import { NextResponse, type NextRequest } from "next/server";
-import { addPurchase, flush, userOf } from "@/lib/engine";
+import { active, addPurchase, flush, userOf } from "@/lib/engine";
 import { findToken, tokens } from "@/lib/market.mjs";
 import { extract, receiptId } from "@/lib/receipt.mjs";
 import { check } from "@/lib/session.mjs";
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
 
   const secret = process.env.SESSION_SECRET;
   const account = typeof body.account === "string" ? body.account : "";
-  if (!secret || !check(secret, req.headers.get("x-session"), account) || !userOf(account)?.permission) return bad("authorize the agent first", 401);
+  if (!secret || !check(secret, req.headers.get("x-session"), account) || !active(userOf(account))) return bad("authorize the agent first", 401);
 
   try {
     const input = image ? { image } : { text };
