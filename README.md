@@ -4,28 +4,37 @@
 
 **Contact:** hello@darkbook.io
 
-Every purchase becomes ownership. Set it up once, and your receipt emails buy tokenized stock in the companies you pay: your Netflix receipt buys Netflix, your ride buys Uber, your iCloud bill buys Apple. Coinbase Tokenized Stocks, bought in USDC on Base, straight into your own smart wallet. Zero taps per purchase, in any country where the tokens are offered.
+**You already pay Netflix, Uber and Amazon. Now you own a piece of them.**
+
+Set it up once, and your receipt emails buy tokenized stock in the companies you pay: your Netflix receipt buys Netflix, your ride buys Uber, your iCloud bill buys Apple. Coinbase Tokenized Stocks, bought with USDC on Base, straight into your own smart wallet. Zero taps per purchase, in any country where the tokens are offered.
 
 ## Set up once
 
 1. Connect a Base Account.
 2. Sign a weekly USDC allowance (Base Account Spend Permissions).
 3. Copy your private forwarding address.
-4. Add one Gmail filter, or an Outlook redirect rule, for the merchants you pick.
+4. Set one mail filter. The app writes the sender list and shows each click:
+   - **Gmail:** Settings, See all settings, Forwarding and POP/IMAP, Add a forwarding address. Enter the code Google sends, which appears in the app. Then Filters and Blocked Addresses, Create a new filter, paste the list into From, Create filter, tick Forward it to.
+   - **Outlook:** Settings, Mail, Rules, Add new rule. Condition Sender address includes, action Redirect to.
 
-From then on the purchase is the only thing you do. The app shows each one as it lands:
+From then on the purchase is the only thing you do. Each one moves across your feed, from verified to pending to bought:
 
 ```
-Apple (DKIM verified, email.apple.com) 3 CHF -> bought AAPL, tx 0x7df371f79bae6791…
+Apple 3 CHF
+Receipt verified -> $1.00 set aside -> Bought 0.0029 AAPL
+DKIM verified, email.apple.com · basescan 0xdb214deb9d…
 ```
+
+**Your subscriptions.** Netflix, iCloud+, YouTube Premium, Amazon Prime, Microsoft 365, Uber One and other repeating bills show up from your own verified receipts, with what each one adds to your holdings a month and a year.
 
 ## Three ways a purchase arrives
 
 | Trigger | How |
 |---|---|
 | **Receipt email** | Forwarded by your mailbox to your address, verified by the merchant's own signature |
-| **USDC payment** | Pay a merchant from your wallet (Base Pay, x402, a transfer). Name the address once and every later payment counts |
-| **Receipt photo** | For a shop that sends no email |
+| **USDC payment** | Pay a merchant from your wallet (Base Pay, x402, a transfer). Pick the address from your own recent payments, name it once, and every later payment counts |
+
+A shop that sends no email gets a small photo upload as a fallback.
 
 ## Proof, not trust
 
@@ -56,7 +65,7 @@ A curated ownership graph maps brands to their listed parent: Whole Foods, Audib
 | One buy per batch of receipts | `used[account][receiptId]` |
 | Only the agent can trigger | `NotAgent` |
 
-The agent also refuses to overpay: a stock buys only when a $500 order prices within 2% of a small one and the token costs at most 3% over the share it tracks (Chainlink NAV where Base has a feed).
+Every buy is price checked: a stock buys only when a $500 order prices within 2% of a small one and the token costs at most 3% over the share it tracks (Chainlink NAV where Base has a feed).
 
 ## Evidence
 
@@ -66,9 +75,11 @@ Real merchant emails with their original signatures, sent over real SMTP to the 
 node scripts/e2e-anvil.mjs --smtp
 US request: 451 not available in your country
 
-[apple] sent over SMTP to r77f0da09ffb9190b78b1@eastiokaru.resend.app
-[apple] {"merchant":"Apple","symbol":"AAPLc","proof":"DKIM verified, email.apple.com","total":3,"currency":"CHF","key":"0x75a034184a1e6587424914fe1b1413e9d675c20e8c4eaa732a8d92334906d145","source":"email","at":1796977488616,"status":"pending","units":"1000000"}
-[wallet] paid the shop 3 USDC; balanceOfUI(AAPLc) 0n -> 587199n tx 0x7df371f79bae6791015ad8116d9fad6fe853ea2fe173987a16abac75c9749349
+[apple] sent over SMTP to ra4713c6a9592983dc3a0@eastiokaru.resend.app
+[apple] {"merchant":"Apple","symbol":"AAPLc","proof":"DKIM verified, email.apple.com","total":3,"currency":"CHF","key":"0x75a034184a1e6587424914fe1b1413e9d675c20e8c4eaa732a8d92334906d145","source":"email","sent":1661474042000,"at":1796985367137,"status":"pending","units":"1000000"}
+
+[recent payments] [{"address":"0x5a5A5a5a5A5a5a5a5a5A5a5A5A5a5a5A5A5A5A5A","count":1,"usdc":1}]
+[wallet] paid the shop 3 USDC; balanceOfUI(AAPLc) 0n -> 584727n tx 0xdb214deb9de17f215b7c43814aeb924b7527bfa551e84b0c30fe4d6d5bcb57ea
 
 [apple again] {"status":"duplicate","merchant":"Apple"}
 [tampered total] {"status":"rejected","reason":"DKIM did not verify for apple.com"}
@@ -77,22 +88,23 @@ US request: 451 not available in your country
 [doordash] {"status":"pending","merchant":"DoorDash","symbol":"DASHc","proof":"DKIM verified, doordash.com","total":61.26,"currency":"USD","usdc":1}
 [aws, ARC] {"status":"pending","merchant":"Amazon","symbol":"AMZNc","proof":"ARC verified by google.com, amazon.com","currency":"EUR","total":545.35,"usdc":1}
 [DASHc] pending balanceOfUI 0n Waiting: no fair USDC market right now
-[AMZNc] bought balanceOfUI 403636n 0x7700490bb4230a468ab0bdbb0108842e173b69a40924b6a055c0ae6b7314bea6
+[AMZNc] bought balanceOfUI 400346n 0x83bafb985c5cce594949669397db80ec02a701ddd35d83a4b27060382e523076
 
-share card: My Apple spend bought me 0.0059 AAPL
+share card: My Apple spend bought me 0.0058 AAPL
 
 activity feed:
-  Apple (DKIM verified, email.apple.com) 3 CHF -> bought AAPLc 0.002936 0x7df371f79bae6791…
-  Apple (USDC payment 0x8ed8f6f38dd7dc0d61a543d29284f3589c1734e0851a681d4700e4ae91a70b1b) 3 USD -> bought AAPLc 0.002936 0x7df371f79bae6791…
+  Apple (DKIM verified, email.apple.com) 3 CHF -> bought AAPLc 0.002924 0xdb214deb9de17f21…
+  Apple (USDC payment 0x5f70f1d675170380d4ec9a76b7887cd1a7d4a8d707f119ce96cdd54bed7211ad) 3 USD -> bought AAPLc 0.002924 0xdb214deb9de17f21…
   Unverified mail (email)   -> skipped   DKIM did not verify for apple.com
   Unverified mail (email)   -> skipped   DKIM did not verify for netflix.com
   DoorDash (DKIM verified, doordash.com) 61.26 USD -> pending DASHc  Waiting: no fair USDC market right now
-  Amazon (ARC verified by google.com, amazon.com) 545.35 EUR -> bought AMZNc 0.004036 0x7700490bb4230a46…
+  Amazon (ARC verified by google.com, amazon.com) 545.35 EUR -> bought AMZNc 0.004003 0x83bafb985c5cce59…
 
 E2E PASS
 ```
 
 - `web/test/mail.test.mjs`: Apple and DoorDash verify by DKIM, an AWS bill verifies through Google's ARC seal, a changed total or sender is refused.
+- `web/test/subscriptions.test.mjs`: a plan counts when the receipt bills it, not when it is advertised in a footer.
 - `contracts/test/ReceiptBuyer.fork.t.sol`: buys land in the user's wallet, redirected routes revert, short fills revert, receipts buy once, allowance and revocation hold.
 - `npm run scan` quotes every token in the official list. On 2026-12-10 20:41 UTC, 210 of 498 filled a $500 order within 2% (`web/data/markets.json`).
 
@@ -130,6 +142,7 @@ node --env-file=../.env scripts/live-buy.mjs my-receipt.eml
 | `R2S_DATA_DIR` | where users and activity are stored, default `web/.data` |
 | `NEXT_PUBLIC_BUILDER_CODE` | Base Builder Code, appended to every transaction (ERC-8021) |
 | `NEXT_PUBLIC_RPC_URL` | optional Base RPC |
+| `R2S_LOOKBACK_BLOCKS` | how far back "recent payments" looks, default about a week |
 | `AI_GATEWAY_API_KEY` or `OPENROUTER_API_KEY`, `LLM_MODEL` | vision model for receipt photos only; email needs no model |
 | `ALLOW_UNKNOWN_COUNTRY` | set to 1 only for local runs, where no geolocation header exists |
 
