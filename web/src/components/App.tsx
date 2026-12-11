@@ -128,7 +128,7 @@ export function App() {
       void server.refetch();
     });
 
-  const filter = "from:(" + BRANDS.filter((b) => picked.includes(b.name)).flatMap((b) => b.domains).join(" OR ") + ")";
+  const filter = BRANDS.filter((b) => picked.includes(b.name)).flatMap((b) => b.domains).join(" OR ");
   const on = !!user?.active;
   const pending = (user?.items ?? []).filter((i) => i.status === "pending");
   const buckets = [...new Set(pending.map((i) => i.symbol!))].map((symbol) => ({
@@ -201,7 +201,7 @@ export function App() {
             <div className="bucket" key={b.symbol}>
               <span>{ticker(b.symbol)}</span>
               <progress max={settings.threshold * 1e6} value={Math.min(b.units, settings.threshold * 1e6)} />
-              <span>{usd(b.units)} of {usd(settings.threshold * 1e6)}</span>
+              <span>{b.units >= settings.threshold * 1e6 ? usd(b.units) + ", ready to buy" : usd(b.units) + " of " + usd(settings.threshold * 1e6)}</span>
             </div>
           ))}
         </section>

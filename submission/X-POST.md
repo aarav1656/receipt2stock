@@ -3,24 +3,24 @@
 Attach the Loom to post 1. Add the Basescan link of the live buy to post 4.
 
 1/
-My coffee run now buys the coffee company.
+Every purchase becomes ownership.
 
-Receipt2Stock: snap a receipt, an agent finds the listed parent and buys its tokenized stock on Base with a slice of what you spent.
+My Netflix receipt buys Netflix. My ride buys Uber. I set it up once and never touch it again.
 
-A McDonald's receipt became MCD in my wallet. @buildonbase
+Receipt2Stock: your receipt emails buy tokenized stock on Base, into your own wallet. @buildonbase
 
 2/
-One signature sets a weekly USDC allowance with Base Account Spend Permissions.
+Setup takes four steps: connect, sign a weekly USDC allowance, copy your address, add one email filter.
 
-After that, no popups. The receipt is the whole interface.
+After that the purchase is the only thing you do.
 
 3/
-The agent is boxed in by the contract: 5 USDC max per buy, once per receipt, listed stocks only, and the stock must land in your wallet or the transaction reverts.
+No trust in the inbox. A receipt buys only when the merchant's own DKIM signature verifies. Change one digit of the total and it buys nothing. Forward it twice and it counts once.
 
 4/
-It also refuses to overpay. If the onchain price is more than 3% above the share it tracks, nothing is bought.
+Small purchases pile up per stock and buy in one swap. Capped by contract: 5 USDC a buy, your weekly allowance, listed stocks only, stock lands in your wallet or it reverts.
 
 Here is a real buy:
 
 5/
-Built for @buildonbase Stocks Maxxing on Coinbase Tokenized Stocks. Not offered to US persons. Tokenized stocks carry no voting rights.
+Global by design, on Coinbase Tokenized Stocks. Built for @buildonbase Stocks Maxxing. Not offered to US persons. Tokenized stocks carry no voting rights.

@@ -1,14 +1,18 @@
 # 90 second Loom
 
-Record on Fri between 14:30 and 21:00 UTC (US session). McDonald's fills at any hour; Starbucks depends on its maker quoting at a fair price.
+One real loop: a receipt from a team member's own inbox, set aside, bucket filled, stock in the wallet. Record during the US session (14:30 to 21:00 UTC) so every market is quoting.
 
-Prepare: ReceiptBuyer deployed, `NEXT_PUBLIC_BUYER_ADDRESS` set, app running, Base Account holding 5 USDC, a McDonald's or Starbucks receipt of your own from today, Basescan open.
+Prepare:
+- ReceiptBuyer deployed, `NEXT_PUBLIC_BUYER_ADDRESS` set, app running with `INBOUND_DOMAIN` and `RESEND_API_KEY`.
+- Base Account holding 5 USDC, outside the US.
+- Settings: flat $0.60, buy at $1.00. Two receipt emails from the same company, less than 14 days old (Uber, Apple or Amazon), not yet forwarded.
+- Gmail open with the forwarding address added and the filter ready, Basescan open.
 
 | Time | Screen | Say |
 |---|---|---|
-| 0:00-0:10 | Receipt held up to the camera | "I just bought this coffee. Watch it buy the company." |
-| 0:10-0:30 | Sign in with Base, "Let the agent buy for me" | "One signature gives the agent a weekly allowance. It can only turn it into stock sent to me." |
-| 0:30-0:50 | Snap the receipt, the slip prints | "It reads the merchant and total, checks the ticker against Coinbase's list and checks the price against the real share." |
-| 0:50-1:05 | Transaction on Basescan | "Real USDC, real tokenized stock, on Base, in my own wallet. No popup." |
-| 1:05-1:15 | Shelf and share card | "My shelf fills up with the places I already spend at." |
-| 1:15-1:30 | Same receipt again, shows "already" | "One buy per receipt, five dollars at most, revoke any time. Your receipt buys the company." |
+| 0:00-0:10 | A receipt email in the inbox | "I pay for this every month and own none of it." |
+| 0:10-0:30 | Steps 1 to 4: sign in, allowance, copy address, Gmail filter | "I set this up once. One allowance, one filter. That is the whole app." |
+| 0:30-0:45 | Forward the first receipt, the feed shows it set aside and the bucket half full | "The merchant's own signature proves it. Sixty cents set aside." |
+| 0:45-1:05 | Second receipt arrives, bucket fills, feed shows bought | "The bucket is full. It checks the price against the real share and buys. I did nothing." |
+| 1:05-1:15 | Basescan transaction and the wallet shelf | "Real tokenized stock, in my own wallet, on Base." |
+| 1:15-1:30 | Same email forwarded again, nothing happens; share card | "Twice never counts twice. Every purchase becomes ownership." |
