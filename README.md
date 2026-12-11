@@ -10,10 +10,9 @@ Set it up once, and your receipt emails buy tokenized stock in the companies you
 
 1. Connect any Base wallet. Base Account comes first, every installed browser wallet is listed by name (EIP-6963: MetaMask, Rabby, Rainbow and the rest), and phone wallets connect over WalletConnect.
 2. Set a weekly USDC allowance. Base Account signs one Spend Permission. Any other wallet approves USDC and sets a weekly limit onchain, revocable in one transaction.
-3. Copy your private forwarding address.
-4. Set one mail filter. The app writes the sender list and shows each click:
-   - **Gmail:** Settings, See all settings, Forwarding and POP/IMAP, Add a forwarding address. Enter the code Google sends, which appears in the app. Then Filters and Blocked Addresses, Create a new filter, paste the list into From, Create filter, tick Forward it to.
-   - **Outlook:** Settings, Mail, Rules, Add new rule. Condition Sender address includes, action Redirect to.
+3. Press **Continue with Google**. Receipt2Stock asks to read your mail and nothing more (`gmail.readonly`), then opens only the receipts of the stores it knows.
+
+The first scan reads your last 12 months and shows your year in companies: what you paid each one and how many times, from receipts the merchants signed. Those old receipts never spend anything. Every purchase after you connect buys.
 
 From then on the purchase is the only thing you do. Each one moves across your feed, from verified to pending to bought:
 
@@ -29,18 +28,22 @@ DKIM verified, email.apple.com · basescan 0xdb214deb9d…
 
 | Trigger | How |
 |---|---|
-| **Receipt email** | Forwarded by your mailbox to your address, verified by the merchant's own signature |
+| **Inbox connect** | One Google consent. The agent searches mail from the merchant sender list, reads each receipt raw and checks the merchant's signature. A connected inbox is checked every few minutes |
 | **USDC payment** | Pay a merchant from your wallet (Base Pay, x402, a transfer). Pick the address from your own recent payments, name it once, and every later payment counts |
+| **Forwarded receipt** | Any other mailbox forwards receipts to your private address with one rule, which the app writes for you |
 
-A shop that sends no email gets a small photo upload as a fallback.
+A shop that sends no email gets a small photo upload.
 
 ## Proof, not trust
 
-A receipt email buys only when the merchant itself signed it.
+A receipt email buys only when the merchant itself signed it, however it arrived.
 
+- **Straight from the mailbox.** An inbox receipt is the original message, byte for byte, so the merchant's own signature verifies with no forwarding step in between. Change one byte of the body and it buys nothing.
+- **Read only.** The Google grant cannot send, change or delete mail. The app keeps merchant, total, currency, order number, date and plan name, and the refresh token is encrypted (AES-256-GCM). Disconnect revokes the grant at Google and deletes the token.
+- **Your wallet, your inbox.** The sign in is signed and tied to the wallet and browser that started it, so a consent link cannot attach your mailbox to someone else's wallet.
 - **DKIM.** The signature verifies against the merchant's published key, the signing domain is the merchant's own, and the From address belongs to the same merchant. Duplicated headers and body length limits are refused.
 - **ARC.** When a signature stops verifying after forwarding, the seal of the receiving mailbox (Google or Microsoft) stands in: it covers the exact body and records that the merchant's DKIM passed.
-- **Once per purchase.** Order confirmation, invoice and re-forward of one order share a key made from the merchant and the order number, then the signed Message-ID, then the signed content.
+- **Once per purchase.** Order confirmation, invoice and re-forward of one order share a key made from the merchant and the order number, then the signed Message-ID, then the signed content. A receipt that is both forwarded and read from the inbox buys once.
 - **Refunds.** A refund or cancellation releases an allocation that has not bought yet. A bought one shows as refunded and the stock stays yours.
 - **Purchases only.** Shipping, marketing and password mail buys nothing.
 
@@ -101,6 +104,16 @@ activity feed:
 E2E PASS
 ```
 
+The same run ends with a second user who connects a mailbox. The Google endpoints are served locally with the real signed samples:
+
+```
+[inbox history] {"since":1765854720000,"totalUsd":61.26,"purchases":1,"merchants":[{"merchant":"DoorDash","symbol":"DASHc","count":1,"totalUsd":61.26,"lastAt":1765854720000}]}
+[inbox live] {"merchant":"Apple","symbol":"AAPLc","proof":"DKIM verified, email.apple.com","total":3,"currency":"CHF","source":"inbox","status":"bought","units":"1000000","tx":"0x484659350539d192ef8809e790fa43a476a7478c55d2907b85f062523d2deb52","shares":0.00294571}
+[inbox via Google] disconnected; 48 brands on /api/brands
+E2E PASS
+```
+
+- `web/test/inbox.test.mjs`: the mailbox search names merchant senders only, a receipt from before the connect never allocates, a sign in belongs to one wallet and browser, the token is sealed.
 - `web/test/mail.test.mjs`: Apple and DoorDash verify by DKIM, an AWS bill verifies through Google's ARC seal, a changed total or sender is refused.
 - `web/test/subscriptions.test.mjs`: a plan counts when the receipt bills it, not when it is advertised in a footer.
 - `contracts/test/ReceiptBuyer.fork.t.sol`: buys land in the user's wallet, redirected routes revert, short fills revert, receipts buy once, allowance and revocation hold on both authorization paths, and a pull above the weekly limit reverts.
@@ -133,6 +146,9 @@ node --env-file=../.env scripts/live-buy.mjs my-receipt.eml
 |---|---|
 | `AGENT_PRIVATE_KEY`, `SESSION_SECRET` | created by `init-env.mjs` |
 | `NEXT_PUBLIC_BUYER_ADDRESS` | deployed `ReceiptBuyer` |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google OAuth web client with `gmail.readonly` and redirect `<app>/api/inbox/callback` |
+| `R2S_TOKEN_KEY` | 32 random bytes in hex, encrypts the Google refresh tokens |
+| `R2S_INBOX_SYNC_MS` | how often connected inboxes are checked, default 180000 |
 | `INBOUND_DOMAIN` | domain of the forwarding addresses |
 | `RESEND_API_KEY` | pulls mail from a Resend inbox, which gives a free `*.resend.app` domain |
 | `R2S_DATA_DIR` | where users and activity are stored, default `web/.data` |
