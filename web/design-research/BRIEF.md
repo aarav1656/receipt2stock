@@ -1,7 +1,7 @@
 # App screen brief (category convention: consumer investing)
 
 1. Reference family: Public.com (stock rows), Rocket Money (subscriptions), Mercury demo (chrome and balance), Robinhood (summary rows). Acorns for invest-as-you-spend tone.
-2. Not like the siblings: no cream paper and serif (Coattails), no green and gold (Holder Club), no dark navy and gold (ShareRoute). Cool white, cobalt, Mona Sans.
+2. Not like the siblings: no cream paper and serif (Coattails), no green and gold (Holder Club), no dark navy and gold (ShareRoute). Cool white, cobalt, Albert Sans.
 3. Tokens: see ../DESIGN.md.
 4. Chrome: 232px left sidebar at >=960px (wordmark, Home, Activity, Year, Subscriptions, Settings, Base chip, wallet button); at <960px a 56px top bar (wordmark, wallet) and a fixed 5-item bottom tab bar with icons and 11px labels. /start hides the nav and shows step progress.
 5. Routes, reading order:

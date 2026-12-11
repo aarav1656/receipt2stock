@@ -5,6 +5,7 @@ import { DownloadSimple, XLogo } from "@phosphor-icons/react";
 import { Logo, company, ticker } from "@/components/brand";
 import { day, money } from "@/components/format";
 import { useR2S, type Year } from "./account";
+import { Forwarding } from "./inbox";
 import { Empty, Gate, Meter, Money, Skeleton } from "./ui";
 
 // counts to the value once; the real figure is shown at once when motion is reduced
@@ -59,38 +60,79 @@ function download(y: Year) {
   a.click();
 }
 
-export function Reveal({ year }: { year: Year }) {
-  const total = useCountUp(year.totalUsd);
+// the brands most people pay, offered when a mailbox has shown only a few
+const COMMON = ["Netflix", "Amazon", "Apple", "Uber", "YouTube", "Google", "Microsoft", "DoorDash", "Starbucks"];
+
+function Companies({ year }: { year: Year }) {
   const top = Math.max(...year.merchants.map((m) => m.totalUsd), 1);
+  return (
+    <ul className="rows rise">
+      {year.merchants.map((m, i) => (
+        <li key={m.merchant} style={{ animationDelay: Math.min(i, 12) * 70 + "ms" }}>
+          <Logo name={m.merchant} />
+          <div>
+            <b>{m.merchant}</b>
+            <small>{m.count} {m.count === 1 ? "payment" : "payments"} · buys {company(m.symbol)} ({ticker(m.symbol)})</small>
+            <Meter value={m.totalUsd} max={top} label={m.merchant + " share of your year"} />
+          </div>
+          <span className="right">{money(m.totalUsd)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// under three companies a big total says little: show what was found and what else counts
+function Early({ year }: { year: Year }) {
+  const [more, setMore] = useState(false);
+  const seen = new Set(year.merchants.map((m) => m.merchant));
+  return (
+    <div className="col">
+      <section className="card reveal">
+        <h2>Found {year.purchases} {year.purchases === 1 ? "receipt" : "receipts"} so far</h2>
+        <p className="muted">{money(year.totalUsd)} paid since {day(year.since)}, signed by the merchant. From now on, each new one buys you stock.</p>
+        <Companies year={year} />
+      </section>
+      <section className="card">
+        <h2>Pay any of these? Their receipts count too</h2>
+        <ul className="unseen">
+          {COMMON.filter((n) => !seen.has(n)).slice(0, 6).map((n) => (
+            <li key={n}><Logo name={n} size={40} /><b>{n}</b><small>not seen in this inbox yet</small></li>
+          ))}
+        </ul>
+        <button className="btn ghost" aria-expanded={more} onClick={() => setMore(!more)}>Connect another inbox</button>
+        {more && <div className="other open"><Forwarding /></div>}
+        <Link href="/brands">All supported brands</Link>
+      </section>
+    </div>
+  );
+}
+
+export function Reveal({ year }: { year: Year }) {
+  return year.merchants.length < 3 ? <Early year={year} /> : <Full year={year} />;
+}
+
+function Full({ year }: { year: Year }) {
+  const total = useCountUp(year.totalUsd);
   return (
     <div className="split">
       <section className="card reveal">
         <p className="label">You paid these companies since {day(year.since)}</p>
         <Money value={total} size="xl" />
-        <p className="muted">{year.purchases} {year.purchases === 1 ? "receipt" : "receipts"} signed by the merchants. From now on, each of these buys you stock.</p>
-        <ul className="rows rise">
-          {year.merchants.map((m, i) => (
-            <li key={m.merchant} style={{ animationDelay: Math.min(i, 12) * 70 + "ms" }}>
-              <Logo name={m.merchant} />
-              <div>
-                <b>{m.merchant}</b>
-                <small>{m.count} {m.count === 1 ? "payment" : "payments"} · buys {company(m.symbol)} ({ticker(m.symbol)})</small>
-                <Meter value={m.totalUsd} max={top} label={m.merchant + " share of your year"} />
-              </div>
-              <span className="right">{money(m.totalUsd)}</span>
-            </li>
-          ))}
-        </ul>
+        <p className="muted">{year.purchases} receipts signed by the merchants. From now on, each of these buys you stock.</p>
+        <Companies year={year} />
       </section>
       <aside className="col">
         <section className="share-card">
           <p>My year in companies</p>
           <b>{money(year.totalUsd, 0)}</b>
-          <span>{year.merchants.length} {year.merchants.length === 1 ? "company" : "companies"}, {year.purchases} {year.purchases === 1 ? "receipt" : "receipts"}</span>
+          <span>{year.merchants.length} companies, {year.purchases} receipts</span>
           <div className="share-logos">{year.merchants.slice(0, 8).map((m) => <Logo key={m.merchant} name={m.merchant} size={36} />)}</div>
+          <div className="share-acts">
+            <button className="btn light sm" onClick={() => download(year)}><DownloadSimple size={16} aria-hidden="true" />Save image</button>
+            <a className="btn outline sm" target="_blank" rel="noreferrer" href={"https://x.com/intent/post?text=" + encodeURIComponent(line(year) + " @buildonbase")}><XLogo size={16} aria-hidden="true" />Post on X</a>
+          </div>
         </section>
-        <button className="btn primary" onClick={() => download(year)}><DownloadSimple size={18} aria-hidden="true" />Save image</button>
-        <a className="btn ghost" target="_blank" rel="noreferrer" href={"https://x.com/intent/post?text=" + encodeURIComponent(line(year) + " @buildonbase")}><XLogo size={18} aria-hidden="true" />Post on X</a>
       </aside>
     </div>
   );

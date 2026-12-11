@@ -17,7 +17,7 @@ Art direction: a bright, exact money app. Heavy wide grotesk and large tabular f
 | --warn / --warn-soft | #7d5200 / #fff1d1 | waiting |
 | --bad / --bad-soft | #a8231b / #fdeae8 | failed, destructive |
 
-Type: Mona Sans only (next/font, wght 400-800, wdth 100-118). Display weight 750, wdth 112, tracking -0.03em. UI 400/550/650, wdth 100. Tabular figures on every amount.
+Type: Albert Sans only (next/font, wght 400-800). Display weight 800, tracking -0.03em. UI 400/500/650. Tabular figures on every amount.
 Scale px: 12 / 14 / 16 / 20 / 28 / 40 / 56 / 88.
 Spacing: 4 8 12 16 24 32 48 64 96 144.
 Radius: panels 20, controls and rows 12, buttons and chips 999.

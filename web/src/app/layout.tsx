@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Mona_Sans } from "next/font/google";
+import { Albert_Sans } from "next/font/google";
 import "./globals.css";
 
-const mona = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font" });
+const face = Albert_Sans({ subsets: ["latin"], variable: "--font" });
 
 // never cached by a CDN in front: every visit passes the country check, and a deploy shows at once
 export const dynamic = "force-dynamic";
@@ -17,7 +17,7 @@ export const viewport: Viewport = { themeColor: "#f4f5f8" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={mona.variable}>
+    <html lang="en" className={face.variable}>
       <body>{children}</body>
     </html>
   );

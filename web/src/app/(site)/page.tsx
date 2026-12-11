@@ -22,15 +22,38 @@ const RULES: [string, string][] = [
   ["A buy costs at most " + MAX_PREMIUM * 100 + "% over the share it tracks", "Agent price check"],
 ];
 
-function Slip({ state }: { state: 0 | 1 | 2 }) {
+const NFLX = markets.buyable.find((m) => m.symbol === "NFLXc")!.address;
+
+// each step shows its own piece of the product
+function LimitPiece() {
   return (
     <div className="mini" data-ui>
-      <div className="mini-head"><Logo name="Netflix" size={32} /><b>Netflix</b><span>monthly bill</span></div>
-      <ul>
-        <li data-on="true">Signed by netflix.com</li>
-        <li data-on={state > 0}>$1.00 set aside for NFLX</li>
-        <li data-on={state > 1}>NFLX in your wallet</li>
+      <div className="mini-head"><b>Weekly limit</b><span>USDC</span></div>
+      <div className="mini-chips">{["$5", "$10", "$25", "$50"].map((n) => <span key={n} data-on={n === "$10"}>{n}</span>)}</div>
+      <div className="mini-meter"><i /></div>
+      <p>The contract refuses anything past it.</p>
+    </div>
+  );
+}
+
+function InboxPiece() {
+  return (
+    <div className="mini" data-ui>
+      <div className="mini-google"><Logo name="Google" size={20} />Continue with Google</div>
+      <ul className="mini-drop">
+        {["Netflix", "Uber", "Apple"].map((n) => <li key={n}><Logo name={n} size={28} /><b>{n}</b><span>signed receipt</span></li>)}
       </ul>
+    </div>
+  );
+}
+
+function BoughtPiece() {
+  return (
+    <div className="mini" data-ui>
+      <div className="mini-head"><b>Netflix</b><span>monthly bill</span><Logo name="Netflix" size={24} /></div>
+      <div className="mini-track"><i /><i /><i /></div>
+      <div className="mini-head"><b>NFLX bought</b><span>in your wallet</span></div>
+      <a href={"https://basescan.org/token/" + NFLX} target="_blank" rel="noreferrer">NFLX token on Basescan</a>
     </div>
   );
 }
@@ -65,30 +88,28 @@ export default async function Landing() {
           <article>
             <h3>Connect your wallet and set a weekly limit</h3>
             <p>The agent can only spend inside that limit, and the chain enforces it.</p>
-            <Slip state={0} />
+            <LimitPiece />
           </article>
           <article>
             <h3>Connect your inbox in one tap</h3>
             <p>Gmail connects in one tap, and your last twelve months become your year in companies.</p>
-            <Slip state={1} />
+            <InboxPiece />
           </article>
           <article>
             <h3>Pay as you always do</h3>
             <p>The next receipt buys. You do nothing for that purchase, or the one after.</p>
-            <Slip state={2} />
+            <BoughtPiece />
           </article>
         </div>
       </section>
 
       <section className="wall" aria-labelledby="wall-h">
         <h2 id="wall-h">{WALL.length} brands, {COMPANIES} public companies</h2>
-        <div className="marquee" aria-hidden="true">
-          <ul>
-            {[...WALL, ...WALL].map((b, i) => (
-              <li key={b.name + i}><Logo name={b.name} size={48} /><span>{b.name}<small>{ticker(b.symbol)}</small></span></li>
-            ))}
-          </ul>
-        </div>
+        <ul className="logos">
+          {WALL.map((b) => (
+            <li key={b.name} title={b.name + " buys " + company(b.symbol)}><Logo name={b.name} size={44} /><small>{ticker(b.symbol)}</small><span className="sr">{b.name}</span></li>
+          ))}
+        </ul>
         <p>Pay the brand, own the listed parent. Whole Foods buys Amazon, YouTube buys Alphabet, Instagram buys Meta. <Link href="/brands">Find the ones you pay</Link></p>
       </section>
 
@@ -112,7 +133,7 @@ export default async function Landing() {
           <div className="nav-live">
             <h3>Read from Base just now</h3>
             <ul>
-              {nav.map(([symbol, v]) => <li key={symbol}><span>{company(symbol)}</span><b>{money(v.usd)}</b></li>)}
+              {nav.map(([symbol, v]) => <li key={symbol}><span>{company(symbol)}</span> <b>{money(v.usd)}</b></li>)}
             </ul>
             <p>Chainlink NAV per token at block {Number(p.block).toLocaleString("en-US")}.</p>
           </div>

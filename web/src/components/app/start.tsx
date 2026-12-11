@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowRight, Check, Envelope, LockKey } from "@phosphor-icons/react";
+import { ArrowRight, Check, Envelope, Eye, HandPointing, LinkBreak, LockKey, ProhibitInset, Warning } from "@phosphor-icons/react";
 import { BUYER } from "@/lib/chain";
 import { Logo } from "@/components/brand";
 import { money } from "@/components/format";
@@ -71,14 +71,26 @@ function LimitStep({ next }: { next: () => void }) {
   );
 }
 
-// what Google's own screen will say, said before the tap
-function ConsentHint() {
-  const access = useR2S().user?.sources?.access;
+// the one screen of Google's that looks like a stop, drawn so the tap past it is known before it appears
+function ConsentGuide() {
   return (
-    <p className="muted">
-      Receipt2Stock opens only mail from the stores listed on <Link href="/brands">Brands</Link>, and only to verify receipts. It never sends, changes or deletes mail.
-      {access === "read" ? " On Google's screen, choose Advanced, then Go to Receipt2Stock." : " Google's screen names Composio, the connection service, and lists its mail permission."}
-    </p>
+    <figure className="consent">
+      <figcaption>Google shows a caution screen for apps still in review. Choose <b>Advanced</b>, then <b>Go to Receipt2Stock</b>. Google adds a caution word beside that link.</figcaption>
+      <div className="frames" aria-hidden="true">
+        <div className="frame">
+          <Warning size={22} weight="fill" />
+          <p>Google hasn&apos;t verified this app</p>
+          <i /><i />
+          <span className="tap">Advanced<HandPointing size={18} weight="fill" /></span>
+        </div>
+        <div className="frame">
+          <i /><i />
+          <span className="done">Advanced</span>
+          <i />
+          <span className="tap">Go to Receipt2Stock<HandPointing size={18} weight="fill" /></span>
+        </div>
+      </div>
+    </figure>
   );
 }
 
@@ -118,12 +130,14 @@ function InboxStep({ failed }: { failed: string | null }) {
       <h1>Connect your inbox</h1>
       <p className="lede">One tap. From then on, each receipt from a company you pay buys you its stock.</p>
       {failed && <ErrorNote>{failed}</ErrorNote>}
+      <ConsentGuide />
       <ConnectButtons />
-      <ConsentHint />
       <ul className="assure">
-        <li><Envelope size={20} aria-hidden="true" />Each receipt is checked against the merchant&apos;s signature</li>
+        <li><Eye size={20} aria-hidden="true" />Read-only access to your mail</li>
+        <li><ProhibitInset size={20} aria-hidden="true" />It cannot send or delete anything</li>
+        <li><Envelope size={20} aria-hidden="true" /><span>Opens only mail from the stores on <Link href="/brands">Brands</Link></span></li>
         <li><Check size={20} aria-hidden="true" />Past receipts build your year and never spend</li>
-        <li><LockKey size={20} aria-hidden="true" />Disconnect any time in settings</li>
+        <li><LinkBreak size={20} aria-hidden="true" />Disconnect revokes the access at Google</li>
       </ul>
       <details className="other">
         <summary>Other mailbox</summary>

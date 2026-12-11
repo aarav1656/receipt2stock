@@ -18,7 +18,7 @@ export type Inbox = { provider: Provider; email: string; connectedAt: number; la
 export type Year = { since: number; totalUsd: number; purchases: number; merchants: { merchant: string; symbol: string; count: number; totalUsd: number; lastAt: number }[] };
 export type User = {
   email: string; active: boolean; settings: Settings; payees: Record<string, string>; items: Item[];
-  sources?: { inboxes: Inbox[]; forward: { address: string }; providers?: Provider[]; access?: "full" | "read" }; year?: Year;
+  sources?: { inboxes: Inbox[]; forward: { address: string }; providers?: Provider[] }; year?: Year;
 };
 export type Payment = { address: string; count: number; usdc: number };
 export type Grant = { session: string; permission?: Permission };

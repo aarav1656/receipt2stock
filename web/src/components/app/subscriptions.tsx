@@ -48,7 +48,7 @@ function Bills({ prices }: { prices: Prices }) {
               <li key={s.merchant + s.plan}>
                 <Logo name={s.merchant} />
                 <div><b>{s.plan}</b><small>buys {company(s.symbol)} ({ticker(s.symbol)}){price ? ", about " + shares((units(s.units) * 12) / price) + " sh a year" : ""}</small></div>
-                <span className="right">{money(units(s.units))} <small>a month · {money(units(s.units) * 12)} a year</small></span>
+                <span className="right">{money(units(s.units))}<small>a month</small><small>{money(units(s.units) * 12)} a year</small></span>
               </li>
             );
           })}

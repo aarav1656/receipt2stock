@@ -67,6 +67,11 @@
 .share-card b { font-size: 56px; font-weight: 800; font-stretch: 112%; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 .share-card span { color: #ffffffd9; }
 .share-logos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.share-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.unseen { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.unseen li { display: grid; justify-items: start; gap: 4px; padding: 14px; border-radius: 12px; border: 1.5px dashed var(--line); }
+.unseen small { font-size: 13px; line-height: 1.3; }
+.other.open { display: grid; gap: 12px; }
 .rise > li { animation: land 0.5s var(--out) both; }
 @keyframes land { from { opacity: 0; transform: translateY(-14px) scale(0.97); } }
 
@@ -89,6 +94,17 @@
 
 .providers { display: grid; gap: 10px; }
 .btn.provider { min-height: 56px; border-color: var(--ink); background: var(--panel); font-size: 17px; }
+.consent { margin: 0; display: grid; gap: 12px; }
+.consent figcaption { font-size: 15px; color: var(--ink-2); }
+.frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.frame { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; line-height: 1.35; }
+.frame > svg { color: var(--warn); }
+.frame p { font-weight: 650; }
+.frame i { display: block; height: 6px; width: 100%; border-radius: 3px; background: var(--line); }
+.frame i:nth-of-type(2) { width: 70%; }
+.frame .done { color: var(--ink-3); text-decoration: underline; }
+.tap { margin-top: auto; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; border: 2px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+.tap svg { flex: none; }
 .assure { display: grid; gap: 10px; font-size: 15px; color: var(--ink-2); }
 .assure li { display: flex; gap: 12px; align-items: center; }
 .assure svg { color: var(--accent); flex: none; }

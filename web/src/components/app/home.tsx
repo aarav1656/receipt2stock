@@ -112,6 +112,32 @@ function Filling({ items, threshold }: { items: Item[]; threshold: number }) {
   );
 }
 
+// the year in one glance, so the page says something before the first buy
+function YearTeaser() {
+  const year = useR2S().user?.year;
+  return (
+    <section className="card">
+      <div className="card-head"><h2>Your year</h2><Link href="/year">Open</Link></div>
+      {year?.merchants.length ? (
+        <>
+          <p className="figure">{money(year.totalUsd)} <span>across {year.purchases} {year.purchases === 1 ? "receipt" : "receipts"}</span></p>
+          <ul className="rows">
+            {year.merchants.slice(0, 4).map((m) => (
+              <li key={m.merchant}>
+                <Logo name={m.merchant} size={36} />
+                <div><b>{m.merchant}</b><small>buys {ticker(m.symbol)}</small></div>
+                <span className="right">{money(m.totalUsd)}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p className="muted">Connect your inbox and the last twelve months of what you paid these companies appears here.</p>
+      )}
+    </section>
+  );
+}
+
 function Portfolio({ prices }: { prices: Prices }) {
   const r = useR2S();
   const h = useHoldings(prices);
@@ -150,12 +176,13 @@ function Portfolio({ prices }: { prices: Prices }) {
         </section>
         <section className="card">
           <div className="card-head"><h2>Latest</h2><Link href="/activity">All activity</Link></div>
-          {items.length === 0 ? <p className="muted">Receipts show up here as they arrive.</p> : <ul className="slips">{items.slice(0, 4).map((i) => <ReceiptRow key={i.key} i={i} />)}</ul>}
+          {items.length === 0 ? <p className="muted">Receipts show up here as they arrive.</p> : <ul className="slips">{items.slice(0, 2).map((i) => <ReceiptRow key={i.key} i={i} />)}</ul>}
         </section>
       </div>
       <div className="col">
         <Allowance />
         <Filling items={items} threshold={r.user?.settings.threshold ?? 1} />
+        <YearTeaser />
       </div>
     </div>
   );
