@@ -6,12 +6,12 @@
 
 **You already pay Netflix, Uber and Amazon. Now you own a piece of them.**
 
-Set it up once, and your receipt emails buy tokenized stock in the companies you pay: your Netflix receipt buys Netflix, your ride buys Uber, your iCloud bill buys Apple. Coinbase Tokenized Stocks, bought with USDC on Base, straight into your own smart wallet. Zero taps per purchase, in any country where the tokens are offered.
+Set it up once, and your receipt emails buy tokenized stock in the companies you pay: your Netflix receipt buys Netflix, your ride buys Uber, your iCloud bill buys Apple. Coinbase Tokenized Stocks, bought with USDC on Base, straight into your own wallet. Zero taps per purchase, in any country where the tokens are offered.
 
 ## Set up once
 
-1. Connect a Base Account.
-2. Sign a weekly USDC allowance (Base Account Spend Permissions).
+1. Connect any Base wallet. Base Account comes first, every installed browser wallet is listed by name (EIP-6963: MetaMask, Rabby, Rainbow and the rest), and phone wallets connect over WalletConnect.
+2. Set a weekly USDC allowance. Base Account signs one Spend Permission. Any other wallet approves USDC and sets a weekly limit onchain, revocable in one transaction.
 3. Copy your private forwarding address.
 4. Set one mail filter. The app writes the sender list and shows each click:
    - **Gmail:** Settings, See all settings, Forwarding and POP/IMAP, Add a forwarding address. Enter the code Google sends, which appears in the app. Then Filters and Blocked Addresses, Create a new filter, paste the list into From, Create filter, tick Forward it to.
@@ -59,7 +59,7 @@ A curated ownership graph maps brands to their listed parent: Whole Foods, Audib
 | Rule | Enforced by |
 |---|---|
 | At most 5 USDC per buy | `MAX_USDC` |
-| At most your weekly allowance, revocable any time | SpendPermissionManager |
+| At most your weekly allowance, revocable any time | SpendPermissionManager (Base Account), `weeklyLimit` and `revoke` (any other wallet) |
 | Only listed tokenized stocks | `listed` |
 | Stock arrives in your wallet or the whole transaction reverts | balance check on your address |
 | One buy per batch of receipts | `used[account][receiptId]` |
@@ -69,7 +69,7 @@ Every buy is price checked: a stock buys only when a $500 order prices within 2%
 
 ## Evidence
 
-Real merchant emails with their original signatures, sent over real SMTP to the hosted inbox, buying real B20 stock tokens on a fork of Base mainnet with a real Coinbase Smart Wallet:
+Real merchant emails with their original signatures, sent over real SMTP to the hosted inbox, buying real B20 stock tokens on a fork of Base mainnet with a real Coinbase Smart Wallet. `--eoa` runs the same journey from a plain browser-style wallet that approves USDC and sets a weekly limit:
 
 ```
 node scripts/e2e-anvil.mjs --smtp
@@ -105,7 +105,7 @@ E2E PASS
 
 - `web/test/mail.test.mjs`: Apple and DoorDash verify by DKIM, an AWS bill verifies through Google's ARC seal, a changed total or sender is refused.
 - `web/test/subscriptions.test.mjs`: a plan counts when the receipt bills it, not when it is advertised in a footer.
-- `contracts/test/ReceiptBuyer.fork.t.sol`: buys land in the user's wallet, redirected routes revert, short fills revert, receipts buy once, allowance and revocation hold.
+- `contracts/test/ReceiptBuyer.fork.t.sol`: buys land in the user's wallet, redirected routes revert, short fills revert, receipts buy once, allowance and revocation hold on both authorization paths, and a pull above the weekly limit reverts.
 - `npm run scan` quotes every token in the official list. On 2026-12-10 20:41 UTC, 210 of 498 filled a $500 order within 2% (`web/data/markets.json`).
 
 ## Run it
@@ -118,7 +118,8 @@ cd web && npm install
 node scripts/init-env.mjs                    # writes ../.env with a dedicated agent wallet
 (cd ../contracts && forge test)
 npm test
-ANVIL_BIN=$(which anvil) node scripts/e2e-anvil.mjs
+ANVIL_BIN=$(which anvil) node scripts/e2e-anvil.mjs        # Base Account path
+ANVIL_BIN=$(which anvil) node scripts/e2e-anvil.mjs --eoa  # any other wallet
 ```
 
 Base mainnet:
@@ -142,6 +143,7 @@ node --env-file=../.env scripts/live-buy.mjs my-receipt.eml
 | `R2S_DATA_DIR` | where users and activity are stored, default `web/.data` |
 | `NEXT_PUBLIC_BUILDER_CODE` | Base Builder Code, appended to every transaction (ERC-8021) |
 | `NEXT_PUBLIC_RPC_URL` | optional Base RPC |
+| `NEXT_PUBLIC_WC_PROJECT_ID` | Reown project id, adds phone wallets over WalletConnect |
 | `R2S_LOOKBACK_BLOCKS` | how far back "recent payments" looks, default about a week |
 | `AI_GATEWAY_API_KEY` or `OPENROUTER_API_KEY`, `LLM_MODEL` | vision model for receipt photos only; email needs no model |
 | `ALLOW_UNKNOWN_COUNTRY` | set to 1 only for local runs, where no geolocation header exists |

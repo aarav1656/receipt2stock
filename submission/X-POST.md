@@ -10,7 +10,7 @@ My receipt emails buy tokenized stock in the company I paid. I set it up once an
 Receipt2Stock, on @base @buildonbase
 
 2/
-Setup: connect, sign a weekly USDC allowance, copy your address, add one mail filter in Gmail or Outlook.
+Setup: connect any Base wallet, set a weekly USDC allowance, copy your address, add one mail filter in Gmail or Outlook.
 
 After that the purchase is the only thing you do.
 
