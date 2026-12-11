@@ -24,3 +24,5 @@ Here is a real buy:
 
 5/
 Global by design, on Coinbase Tokenized Stocks. Built for @buildonbase Stocks Maxxing. Not offered to US persons. Tokenized stocks carry no voting rights.
+
+https://receipt2stock-production.up.railway.app

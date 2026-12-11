@@ -5,7 +5,7 @@ import { transport } from "./chain";
 
 export const config = createConfig({
   chains: [base],
-  connectors: [baseAccount({ appName: "Receipt2Stock" })],
+  connectors: [baseAccount({ appName: "Receipt2Stock", preference: { telemetry: false } })],
   transports: { [base.id]: transport },
   ssr: true,
 });

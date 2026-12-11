@@ -1,5 +1,7 @@
 # Receipt2Stock
 
+**Live app:** https://receipt2stock-production.up.railway.app
+
 Every purchase becomes ownership. Set it up once, and your receipt emails buy tokenized stock in the companies you pay: your Netflix receipt buys Netflix, your ride buys Uber, your iCloud bill buys Apple. Coinbase Tokenized Stocks, bought in USDC on Base, straight into your own smart wallet. Zero taps per purchase, in any country where the tokens are offered.
 
 ## Set up once

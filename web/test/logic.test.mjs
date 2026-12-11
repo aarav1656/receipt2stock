@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { blocked } from "../src/lib/geo.mjs";
+import { blocked, countryOf } from "../src/lib/geo.mjs";
 import { check, issue } from "../src/lib/session.mjs";
 import { findToken, overpriced, unitPrice } from "../src/lib/market.mjs";
 import { quote } from "../src/lib/route.mjs";
@@ -20,6 +20,15 @@ test("US and territories are blocked, unknown country blocks in production", () 
   assert.equal(blocked("IN", { NODE_ENV: "production" }), false);
   assert.equal(blocked(null, { NODE_ENV: "production" }), true);
   assert.equal(blocked(null, { NODE_ENV: "development" }), false);
+});
+
+test("on Railway the country comes from X-Real-IP, never from a client-sent geo header", async () => {
+  const env = { RAILWAY_ENVIRONMENT_NAME: "production", NODE_ENV: "production" };
+  const fetcher = async () => ({ ok: true, json: async () => ({ country: "US" }) });
+  const spoof = new Headers({ "x-vercel-ip-country": "IN", "x-real-ip": "8.8.8.8" });
+  assert.equal(await countryOf(spoof, env, fetcher), "US");
+  assert.equal(blocked(await countryOf(new Headers({ "x-vercel-ip-country": "IN" }), env, fetcher), env), true);
+  assert.equal(await countryOf(spoof, {}, fetcher), "IN");
 });
 
 test("ticker and company name must both match the official list", () => {
