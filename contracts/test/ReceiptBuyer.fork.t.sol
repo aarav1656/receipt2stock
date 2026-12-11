@@ -172,4 +172,82 @@ contract ReceiptBuyerForkTest is Test {
         vm.expectRevert(ReceiptBuyer.BadPermission.selector);
         _buy(MCD, 1e6, keccak256("c"), 1, data);
     }
+
+    // ---- any wallet: USDC approval plus a weekly limit, no smart account ----
+
+    function _eoa(uint256 approval, uint256 limit) internal returns (address eoa) {
+        eoa = makeAddr("browser-wallet");
+        vm.prank(WHALE);
+        USDC.transfer(eoa, 20e6);
+        vm.startPrank(eoa);
+        USDC.approve(address(buyer), approval);
+        if (limit != 0) buyer.setWeeklyLimit(limit);
+        vm.stopPrank();
+        account = eoa; // routes pay the stock to this wallet
+    }
+
+    function _pull(address eoa, address stock, uint160 usdc, bytes32 receiptId, bytes memory data) internal {
+        vm.prank(agent);
+        buyer.buyFromAllowance(eoa, usdc, stock, 1, receiptId, "latte", data);
+    }
+
+    function test_fork_eoa_receipt_buys_stock_into_the_wallet() public {
+        address eoa = _eoa(20e6, 8e6);
+        _pull(eoa, MCD, 2e6, keccak256("a"), _route(MCD, 2e6));
+        assertEq(USDC.balanceOf(eoa), 18e6, "usdc pulled from the wallet");
+        assertGt(IERC20(MCD).balanceOf(eoa), 0, "stock lands in the wallet");
+        assertEq(USDC.balanceOf(address(buyer)), 0, "buyer keeps no usdc");
+        assertEq(IERC20(MCD).balanceOf(address(buyer)), 0, "buyer keeps no stock");
+        assertEq(buyer.spendable(eoa), 6e6);
+    }
+
+    function test_fork_eoa_pull_above_the_weekly_limit_reverts() public {
+        address eoa = _eoa(20e6, 8e6);
+        _pull(eoa, MCD, 5e6, keccak256("a"), _route(MCD, 5e6));
+        bytes memory data = _route(MCD, 5e6);
+        vm.expectRevert(ReceiptBuyer.OverWeeklyLimit.selector);
+        _pull(eoa, MCD, 5e6, keccak256("b"), data);
+        // raising or re-setting the limit does not forget what was spent this week
+        vm.prank(eoa);
+        buyer.setWeeklyLimit(8e6);
+        assertEq(buyer.spendable(eoa), 3e6);
+        vm.warp(block.timestamp + 7 days);
+        assertEq(buyer.spendable(eoa), 8e6, "a new week starts empty");
+    }
+
+    function test_fork_eoa_approval_alone_or_revoked_cannot_be_pulled() public {
+        address eoa = _eoa(type(uint256).max, 0);
+        vm.expectRevert(ReceiptBuyer.OverWeeklyLimit.selector);
+        _pull(eoa, MCD, 1e6, keccak256("a"), "");
+        vm.startPrank(eoa);
+        buyer.setWeeklyLimit(8e6);
+        buyer.revoke();
+        vm.stopPrank();
+        vm.expectRevert(ReceiptBuyer.OverWeeklyLimit.selector);
+        _pull(eoa, MCD, 1e6, keccak256("b"), "");
+        assertEq(USDC.balanceOf(eoa), 20e6);
+    }
+
+    function test_fork_eoa_same_guards_as_the_permission_path() public {
+        address eoa = _eoa(20e6, 20e6);
+        vm.expectRevert(ReceiptBuyer.NotAgent.selector);
+        buyer.buyFromAllowance(eoa, 1e6, MCD, 1, bytes32(0), "", "");
+        vm.expectRevert(ReceiptBuyer.BadAmount.selector);
+        _pull(eoa, MCD, 5e6 + 1, bytes32(0), "");
+        vm.expectRevert(ReceiptBuyer.NotListed.selector);
+        _pull(eoa, address(USDC), 1e6, bytes32(0), "");
+        bytes memory data = _route(MCD, 2e6);
+        _pull(eoa, MCD, 2e6, keccak256("a"), data);
+        vm.expectRevert(ReceiptBuyer.ReceiptUsed.selector);
+        _pull(eoa, MCD, 2e6, keccak256("a"), data);
+    }
+
+    function test_fork_eoa_agent_cannot_redirect_the_stock() public {
+        address eoa = _eoa(20e6, 8e6);
+        account = agent; // a route that pays the agent
+        bytes memory data = _route(MCD, 2e6);
+        vm.expectRevert(ReceiptBuyer.TooLittleStock.selector);
+        _pull(eoa, MCD, 2e6, keccak256("a"), data);
+        assertEq(USDC.balanceOf(eoa), 20e6);
+    }
 }

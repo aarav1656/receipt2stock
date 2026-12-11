@@ -23,8 +23,9 @@ interface ISpendPermissionManager {
     function spend(SpendPermission calldata permission, uint160 value) external;
 }
 
-/// The spender of a Base Account Spend Permission. The agent can do exactly one thing with a user's allowance:
-/// turn at most MAX_USDC of it, once per receipt, into a listed tokenized stock delivered to that same user.
+/// The agent can do exactly one thing with a user's allowance: turn at most MAX_USDC of it, once per receipt, into a
+/// listed tokenized stock delivered to that same user. Two ways to grant it:
+/// a Base Account Spend Permission (buy), or a USDC approval plus a weekly limit from any wallet (buyFromAllowance).
 contract ReceiptBuyer is Ownable, ReentrancyGuard {
     using SafeERC20 for IERC20;
 
@@ -37,6 +38,9 @@ contract ReceiptBuyer is Ownable, ReentrancyGuard {
     address public agent;
     mapping(address stock => bool) public listed;
     mapping(address account => mapping(bytes32 receiptId => bool)) public used;
+    /// What the agent may pull from an account's USDC approval in one week; only the account sets it.
+    mapping(address account => uint256) public weeklyLimit;
+    mapping(address account => mapping(uint256 week => uint256)) public spentInWeek;
 
     event Bought(
         address indexed account,
@@ -47,6 +51,9 @@ contract ReceiptBuyer is Ownable, ReentrancyGuard {
         string memo
     );
 
+    event WeeklyLimitSet(address indexed account, uint256 amount);
+
+    error OverWeeklyLimit();
     error NotAgent();
     error BadPermission();
     error BadAmount();
@@ -71,6 +78,23 @@ contract ReceiptBuyer is Ownable, ReentrancyGuard {
         }
     }
 
+    function setWeeklyLimit(uint256 amount) public {
+        weeklyLimit[msg.sender] = amount;
+        emit WeeklyLimitSet(msg.sender, amount);
+    }
+
+    /// Stops every pull from the caller's USDC approval.
+    function revoke() external {
+        setWeeklyLimit(0);
+    }
+
+    /// What is left of the account's limit in the current week (weeks turn over every 7 days from the Unix epoch).
+    function spendable(address account) public view returns (uint256) {
+        uint256 limit = weeklyLimit[account];
+        uint256 spent = spentInWeek[account][block.timestamp / 7 days];
+        return limit > spent ? limit - spent : 0;
+    }
+
     /// signature is the user's EIP-712 spend permission; empty once the permission is approved onchain.
     function buy(
         SpendPermission calldata permission,
@@ -82,19 +106,58 @@ contract ReceiptBuyer is Ownable, ReentrancyGuard {
         string calldata memo,
         bytes calldata swapData
     ) external nonReentrant returns (uint256 stockOut) {
-        if (msg.sender != agent) revert NotAgent();
         address account = permission.account;
         if (permission.spender != address(this) || permission.token != address(USDC)) revert BadPermission();
-        if (usdcAmount == 0 || usdcAmount > MAX_USDC || minStockOut == 0) revert BadAmount();
-        if (!listed[stock]) revert NotListed();
-        if (used[account][receiptId]) revert ReceiptUsed();
-        used[account][receiptId] = true;
+        _claim(account, usdcAmount, stock, minStockOut, receiptId);
 
         uint256 stockBefore = IERC20(stock).balanceOf(account);
         uint256 usdcBefore = USDC.balanceOf(address(this));
         if (signature.length != 0 && !PERMISSIONS.approveWithSignature(permission, signature)) revert BadPermission();
         PERMISSIONS.spend(permission, usdcAmount);
+        stockOut = _swap(account, usdcAmount, stock, minStockOut, swapData, stockBefore);
+        emit Bought(account, stock, receiptId, usdcAmount - _refund(account, usdcBefore), stockOut, memo);
+    }
 
+    /// The same buy for a wallet that approved USDC to this contract and set a weekly limit.
+    function buyFromAllowance(
+        address account,
+        uint160 usdcAmount,
+        address stock,
+        uint256 minStockOut,
+        bytes32 receiptId,
+        string calldata memo,
+        bytes calldata swapData
+    ) external nonReentrant returns (uint256 stockOut) {
+        _claim(account, usdcAmount, stock, minStockOut, receiptId);
+        if (usdcAmount > spendable(account)) revert OverWeeklyLimit();
+        spentInWeek[account][block.timestamp / 7 days] += usdcAmount;
+
+        uint256 stockBefore = IERC20(stock).balanceOf(account);
+        uint256 usdcBefore = USDC.balanceOf(address(this));
+        USDC.safeTransferFrom(account, address(this), usdcAmount);
+        stockOut = _swap(account, usdcAmount, stock, minStockOut, swapData, stockBefore);
+        emit Bought(account, stock, receiptId, usdcAmount - _refund(account, usdcBefore), stockOut, memo);
+    }
+
+    /// The checks both paths share; marks the receipt id used.
+    function _claim(address account, uint160 usdcAmount, address stock, uint256 minStockOut, bytes32 receiptId)
+        private
+    {
+        if (msg.sender != agent) revert NotAgent();
+        if (usdcAmount == 0 || usdcAmount > MAX_USDC || minStockOut == 0) revert BadAmount();
+        if (!listed[stock]) revert NotListed();
+        if (used[account][receiptId]) revert ReceiptUsed();
+        used[account][receiptId] = true;
+    }
+
+    function _swap(
+        address account,
+        uint160 usdcAmount,
+        address stock,
+        uint256 minStockOut,
+        bytes calldata swapData,
+        uint256 stockBefore
+    ) private returns (uint256 stockOut) {
         USDC.forceApprove(ROUTER, usdcAmount);
         (bool ok, bytes memory ret) = ROUTER.call(swapData);
         if (!ok) {
@@ -106,9 +169,10 @@ contract ReceiptBuyer is Ownable, ReentrancyGuard {
 
         stockOut = IERC20(stock).balanceOf(account) - stockBefore;
         if (stockOut < minStockOut) revert TooLittleStock();
+    }
 
-        uint256 unspent = USDC.balanceOf(address(this)) - usdcBefore;
+    function _refund(address account, uint256 usdcBefore) private returns (uint256 unspent) {
+        unspent = USDC.balanceOf(address(this)) - usdcBefore;
         if (unspent != 0) USDC.safeTransfer(account, unspent);
-        emit Bought(account, stock, receiptId, usdcAmount - unspent, stockOut, memo);
     }
 }
