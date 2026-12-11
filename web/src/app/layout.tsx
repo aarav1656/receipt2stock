@@ -1,19 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, IBM_Plex_Mono } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import "./globals.css";
 
-const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif" });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-mono" });
+const mona = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font" });
+
+// never cached by a CDN in front: every visit passes the country check, and a deploy shows at once
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Receipt2Stock: own a piece of the companies you already pay",
-  description: "You already pay Netflix, Uber and Amazon. Set one mail filter and every receipt buys their tokenized stock with USDC on Base, into your own wallet.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "https://receipt2stock-production.up.railway.app"),
+  title: { default: "Receipt2Stock: own the companies you already pay", template: "%s | Receipt2Stock" },
+  description: "Every Netflix, Uber or Amazon receipt buys that company's stock with USDC on Base, into your own wallet.",
+  twitter: { card: "summary_large_image" },
 };
-export const viewport: Viewport = { themeColor: "#14351f" };
+export const viewport: Viewport = { themeColor: "#f4f5f8" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${mono.variable}`}>
+    <html lang="en" className={mona.variable}>
       <body>{children}</body>
     </html>
   );

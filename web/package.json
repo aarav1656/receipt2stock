@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@base-org/account": "latest",
+    "@phosphor-icons/react": "^2.1.10",
     "@tanstack/react-query": "^5.108.2",
     "@walletconnect/ethereum-provider": "^2.26.1",
     "mailauth": "^8.2.0",
