@@ -91,20 +91,25 @@ async function composio(method, path, body) {
 }
 const userId = (account) => "r2s-" + createHash("sha256").update(account.toLowerCase()).digest("hex").slice(0, 32);
 
+// Gmail meters reads per user per minute and says so with 403 rateLimitExceeded as well as 429.
+export const retryable = (status, data) => status === 429 || status >= 500 || (status === 403 && /rateLimitExceeded/i.test(JSON.stringify(data)));
+const WAITS = [2, 5, 15, 30, 60]; // seconds, long enough for the minute window to reset
+
 // retries what Gmail asks to be retried; answers the parsed body
 async function patient(call) {
+  const unit = Number(process.env.R2S_RETRY_MS) || 1000;
   for (let i = 0; ; i++) {
     const { status, data } = await call();
     if (status >= 200 && status < 300) return data;
     if (status === 401) throw new Error(ENDED);
-    if (i >= 3 || (status !== 429 && status < 500)) throw new Error("Gmail answered " + status);
-    await new Promise((f) => setTimeout(f, 1000 * 2 ** i));
+    if (i >= WAITS.length || !retryable(status, data)) throw new Error("Gmail answered " + status);
+    await new Promise((f) => setTimeout(f, WAITS[i] * unit));
   }
 }
 const direct = (access) => (path) =>
   patient(async () => {
     const r = await fetch(gmailApi() + path, { headers: { authorization: "Bearer " + access }, cache: "no-store" });
-    return { status: r.status, data: r.ok ? await r.json() : null };
+    return { status: r.status, data: await r.json().catch(() => null) };
   });
 const proxied = (account, connection) => (path) =>
   patient(() => composio("POST", "/tools/execute/proxy", { connected_account_id: connection, user_id: userId(account), method: "GET", endpoint: "https://gmail.googleapis.com/gmail/v1/users/me/" + path }));

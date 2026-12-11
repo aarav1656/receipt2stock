@@ -1,7 +1,7 @@
 // The pure parts of the inbox connect: what is searched, what counts as history, who a sign in belongs to.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mode, open, parseState, providers, queries, readState, seal, senders, signState } from "../src/lib/inbox.mjs";
+import { mode, open, parseState, providers, queries, rawMessage, reader, readState, retryable, seal, senders, signState } from "../src/lib/inbox.mjs";
 import { arrival, refund, yearOf } from "../src/lib/ledger.mjs";
 import { BRANDS, merchantFor } from "../src/lib/merchants.mjs";
 
@@ -16,6 +16,27 @@ test("the search names only merchant senders, receipt words and the last 12 mont
   assert.ok(q.length > 1 && q.every((x) => x.length < 1000 && /^from:\{[^}]+\} subject:\{[^}]+\} newer_than:365d$/.test(x)));
   assert.equal(q.flatMap((x) => x.match(/^from:\{([^}]+)\}/)[1].split(" ")).length, all.length);
   assert.match(queries(1_700_000_000_000)[0], / after:1699996400$/);
+});
+
+test("a full minute quota is waited out, a refusal is not", async () => {
+  const quota = { error: { code: 403, errors: [{ reason: "rateLimitExceeded" }] } };
+  assert.ok(retryable(403, quota) && retryable(429, null) && retryable(503, null));
+  assert.ok(!retryable(403, { error: { errors: [{ reason: "insufficientPermissions" }] } }) && !retryable(404, null));
+  Object.assign(process.env, { R2S_RETRY_MS: "1", R2S_GOOGLE_BASE: "http://gmail.test", GOOGLE_CLIENT_ID: "id", GOOGLE_CLIENT_SECRET: "x", R2S_TOKEN_KEY: "11".repeat(32), R2S_GMAIL_PROVIDER: "google" });
+  const real = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async (url) => {
+    if (String(url).endsWith("/token")) return Response.json({ access_token: "a" });
+    return ++calls < 4 ? Response.json(quota, { status: 403 }) : Response.json({ raw: "aGk" });
+  };
+  try {
+    const get = await reader("0x1", { token: seal("refresh") });
+    assert.equal(String(await rawMessage(get, "1")), "hi");
+    assert.equal(calls, 4);
+  } finally {
+    globalThis.fetch = real;
+    delete process.env.R2S_GOOGLE_BASE;
+  }
 });
 
 test("a receipt sent before the connect is history, one sent after is live", () => {
