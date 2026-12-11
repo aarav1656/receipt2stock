@@ -18,7 +18,7 @@ export default function Privacy() {
         <li>Your wallet address, your settings and the purchases made for you.</li>
         <li>Your Google refresh token, encrypted with AES-256-GCM.</li>
       </ul>
-      <p>Message bodies and subjects of anything else are never stored.</p>
+      <p>Message bodies are never stored. After you connect, a subject line is kept only for a receipt with no readable total, or a refund notice with no matching purchase, so you can recognise it in your activity. Other subjects are never stored.</p>
 
       <h2>Removing access</h2>
       <p>Disconnect in <Link href="/settings">settings</Link> revokes access at Google and deletes the token. You can also remove access at any time from your Google account permissions.</p>

@@ -21,6 +21,9 @@ export async function countryOf(headers, env = process.env, fetcher = fetch) {
   }
 }
 
+// Google reviews the OAuth app from the US and must be able to read the privacy policy. Reading it enables nothing.
+export const exempt = (pathname) => pathname === "/privacy" || pathname === "/icon.svg";
+
 export function blocked(country, env = process.env) {
   if (country) return US.has(country.toUpperCase());
   return env.NODE_ENV === "production" && env.ALLOW_UNKNOWN_COUNTRY !== "1";
