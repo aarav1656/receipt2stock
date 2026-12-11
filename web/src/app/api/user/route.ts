@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getAddress, isAddress, isAddressEqual, type Address } from "viem";
 import { BUYER, USDC } from "@/lib/chain";
 import { BRANDS } from "@/lib/merchants.mjs";
-import { register, setPayee, stop, updateSettings, userOf, type User } from "@/lib/engine";
+import { recentPayments, register, setPayee, stop, updateSettings, userOf, type User } from "@/lib/engine";
 import type { Permission } from "@/lib/execute";
 import { check } from "@/lib/session.mjs";
 
@@ -26,6 +26,14 @@ function owner(req: NextRequest, account: unknown): Address | null {
 export async function GET(req: NextRequest) {
   const account = owner(req, req.nextUrl.searchParams.get("account"));
   if (!account) return bad("authorize the agent again", 401);
+  if (req.nextUrl.searchParams.has("payments")) {
+    try {
+      return NextResponse.json({ payments: await recentPayments(account) });
+    } catch (e) {
+      console.warn("payments", (e as Error).message.split("\n")[0]);
+      return bad("could not read your recent payments, try again", 502);
+    }
+  }
   const user = userOf(account);
   return NextResponse.json({ user: user ? view(user) : null });
 }

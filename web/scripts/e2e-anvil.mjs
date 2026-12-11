@@ -65,6 +65,8 @@ try {
     R2S_DATA_DIR: DATA,
     R2S_TICK_MS: "3000",
     R2S_CONFIRMATIONS: "0",
+    R2S_LOOKBACK_BLOCKS: "3", // only the fork's own blocks
+    HOSTINGER_MAIL_TOKEN: "", // the live mailbox is not part of this run
     R2S_MAX_AGE_DAYS: "100000", // the sample emails are real, so they are not new
   };
   execFileSync("node", ["scripts/deploy.mjs"], { cwd: web, env, stdio: ["ignore", "ignore", "inherit"] });
@@ -104,20 +106,26 @@ try {
   assert.equal(first.status, "pending");
   assert.equal(await usdc(), start0, "nothing is spent below the threshold");
 
-  // 2. the user pays a shop they named as Apple, from their own wallet: the bucket fills and AAPL is bought
+  // 2. the user pays a shop from their own wallet; the app lists that address, the user names it once
+  await anvil("anvil_setBalance", [user.owner.address, "0xde0b6b3a7640000"]);
+  const payShop = async (units) => user.mined(await user.wallet.writeContract({ account: user.owner, address: user.smart.address, abi: parseAbi(["function execute(address,uint256,bytes) payable"]), functionName: "execute", args: [USDC, 0n, encodeFunctionData({ abi: erc20, functionName: "transfer", args: [SHOP, units] })] }));
+  await payShop(1_000_000n);
+  const listed = await user.api("GET", null, {}, "&payments");
+  assert.deepEqual(listed.body.payments?.map((p) => [p.address.toLowerCase(), p.usdc]), [[SHOP, 1]], JSON.stringify(listed.body));
+  console.log("\n[recent payments]", JSON.stringify(listed.body.payments));
+  await wait(7000); // two ticks: the cursor passes the payment made before the address had a name
   const named = await user.api("POST", { payee: { address: SHOP, merchant: "Apple" } });
   assert.equal(named.code, 200, JSON.stringify(named.body));
-  await anvil("anvil_setBalance", [user.owner.address, "0xde0b6b3a7640000"]);
-  const pay = encodeFunctionData({ abi: erc20, functionName: "transfer", args: [SHOP, 3_000_000n] });
   const before = await ui("AAPLc");
-  await user.mined(await user.wallet.writeContract({ account: user.owner, address: user.smart.address, abi: parseAbi(["function execute(address,uint256,bytes) payable"]), functionName: "execute", args: [USDC, 0n, pay] }));
+  // the next payment counts: the bucket fills and AAPL is bought
+  await payShop(3_000_000n);
   const bought = await until("the AAPL buy", async () => {
     const all = await items();
     return all.filter((i) => i.symbol === "AAPLc" && i.status === "bought").length === 2 && all;
   });
   const after = await ui("AAPLc");
   assert.ok(after > before, "balanceOfUI must increase");
-  assert.equal(start0 - (await usdc()), 5_000_000n, "3 USDC to the shop and 2 USDC into AAPL");
+  assert.equal(start0 - (await usdc()), 6_000_000n, "4 USDC to the shop and 2 USDC into AAPL");
   const tx = bought.find((i) => i.symbol === "AAPLc").tx;
   console.log("[wallet] paid the shop 3 USDC; balanceOfUI(AAPLc)", before, "->", after, "tx", tx);
 

@@ -1,7 +1,7 @@
 // Purchases come in (receipt mail, wallet payments, a photo), set aside USDC per stock, and buy when a bucket fills.
 import { createHash, randomBytes } from "node:crypto";
-import { erc20Abi, getAddress, type Address, type Hex } from "viem";
-import { USDC, client } from "./chain";
+import { createPublicClient, erc20Abi, getAddress, http, type Address, type Hex } from "viem";
+import { BUYER, USDC, client } from "./chain";
 import { execute, isUsed, type Permission } from "./execute";
 import { dkimSummary, mailbox, recipients } from "./hostinger.mjs";
 import { add, allocation, cleanSettings, due, refund, DEFAULT_SETTINGS } from "./ledger.mjs";
@@ -15,6 +15,7 @@ export type Item = {
   status: "pending" | "bought" | "cancelled" | "refunded" | "skipped" | "info";
   symbol?: string; units?: string; total?: number; currency?: string; proof?: string; note?: string;
   tx?: string; shares?: number; batch?: Hex; batchAt?: number; retryAt?: number; link?: string; code?: string;
+  plan?: string; yearly?: boolean; sent?: number; // a subscription named on the receipt, and when it was sent
 };
 export type Settings = typeof DEFAULT_SETTINGS;
 export type User = {
@@ -67,7 +68,7 @@ export const stop = (account: string) => change(account, (user) => ({ ...Object.
 export const updateSettings = (account: string, settings: unknown) =>
   change(account, (user) => ({ ...Object.assign(user, { settings: cleanSettings(settings as Settings) }) }));
 
-type Purchase = { key: string; source: Item["source"]; merchant: string; symbol: string; total: number; currency: string; proof?: string };
+type Purchase = { key: string; source: Item["source"]; merchant: string; symbol: string; total: number; currency: string; proof?: string; plan?: string; yearly?: boolean; sent?: number };
 
 export async function addPurchase(account: string, p: Purchase) {
   const usd = await toUsd(p.total, p.currency);
@@ -106,7 +107,7 @@ export async function ingestMail(raw: Buffer, to: string[]) {
       await note(account, { ...seen, key: mail.key, source: "email", status: "skipped", note: "No total found in " + mail.subject });
       return { status: "no-total" as const, merchant: mail.brand };
     }
-    const added = await addPurchase(account, { ...seen, ...mail.amount, key: mail.key, source: "email" });
+    const added = await addPurchase(account, { ...seen, ...mail.amount, key: mail.key, source: "email", sent: mail.sent, plan: mail.plan, yearly: mail.yearly });
     if (added !== "added") return { status: added, merchant: mail.brand };
     await flush(account);
     const item = userOf(account)!.items.find((i) => i.key === mail.key)!;
@@ -188,6 +189,27 @@ async function watchWallet(user: User, head: bigint) {
   }
   // the cursor moves even with no merchants named, so naming one later never buys for old payments
   await change(user.account, (u) => void (u.watchFromBlock = String(to + 1n)));
+}
+
+// Addresses this wallet has sent USDC to lately, for the user to name as merchants.
+const LOOKBACK = BigInt(process.env.R2S_LOOKBACK_BLOCKS ?? 300_000); // about a week of Base blocks
+const SPAN = 50_000n; // the widest log query publicnode answers
+const logs = process.env.NEXT_PUBLIC_RPC_URL ? client : createPublicClient({ transport: http("https://base-rpc.publicnode.com") });
+
+export async function recentPayments(account: Address) {
+  const named = userOf(account)?.payees ?? {};
+  const head = await logs.getBlockNumber();
+  const ranges: [bigint, bigint][] = [];
+  for (let to = head; to > head - LOOKBACK; to -= SPAN) ranges.push([to - (LOOKBACK < SPAN ? LOOKBACK : SPAN) + 1n, to]);
+  const found = await Promise.all(ranges.map(([fromBlock, toBlock]) => logs.getContractEvents({ address: USDC, abi: erc20Abi, eventName: "Transfer", args: { from: account }, fromBlock, toBlock })));
+  const paid = new Map<Address, { count: number; usdc: number; block: bigint }>();
+  for (const log of found.flat()) {
+    const to = getAddress(log.args.to!);
+    if (to in named || to === USDC || to === account || (BUYER && to === getAddress(BUYER))) continue;
+    const p = paid.get(to) ?? { count: 0, usdc: 0, block: 0n };
+    paid.set(to, { count: p.count + 1, usdc: p.usdc + Number(log.args.value) / 1e6, block: log.blockNumber > p.block ? log.blockNumber : p.block });
+  }
+  return [...paid].sort((a, b) => Number(b[1].block - a[1].block)).slice(0, 6).map(([address, { count, usdc }]) => ({ address, count, usdc }));
 }
 
 async function resend(path: string) {

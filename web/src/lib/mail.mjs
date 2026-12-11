@@ -5,6 +5,7 @@ import PostalMime from "postal-mime";
 import { dkimVerify } from "mailauth/lib/dkim/verify";
 import { arc } from "mailauth/lib/arc";
 import { merchantFor, within } from "./merchants.mjs";
+import { planOf } from "./subscriptions.mjs";
 
 export class Rejected extends Error {}
 const reject = (why) => {
@@ -185,6 +186,8 @@ export async function readMail(raw, { resolver, maxAgeDays = 14, now = Date.now(
     subject: subject.slice(0, 120),
     amount,
     order,
+    sent: sentAt,
+    ...planOf(brand.name, subject, body),
     key: "0x" + sha(brand.root + "|" + identity),
   };
 }

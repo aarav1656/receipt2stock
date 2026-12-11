@@ -41,8 +41,8 @@ export async function onboard({ chain, transport, agent, userKey, app, spender, 
     message: { ...permission, allowance: BigInt(permission.allowance), salt: 1n },
   });
 
-  const api = async (method, body, headers = {}) => {
-    const r = await fetch(app + "/api/user" + (method === "GET" ? "?account=" + smart.address : ""), {
+  const api = async (method, body, headers = {}, query = "") => {
+    const r = await fetch(app + "/api/user" + (method === "GET" ? "?account=" + smart.address + query : ""), {
       method, headers: { "x-session": session, ...headers }, body: body && JSON.stringify({ account: smart.address, ...body }),
     });
     return { code: r.status, body: await r.json() };

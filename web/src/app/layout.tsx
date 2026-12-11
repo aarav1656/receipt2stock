@@ -6,8 +6,8 @@ const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "Receipt2Stock: every purchase becomes ownership",
-  description: "Your email receipts buy tokenized stock in the company you paid, in USDC on Base, to your own wallet. Set up once.",
+  title: "Receipt2Stock: own a piece of the companies you already pay",
+  description: "You already pay Netflix, Uber and Amazon. Set one mail filter and every receipt buys their tokenized stock with USDC on Base, into your own wallet.",
 };
 export const viewport: Viewport = { themeColor: "#14351f" };
 

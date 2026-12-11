@@ -22,6 +22,7 @@ test("a real Apple invoice verifies by DKIM and reads as AAPL, CHF 3.00", async 
   assert.equal(mail.kind, "receipt");
   assert.deepEqual(mail.amount, { total: 3, currency: "CHF" });
   assert.equal(mail.order, "MSHJJ9TTF1");
+  assert.equal(mail.plan, undefined); // an app purchase, though its footer talks about subscriptions
 });
 
 test("a real DoorDash receipt verifies by DKIM and reads as DASH", async () => {

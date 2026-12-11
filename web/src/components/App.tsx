@@ -7,6 +7,7 @@ import { spendPermissionManagerAbi, spendPermissionManagerAddress } from "@/lib/
 import { BUYER, DATA_SUFFIX, USDC, stockAbi } from "@/lib/chain";
 import { sessionMessage } from "@/lib/session-message.mjs";
 import { BRANDS } from "@/lib/merchants.mjs";
+import { subscriptions } from "@/lib/subscriptions.mjs";
 import markets from "../../data/markets.json";
 import type { Item, Settings } from "@/lib/engine";
 import type { Permission } from "@/lib/execute";
@@ -18,7 +19,10 @@ const key = (a: string) => "receipt2stock:" + a.toLowerCase();
 const shares = (n: number) => n.toFixed(n < 0.001 ? 6 : 4);
 const usd = (units: string | number) => "$" + (Number(units) / 1e6).toFixed(2);
 const ticker = (symbol: string) => symbol.replace(/c$/, "");
-const STARTERS = ["Netflix", "Uber", "Amazon", "Apple", "Google", "DoorDash"];
+const STARTERS = ["Netflix", "Uber", "Amazon", "Apple", "YouTube", "Google", "Microsoft", "DoorDash"];
+// what people already pay, and the ticker that company's receipt buys
+const TAPE = [["Netflix", "Netflix"], ["Uber", "Uber"], ["Amazon Prime", "Amazon"], ["iCloud", "Apple"], ["YouTube Premium", "YouTube"], ["Microsoft 365", "Microsoft"]]
+  .map(([paid, brand]) => [paid, BRANDS.find((b) => b.name === brand)!.symbol]);
 const DEFAULTS: Settings = { mode: "flat", flat: 1, pct: 10, cap: 5, threshold: 1 };
 
 export function App() {
@@ -31,6 +35,7 @@ export function App() {
   const [weekly, setWeekly] = useState(10);
   const [settings, setSettings] = useState<Settings>(DEFAULTS);
   const [picked, setPicked] = useState<string[]>(STARTERS);
+  const [mailbox, setMailbox] = useState<"gmail" | "outlook">("gmail");
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
 
@@ -128,12 +133,21 @@ export function App() {
       void server.refetch();
     });
 
-  const filter = BRANDS.filter((b) => picked.includes(b.name)).flatMap((b) => b.domains).join(" OR ");
+  const domains = BRANDS.filter((b) => picked.includes(b.name)).flatMap((b) => b.domains);
+  const subs = subscriptions(user?.items ?? []);
+  const monthly = subs.reduce((s, x) => s + x.units, 0);
   const on = !!user?.active;
   const pending = (user?.items ?? []).filter((i) => i.status === "pending");
   const buckets = [...new Set(pending.map((i) => i.symbol!))].map((symbol) => ({
     symbol, units: pending.filter((i) => i.symbol === symbol).reduce((s, i) => s + Number(i.units), 0),
   }));
+
+  const chip = (b: (typeof BRANDS)[number]) => (
+    <label key={b.name} data-on={picked.includes(b.name)}>
+      <input type="checkbox" checked={picked.includes(b.name)} onChange={() => setPicked(picked.includes(b.name) ? picked.filter((p) => p !== b.name) : [...picked, b.name])} />
+      {b.name}
+    </label>
+  );
 
   return (
     <main>
@@ -146,8 +160,20 @@ export function App() {
         )}
       </header>
 
-      <h1>Every purchase becomes <em>ownership.</em></h1>
-      <p className="lede">Your Netflix receipt buys Netflix. Set it up once: receipts forward themselves, and the stock lands in your own wallet.</p>
+      <h1>You already pay Netflix, Uber and Amazon. <em>Now you own a piece of them.</em></h1>
+      <p className="lede">Set it up once. Every receipt your inbox forwards buys that company&apos;s stock with USDC on Base, into your own wallet. Nothing to do per purchase.</p>
+
+      {!on && (
+        <section className="paper print tape">
+          <dl>
+            <div className="head"><dt>You pay</dt><dd>You own</dd></div>
+            {TAPE.map(([paid, symbol]) => (
+              <div key={paid}><dt>{paid}</dt><dd>{ticker(symbol)}</dd></div>
+            ))}
+          </dl>
+          <p className="stamp" aria-hidden="true">Owned</p>
+        </section>
+      )}
 
       <ol className="steps">
         <Step n={1} title="Connect your wallet" done={!!address}>
@@ -168,31 +194,61 @@ export function App() {
             </>
           )}
         </Step>
-        <Step n={3} title="Copy your forwarding address">
+        <Step n={3} title="Copy your address">
           {user?.email && <Copy value={user.email} />}
         </Step>
-        <Step n={4} title="Set one email filter">
+        <Step n={4} title="Set one mail filter">
           {user?.email && (
             <>
-              <div className="chips">
-                {BRANDS.map((b) => (
-                  <label key={b.name} data-on={picked.includes(b.name)}>
-                    <input type="checkbox" checked={picked.includes(b.name)} onChange={() => setPicked(picked.includes(b.name) ? picked.filter((p) => p !== b.name) : [...picked, b.name])} />
-                    {b.name}
-                  </label>
+              <div className="chips">{BRANDS.filter((b) => STARTERS.includes(b.name)).map(chip)}</div>
+              <details>
+                <summary>All {BRANDS.length} brands</summary>
+                <div className="chips">{BRANDS.filter((b) => !STARTERS.includes(b.name)).map(chip)}</div>
+              </details>
+              <div className="tabs" role="group" aria-label="Mailbox">
+                {(["gmail", "outlook"] as const).map((m) => (
+                  <button key={m} className="link" aria-pressed={mailbox === m} onClick={() => setMailbox(m)}>{m === "gmail" ? "Gmail" : "Outlook"}</button>
                 ))}
               </div>
-              <ol>
-                <li>Gmail, Settings, Forwarding: add your address. Gmail sends a code, and it appears below within a minute.</li>
-                <li>Gmail, Settings, Filters, Create new filter. Paste this into From:<Copy value={filter} /></li>
-                <li>Create filter, tick Forward it to, pick your address. In Outlook, make a rule with Redirect to.</li>
-              </ol>
+              {mailbox === "gmail" ? (
+                <ol>
+                  <li>Open Settings (the gear), <b>See all settings</b>, <b>Forwarding and POP/IMAP</b>, <b>Add a forwarding address</b>. Paste your address, then Next, Proceed, OK.</li>
+                  <li>Google sends a code to that address. It appears under Activity within a minute. Enter it in Gmail and press <b>Verify</b>.</li>
+                  <li>Open <b>Filters and Blocked Addresses</b>, <b>Create a new filter</b>, and paste this into <b>From</b>:<Copy value={domains.join(" OR ")} /></li>
+                  <li>Press <b>Create filter</b>, tick <b>Forward it to</b>, choose your address, then <b>Create filter</b>.</li>
+                </ol>
+              ) : (
+                <ol>
+                  <li>Open Settings (the gear), <b>Mail</b>, <b>Rules</b>, <b>Add new rule</b>, and name it Receipts.</li>
+                  <li>Add the condition <b>Sender address includes</b>. Type each of these and press Enter:<Copy value={domains.join(" ")} /></li>
+                  <li>Add the action <b>Redirect to</b> and paste your address. Redirect keeps the merchant&apos;s signature on the mail.</li>
+                  <li>Press <b>Save</b>.</li>
+                </ol>
+              )}
             </>
           )}
         </Step>
       </ol>
       {error && <p className="error" role="alert">{error}</p>}
       {server.error && <p className="error" role="alert">{(server.error as Error).message}</p>}
+
+      {subs.length > 0 && (
+        <section className="paper">
+          <h2>Your subscriptions</h2>
+          <dl>
+            {subs.map((s) => {
+              const price = markets.buyable.find((m) => m.symbol === s.symbol)?.priceUsd;
+              return (
+                <div key={s.merchant + s.plan}>
+                  <dt>{s.plan} → {ticker(s.symbol)}</dt>
+                  <dd>{usd(s.units)} a month{price ? <small> about {shares(s.units / 1e6 / price)} sh</small> : null}</dd>
+                </div>
+              );
+            })}
+            <div className="total"><dt>A year of this</dt><dd>{usd(monthly * 12)} in stock</dd></div>
+          </dl>
+        </section>
+      )}
 
       {buckets.length > 0 && (
         <section className="paper">
@@ -226,21 +282,17 @@ export function App() {
         </section>
       )}
 
-      {on && grant && (
-        <details className="till">
-          <summary>Pay merchants in USDC from this wallet? Name them once.</summary>
-          <Payees list={user.payees} busy={!!busy} set={(payee, merchant) => run("Saving", async () => { await call("POST", grant.session, { account: address, payee: { address: payee, merchant } }); await server.refetch(); })} />
-        </details>
-      )}
+      {on && grant && <Payees account={address!} list={user.payees} busy={!!busy} load={() => fetch("/api/user?payments&account=" + address, { headers: { "x-session": grant.session } }).then(async (r) => {
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.error);
+        return data.payments as Payment[];
+      })} set={(payee, merchant) => run("Saving", async () => { await call("POST", grant.session, { account: address, payee: { address: payee, merchant } }); await server.refetch(); })} />}
 
       {on && (
-        <details className="till">
-          <summary>Paid in a shop with no email receipt? Snap it.</summary>
-          <label className="shoot">
-            <input type="file" accept="image/*" disabled={!!busy} onChange={(e) => { void photo(e.target.files?.[0]); e.target.value = ""; }} />
-            <span>{busy || "Upload a receipt photo"}</span>
-          </label>
-        </details>
+        <label className="photo">
+          Paid in a shop with no email receipt? <span>{busy || "Add a photo"}</span>
+          <input type="file" accept="image/*" disabled={!!busy} onChange={(e) => { void photo(e.target.files?.[0]); e.target.value = ""; }} />
+        </label>
       )}
 
       <footer>Tokenized stocks give economic exposure, not voting or company rights. Not offered to US persons. Not investment advice.</footer>
@@ -276,22 +328,44 @@ function Rules({ settings: s, save }: { settings: Settings; save: (s: Settings) 
   );
 }
 
-function Payees({ list, busy, set }: { list: Record<string, string>; busy: boolean; set: (address: string, merchant: string) => void }) {
-  const [address, setAddress] = useState("");
-  const [merchant, setMerchant] = useState("Uber");
+type Payment = { address: string; count: number; usdc: number };
+
+// Name a merchant's address once; every later USDC payment to it buys that company's stock.
+function Payees({ account, list, busy, load, set }: { account: string; list: Record<string, string>; busy: boolean; load: () => Promise<Payment[]>; set: (address: string, merchant: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const [typed, setTyped] = useState("");
+  const recent = useQuery({ queryKey: ["payments", account, Object.keys(list).length], queryFn: load, enabled: open, retry: false });
   return (
-    <div className="payees">
-      <input aria-label="Merchant wallet address" placeholder="0x address you pay" value={address} onChange={(e) => setAddress(e.target.value.trim())} />
-      <select aria-label="Merchant" value={merchant} onChange={(e) => setMerchant(e.target.value)}>
+    <details className="till" onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <summary>Pay merchants in USDC from this wallet? Name them once.</summary>
+      <div className="payees">
+        {Object.entries(list).map(([a, m]) => (
+          <p key={a}>{m} · {a.slice(0, 8)}…{a.slice(-4)} <button className="link" onClick={() => set(a, "")}>remove</button></p>
+        ))}
+        {recent.isFetching && <p>Reading your recent payments from Base…</p>}
+        {recent.error && <p className="error" role="alert">{(recent.error as Error).message}</p>}
+        {recent.data?.length === 0 && <p>No unnamed USDC payments in the last week. Paste an address below.</p>}
+        {recent.data?.map((p) => (
+          <Payee key={p.address} busy={busy} set={set} address={p.address}>
+            <a href={"https://basescan.org/address/" + p.address} target="_blank" rel="noreferrer">{p.address.slice(0, 8)}…{p.address.slice(-4)}</a> · {p.count} × · ${p.usdc.toFixed(2)}
+          </Payee>
+        ))}
+        <input aria-label="Merchant wallet address" placeholder="Or paste a 0x address you pay" value={typed} onChange={(e) => setTyped(e.target.value.trim())} />
+        {/^0x[0-9a-fA-F]{40}$/.test(typed) && <Payee busy={busy} set={(a, m) => { set(a, m); setTyped(""); }} address={typed}>This address</Payee>}
+      </div>
+    </details>
+  );
+}
+
+function Payee({ address, busy, set, children }: { address: string; busy: boolean; set: (address: string, merchant: string) => void; children: ReactNode }) {
+  return (
+    <p className="payee">
+      <span>{children}</span>
+      <select aria-label={"Merchant for " + address} defaultValue="" disabled={busy} onChange={(e) => e.target.value && set(address, e.target.value)}>
+        <option value="">is…</option>
         {BRANDS.map((b) => <option key={b.name}>{b.name}</option>)}
       </select>
-      <button disabled={busy || !/^0x[0-9a-fA-F]{40}$/.test(address)} onClick={() => { set(address, merchant); setAddress(""); }}>Add</button>
-      <ul>
-        {Object.entries(list).map(([a, m]) => (
-          <li key={a}>{m}: {a.slice(0, 8)}…{a.slice(-4)} <button className="link" onClick={() => set(a, "")}>remove</button></li>
-        ))}
-      </ul>
-    </div>
+    </p>
   );
 }
 
@@ -307,22 +381,32 @@ function Copy({ value }: { value: string }) {
 
 function Line({ i }: { i: Item }) {
   const name = i.symbol ? ticker(i.symbol) : "";
-  const outcome = {
-    pending: <>{usd(i.units ?? 0)} set aside for {name}</>,
-    bought: <>bought {i.shares ? shares(i.shares) : ""} {name} with {usd(i.units ?? 0)}</>,
-    cancelled: <>refunded before buying, {usd(i.units ?? 0)} released</>,
-    refunded: <>refunded, the {name} stays yours</>,
-    skipped: <>nothing bought</>,
-    info: <>{i.code ? <>code <b>{i.code}</b></> : null} {i.link && <a href={i.link} target="_blank" rel="noreferrer">Confirm forwarding</a>}</>,
-  }[i.status];
+  const tx = i.tx && (
+    <>
+      <a href={`https://basescan.org/tx/${i.tx}`} target="_blank" rel="noreferrer">basescan {i.tx.slice(0, 10)}…</a> · <a href={`/c/${i.tx}`}>share card</a>
+    </>
+  );
+  const proof = i.proof?.startsWith("USDC payment") ? "Paid from your wallet" : i.source === "photo" ? "Receipt photo" : i.proof;
   return (
     <li data-status={i.status}>
       <p>
-        <b>{i.merchant}</b> {i.total ? <>{i.total.toLocaleString()} {i.currency}</> : null} → {outcome}
+        <b>{i.merchant}</b> {i.total ? <>{i.total.toLocaleString()} {i.currency}</> : null}
+        {i.status === "skipped" && " · nothing bought"}
+        {i.status === "cancelled" && <> · refunded before buying, {usd(i.units ?? 0)} released</>}
+        {i.status === "refunded" && <> · refunded, the {name} stays yours</>}
+        {i.code && <> · code <b>{i.code}</b></>}
+        {i.link && <> · <a href={i.link} target="_blank" rel="noreferrer">Confirm forwarding</a></>}
       </p>
+      {(i.status === "pending" || i.status === "bought") && (
+        <ol className="track">
+          <li data-on>{i.source === "email" ? "Receipt verified" : "Purchase seen"}</li>
+          <li data-on>{usd(i.units ?? 0)} {i.status === "pending" ? "pending for " + name : "set aside"}</li>
+          <li data-on={i.status === "bought"}>{i.status === "bought" ? "Bought " + (i.shares ? shares(i.shares) + " " : "") + name : "Bought"}</li>
+        </ol>
+      )}
       <small>
-        {[i.proof?.startsWith("USDC payment") ? "Paid from your wallet" : i.proof, i.note].filter(Boolean).join(" · ")}
-        {i.tx && <> · <a href={`https://basescan.org/tx/${i.tx}`} target="_blank" rel="noreferrer">tx {i.tx.slice(0, 10)}…</a> · <a href={`/c/${i.tx}`}>share card</a></>}
+        {[proof, i.note].filter(Boolean).join(" · ")}
+        {tx && <> · {tx}</>}
       </small>
     </li>
   );
