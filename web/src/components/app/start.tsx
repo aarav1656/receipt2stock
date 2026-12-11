@@ -87,7 +87,7 @@ function ConsentGuide() {
           <i /><i />
           <span className="done">Advanced</span>
           <i />
-          <span className="tap url">Go to receipt2stock-production.up.railway.app<HandPointing size={18} weight="fill" /></span>
+          <span className="tap url"><span>Go to receipt2stock-<wbr />production.<wbr />up.railway.app</span><HandPointing size={18} weight="fill" /></span>
         </div>
       </div>
     </figure>

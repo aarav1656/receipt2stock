@@ -144,7 +144,7 @@ function Portfolio({ prices }: { prices: Prices }) {
   const items = r.user?.items ?? [];
   const anyNav = h.list.some((m) => m.nav);
   return (
-    <div className="split">
+    <div className="split home">
       <div className="col">
         <section className="card balance">
           <p className="label">Total owned</p>
@@ -174,7 +174,7 @@ function Portfolio({ prices }: { prices: Prices }) {
             </ul>
           )}
         </section>
-        <section className="card">
+        <section className="card latest">
           <div className="card-head"><h2>Latest</h2><Link href="/activity">All activity</Link></div>
           {items.length === 0 ? <p className="muted">Receipts show up here as they arrive.</p> : <ul className="slips">{items.slice(0, 2).map((i) => <ReceiptRow key={i.key} i={i} />)}</ul>}
         </section>

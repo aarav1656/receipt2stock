@@ -105,7 +105,8 @@
 .frame .done { color: var(--ink-3); text-decoration: underline; }
 .tap { margin-top: auto; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; border: 2px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 650; }
 .tap svg { flex: none; }
-.tap.url { border-radius: 12px; overflow-wrap: anywhere; }
+.tap.url { border-radius: 12px; font-size: 12px; padding: 4px 8px; overflow-wrap: break-word; min-width: 0; max-width: 100%; }
+.tap.url span { min-width: 0; }
 .assure { display: grid; gap: 10px; font-size: 15px; color: var(--ink-2); }
 .assure li { display: flex; gap: 12px; align-items: center; }
 .assure svg { color: var(--accent); flex: none; }
@@ -149,6 +150,9 @@ input[type="number"], .other input, .payee select { height: 44px; padding: 0 12p
   .tabbar .long { display: none; }
   .app-main { padding: 16px 16px 48px; }
   .split, .split.even { grid-template-columns: minmax(0, 1fr); }
+  /* on a phone the receipts list follows the limit, what is filling up and the year */
+  .split.home .col { display: contents; }
+  .split.home .latest { order: 1; }
   .card { padding: 18px; }
   .feed .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -18px; padding: 2px 18px; scrollbar-width: none; }
   .feed .chip { flex: none; }
