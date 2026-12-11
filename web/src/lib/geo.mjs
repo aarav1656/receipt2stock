@@ -5,8 +5,6 @@ const US = new Set(["US", "PR", "GU", "VI", "AS", "MP", "UM"]);
 // Client-sent geo headers are ignored on Railway, where nothing overwrites them.
 const seen = new Map();
 export async function countryOf(headers, env = process.env, fetcher = fetch) {
-  // receipts.darkbook.io arrives through our own Vercel edge (edge/middleware.js), which knows the visitor's country
-  if (env.EDGE_SECRET && headers.get("x-edge-secret") === env.EDGE_SECRET) return headers.get("x-edge-country") || null;
   if (!env.RAILWAY_ENVIRONMENT_NAME) return headers.get("x-vercel-ip-country");
   const ip = headers.get("x-real-ip");
   if (!ip) return null;

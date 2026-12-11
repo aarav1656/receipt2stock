@@ -13,6 +13,11 @@ const reject = (why) => {
 };
 
 export const MAX_BYTES = 3_000_000;
+
+export async function dkimSummary(raw) {
+  const { results } = await dkimVerify(raw);
+  return results.map((r) => r.status.result + " d=" + r.signingDomain).join(", ") || "none";
+}
 const ARC_SEALERS = ["google.com", "microsoft.com", "outlook.com"]; // mailboxes whose forwarding people use
 const SINGLE = ["from", "to", "subject", "date", "message-id", "content-type", "content-transfer-encoding", "mime-version"];
 

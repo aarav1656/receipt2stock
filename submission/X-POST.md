@@ -25,4 +25,4 @@ Here is a real buy:
 5/
 Your subscriptions turn into a monthly stake: iCloud, YouTube Premium, Prime, Uber One. Coinbase Tokenized Stocks, your own wallet, any country they are offered. Not offered to US persons. Tokenized stocks carry no voting rights.
 
-https://receipts.darkbook.io
+https://receipt2stock-production.up.railway.app

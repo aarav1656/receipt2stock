@@ -68,7 +68,6 @@ try {
     R2S_TICK_MS: "3000",
     R2S_CONFIRMATIONS: "0",
     R2S_LOOKBACK_BLOCKS: "3", // only the fork's own blocks
-    HOSTINGER_MAIL_TOKEN: "", // the live mailbox is not part of this run
     R2S_MAX_AGE_DAYS: "100000", // the sample emails are real, so they are not new
   };
   execFileSync("node", ["scripts/deploy.mjs"], { cwd: web, env, stdio: ["ignore", "ignore", "inherit"] });

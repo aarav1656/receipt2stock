@@ -1,8 +1,6 @@
 # Receipt2Stock
 
-**Live app:** https://receipts.darkbook.io
-
-**Contact:** hello@darkbook.io
+**Live app:** https://receipt2stock-production.up.railway.app
 
 **You already pay Netflix, Uber and Amazon. Now you own a piece of them.**
 
@@ -137,9 +135,6 @@ node --env-file=../.env scripts/live-buy.mjs my-receipt.eml
 | `NEXT_PUBLIC_BUYER_ADDRESS` | deployed `ReceiptBuyer` |
 | `INBOUND_DOMAIN` | domain of the forwarding addresses |
 | `RESEND_API_KEY` | pulls mail from a Resend inbox, which gives a free `*.resend.app` domain |
-| `HOSTINGER_MAIL_TOKEN`, `HOSTINGER_MAIL_BOX` | pulls mail from a Hostinger mailbox; a catch-all on `INBOUND_DOMAIN` delivers into it (the live app uses `darkbook.io`) |
-| `HOSTINGER_MAIL_WEBHOOK_SECRET` | lets the mailbox webhook at `/api/inbound/hostinger` start a pull the moment mail lands |
-| `EDGE_SECRET` | shared with `edge/`, the Vercel edge that serves `receipts.darkbook.io` and passes the visitor's country |
 | `R2S_DATA_DIR` | where users and activity are stored, default `web/.data` |
 | `NEXT_PUBLIC_BUILDER_CODE` | Base Builder Code, appended to every transaction (ERC-8021) |
 | `NEXT_PUBLIC_RPC_URL` | optional Base RPC |

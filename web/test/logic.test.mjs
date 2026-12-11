@@ -31,15 +31,6 @@ test("on Railway the country comes from X-Real-IP, never from a client-sent geo 
   assert.equal(await countryOf(spoof, {}, fetcher), "IN");
 });
 
-test("behind our edge the country is trusted only with the shared secret", async () => {
-  const env = { RAILWAY_ENVIRONMENT_NAME: "production", NODE_ENV: "production", EDGE_SECRET: "s3cret" };
-  const fetcher = async () => ({ ok: true, json: async () => ({ country: "US" }) });
-  const edge = (secret, country) => new Headers({ "x-edge-secret": secret, "x-edge-country": country, "x-real-ip": "8.8.4.4" });
-  assert.equal(await countryOf(edge("s3cret", "IN"), env, fetcher), "IN");
-  assert.equal(await countryOf(edge("wrong", "IN"), env, fetcher), "US");
-  assert.equal(blocked(await countryOf(edge("s3cret", ""), env, fetcher), env), true);
-});
-
 test("ticker and company name must both match the official list", () => {
   assert.equal(findToken(LIST, "SBUX", "Starbucks").symbol, "SBUXc");
   assert.equal(findToken(LIST, "MCD", "McDonald’s Corp").symbol, "MCDc");

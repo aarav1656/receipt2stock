@@ -3,7 +3,7 @@
 One real loop: set the filter once, a real receipt arrives, the bucket fills, the stock lands in the wallet on Base. Record during the US session (14:30 to 21:00 UTC) so every market is quoting.
 
 Prepare:
-- ReceiptBuyer deployed (`./scripts/mainnet-deploy.sh`), the live app at https://receipts.darkbook.io.
+- ReceiptBuyer deployed (`./scripts/mainnet-deploy.sh`), the live app at https://receipt2stock-production.up.railway.app.
 - Base Account holding 5 USDC, outside the US.
 - Settings: flat $0.60, buy at $1.00.
 - Two receipt emails from one company, under 14 days old (Uber, Apple or Amazon), not yet forwarded.
