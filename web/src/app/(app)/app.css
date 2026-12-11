@@ -105,6 +105,7 @@
 .frame .done { color: var(--ink-3); text-decoration: underline; }
 .tap { margin-top: auto; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; border: 2px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 650; }
 .tap svg { flex: none; }
+.tap.url { border-radius: 12px; overflow-wrap: anywhere; }
 .assure { display: grid; gap: 10px; font-size: 15px; color: var(--ink-2); }
 .assure li { display: flex; gap: 12px; align-items: center; }
 .assure svg { color: var(--accent); flex: none; }

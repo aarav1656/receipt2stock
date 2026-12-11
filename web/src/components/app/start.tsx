@@ -75,7 +75,7 @@ function LimitStep({ next }: { next: () => void }) {
 function ConsentGuide() {
   return (
     <figure className="consent">
-      <figcaption>Google shows a caution screen for apps still in review. Choose <b>Advanced</b>, then <b>Go to Receipt2Stock</b>. Google adds a caution word beside that link.</figcaption>
+      <figcaption>Google shows a caution screen for apps still in review. Choose <b>Advanced</b>, then the <b>Go to</b> link. It names this site&apos;s address, and Google adds a caution word beside it.</figcaption>
       <div className="frames" aria-hidden="true">
         <div className="frame">
           <Warning size={22} weight="fill" />
@@ -87,7 +87,7 @@ function ConsentGuide() {
           <i /><i />
           <span className="done">Advanced</span>
           <i />
-          <span className="tap">Go to Receipt2Stock<HandPointing size={18} weight="fill" /></span>
+          <span className="tap url">Go to receipt2stock-production.up.railway.app<HandPointing size={18} weight="fill" /></span>
         </div>
       </div>
     </figure>
