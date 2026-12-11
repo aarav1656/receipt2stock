@@ -4,7 +4,8 @@
 const AMAZON_TLDS = ["com", "co.uk", "de", "fr", "it", "es", "ca", "co.jp", "in", "com.au", "com.br", "com.mx", "nl", "se", "pl", "ae", "sa", "sg", "com.tr", "eg", "com.be", "ie"];
 const BILLING = /^(billing|receipts?|invoices?|no-?reply|payments?)([-+._].*)?$/;
 
-export const BRANDS = [
+/** @type {[string, string, string[], RegExp?][]} */
+const TABLE = [
   ["Netflix", "NFLXc", ["netflix.com"]],
   ["Uber", "UBERc", ["uber.com"]],
   ["Amazon", "AMZNc", AMAZON_TLDS.map((t) => "amazon." + t)],
@@ -53,7 +54,8 @@ export const BRANDS = [
   ["Reddit", "RDDTc", ["reddit.com"], BILLING],
   ["Snapchat", "SNAPc", ["snapchat.com"], BILLING],
   ["Tesla", "TSLAc", ["tesla.com"]],
-].map(([name, symbol, domains, senders]) => ({ name, symbol, domains, senders }));
+];
+export const BRANDS = TABLE.map(([name, symbol, domains, senders]) => ({ name, symbol, domains, senders }));
 
 export const within = (domain, parent) => domain === parent || domain.endsWith("." + parent);
 

@@ -1,10 +1,9 @@
-import "server-only";
+// One guarded buy of one stock under the user's spend permission.
 import { createWalletClient, getAddress, parseEventLogs, type Address, type Hex } from "viem";
 import { nonceManager, privateKeyToAccount } from "viem/accounts";
 import { base } from "viem/chains";
 import { BUYER, DATA_SUFFIX, USDC, buyerAbi, client, navAbi, stockAbi, transport } from "./chain";
-import { findToken, market, navFeeds, overpriced, reference, tokens } from "./market.mjs";
-import { buyAmount, extract, MIN_USDC, receiptId, toUsd } from "./receipt.mjs";
+import { market, navFeeds, overpriced, reference, tokens } from "./market.mjs";
 import { swapCalldata } from "./route.mjs";
 
 export type Permission = {
@@ -12,55 +11,28 @@ export type Permission = {
   period: number; start: number; end: number; salt: string; extraData: Hex;
 };
 
-export type BuyRequest = {
-  image?: string;
-  text?: string;
-  pct: number;
-  cap: number;
-  permission?: Permission;
-  signature?: Hex;
-};
+export const isUsed = (account: Address, id: Hex) =>
+  client.readContract({ address: BUYER!, abi: buyerAbi, functionName: "used", args: [account, id] });
 
-export async function handleReceipt(req: BuyRequest) {
-  const receipt = await extract(req);
-  const token = findToken(await tokens(), receipt.ticker, receipt.company);
-  if (!token) return { status: "no-stock" as const, receipt };
+export async function execute(permission: Permission, signature: Hex, symbol: string, amount: bigint, id: Hex, memo: string) {
+  if (!BUYER) throw new Error("NEXT_PUBLIC_BUYER_ADDRESS is not set");
+  const key = process.env.AGENT_PRIVATE_KEY as Hex | undefined;
+  if (!key) throw new Error("AGENT_PRIVATE_KEY is not set");
 
+  const token = (await tokens()).find((t: { symbol: string }) => t.symbol === symbol);
+  if (!token) throw new Error(symbol + " is not listed by Coinbase");
   const stock = getAddress(token.contract_address);
-  const symbol = token.symbol as string;
-  const usd = await toUsd(receipt.total, receipt.currency);
-  const amount = buyAmount(usd, req.pct, req.cap);
-  const found = { receipt, symbol, name: token.name as string, stock, totalUsd: usd, usdc: Number(amount) / 1e6 };
-  if (amount < MIN_USDC) return { status: "too-small" as const, ...found };
-
   const feed = (await navFeeds()).get(stock.toLowerCase()) as Address | undefined;
   const nav = feed ? Number((await client.readContract({ address: feed, abi: navAbi, functionName: "latestRoundData" }))[1]) / 1e8 : null;
   const m = await market(token, amount);
-  if (!m.quote) return { status: "no-market" as const, reason: m.reason as string, ...found };
-  const ref = await reference(token, nav);
-  const dear = overpriced(m.price as number, ref);
-  if (dear) return { status: "no-market" as const, reason: dear, ...found };
-
-  const multiplier = await client.readContract({ address: stock, abi: stockAbi, functionName: "multiplier" });
-  const priced = { ...found, price: m.price as number, reference: ref as number, shares: (Number(amount) / 1e6 / (m.price as number)) * (Number(multiplier) / 1e18) };
-
-  const { permission, signature } = req;
-  if (!permission || !signature || !BUYER) return { status: "preview" as const, ...priced };
+  if (!m.quote) throw new Error(m.reason as string);
+  const dear = overpriced(m.price as number, await reference(token, nav));
+  if (dear) throw new Error(dear);
+  if (!(await client.readContract({ address: BUYER, abi: buyerAbi, functionName: "listed", args: [stock] }))) throw new Error(symbol + " is not on the agent's buy list");
 
   const account = getAddress(permission.account);
-  const id = receiptId(receipt, req) as Hex;
-  const [listed, used] = await Promise.all([
-    client.readContract({ address: BUYER, abi: buyerAbi, functionName: "listed", args: [stock] }),
-    client.readContract({ address: BUYER, abi: buyerAbi, functionName: "used", args: [account, id] }),
-  ]);
-  if (!listed) return { status: "no-market" as const, reason: "not on the agent's buy list yet", ...priced };
-  if (used) return { status: "already" as const, ...priced };
-
-  const key = process.env.AGENT_PRIVATE_KEY as Hex | undefined;
-  if (!key) throw new Error("AGENT_PRIVATE_KEY is not set");
   const agent = privateKeyToAccount(key, { nonceManager });
   const wallet = createWalletClient({ account: agent, chain: base, transport });
-
   const amountOut = m.quote.amountOut as bigint;
   const swapData = (await swapCalldata(m.quote.summary, BUYER, account)) as Hex;
   const uiOf = () => client.readContract({ address: stock, abi: stockAbi, functionName: "balanceOfUI", args: [account] });
@@ -88,7 +60,7 @@ export async function handleReceipt(req: BuyRequest) {
       stock,
       (amountOut * 99n) / 100n,
       id,
-      receipt.item,
+      memo,
       swapData,
     ],
     dataSuffix: DATA_SUFFIX,
@@ -101,13 +73,5 @@ export async function handleReceipt(req: BuyRequest) {
   const [bought] = parseEventLogs({ abi: buyerAbi, logs: mined.logs, eventName: "Bought" });
   const after = await uiOf();
   if (!bought || after <= before) throw new Error("no stock arrived for " + hash);
-
-  return {
-    status: "bought" as const,
-    ...priced,
-    shares: Number(after - before) / 10 ** token.decimals,
-    balance: Number(after) / 10 ** token.decimals,
-    usdc: Number(bought.args.usdcSpent) / 1e6,
-    tx: hash,
-  };
+  return { tx: hash, shares: Number(after - before) / 10 ** token.decimals, usdc: Number(bought.args.usdcSpent) / 1e6 };
 }

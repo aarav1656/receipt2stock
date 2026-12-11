@@ -8,4 +8,5 @@ export function proxy(req: NextRequest) {
   return NextResponse.rewrite(new URL("/blocked", req.url), { status: 451 });
 }
 
-export const config = { matcher: ["/((?!_next/|favicon.ico).*)"] };
+// /api/inbound is called by mail servers, wherever they run; its users passed this check when they signed up.
+export const config = { matcher: ["/((?!_next/|favicon.ico|api/inbound).*)"] };

@@ -7,6 +7,6 @@ const here = dirname(fileURLToPath(import.meta.url));
 // one .env at the repo root serves the app and the scripts
 if (existsSync(join(here, "..", ".env"))) process.loadEnvFile(join(here, "..", ".env"));
 
-const config: NextConfig = { reactStrictMode: true, turbopack: { root: here } };
+const config: NextConfig = { reactStrictMode: true, serverExternalPackages: ["mailauth"], turbopack: { root: here } };
 
 export default config;

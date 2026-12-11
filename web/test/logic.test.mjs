@@ -1,10 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { blocked } from "../src/lib/geo.mjs";
 import { check, issue } from "../src/lib/session.mjs";
 import { findToken, overpriced, unitPrice } from "../src/lib/market.mjs";
 import { quote } from "../src/lib/route.mjs";
-import { buyAmount, parseReceipt, receiptId } from "../src/lib/receipt.mjs";
+import { parseReceipt, receiptId } from "../src/lib/receipt.mjs";
+import { add, allocation, cleanSettings, due, refund, WEEK } from "../src/lib/ledger.mjs";
 
 const LIST = [
   { symbol: "SBUXc", name: "Starbucks Corporation" },
@@ -30,12 +32,60 @@ test("ticker and company name must both match the official list", () => {
   assert.equal(findToken(LIST, "", ""), null);
 });
 
-test("amount is the chosen share, never above the user cap or 5 USDC", () => {
-  assert.equal(buyAmount(6, 10, 5), 600_000n);
-  assert.equal(buyAmount(80, 10, 3), 3_000_000n);
-  assert.equal(buyAmount(900, 50, 1000), 5_000_000n);
-  assert.equal(buyAmount(6, -5, 5), 0n);
-  assert.equal(buyAmount(6, 500, 100), 5_000_000n);
+const user = (settings = {}) => ({ settings: cleanSettings(settings), items: [], refunded: [] });
+const item = (key, units, symbol = "NFLXc", at = 1_000) => ({ key, units: String(units), symbol, at, status: "pending" });
+
+test("a purchase sets aside a flat dollar or a capped share, never above 5 USDC", () => {
+  const flat = cleanSettings();
+  assert.equal(allocation(15.49, flat), 1_000_000n);
+  assert.equal(allocation(0.6, flat), 600_000n); // never more than the purchase
+  assert.equal(allocation(80, cleanSettings({ mode: "pct", pct: 10, cap: 3 })), 3_000_000n);
+  assert.equal(allocation(6, cleanSettings({ mode: "pct", pct: 10 })), 600_000n);
+  assert.equal(allocation(900, cleanSettings({ mode: "flat", flat: 500 })), 5_000_000n);
+  assert.equal(cleanSettings({ threshold: 999 }).threshold, 5);
+});
+
+test("one purchase counts once, and a bucket buys when it reaches the threshold", () => {
+  const u = user({ threshold: 2 });
+  assert.equal(add(u, item("a", 1_000_000)), true);
+  assert.equal(add(u, item("a", 1_000_000)), false);
+  assert.deepEqual(due(u, 2_000), []);
+  add(u, item("b", 1_000_000));
+  add(u, item("c", 400_000, "AAPLc"));
+  const [only, ...rest] = due(u, 2_000);
+  assert.equal(rest.length, 0);
+  assert.equal(only.symbol, "NFLXc");
+  assert.equal(only.units, 2_000_000n);
+});
+
+test("a week-old bucket buys below the threshold, and one buy never passes 5 USDC", () => {
+  const u = user();
+  add(u, item("a", 400_000, "AAPLc"));
+  assert.equal(due(user({ threshold: 2 }), WEEK * 2).length, 0);
+  u.settings.threshold = 2;
+  assert.equal(due(u, 2_000).length, 0);
+  assert.equal(due(u, 1_000 + WEEK)[0].units, 400_000n);
+  const big = user();
+  for (const k of ["a", "b", "c"]) add(big, item(k, 3_000_000));
+  assert.equal(due(big, 2_000)[0].items.length, 1);
+});
+
+test("a refund releases a pending allocation, marks a bought one and blocks a late receipt", () => {
+  const u = user();
+  add(u, item("pending", 1_000_000));
+  add(u, { ...item("done", 1_000_000), status: "bought" });
+  assert.equal(refund(u, "pending"), 1);
+  assert.equal(refund(u, "done"), 1);
+  assert.deepEqual(u.items.map((i) => i.status), ["cancelled", "refunded"]);
+  refund(u, "not-arrived-yet");
+  assert.equal(add(u, item("not-arrived-yet", 1_000_000)), false);
+});
+
+test("US visitors are refused everywhere except the mail delivery endpoint", async () => {
+  const source = readFileSync(new URL("../src/proxy.ts", import.meta.url), "utf8");
+  const matcher = new RegExp("^" + source.match(/matcher: \["(.*?)"\]/)[1] + "$");
+  for (const path of ["/", "/api/user", "/api/session", "/api/receipt", "/c/0x1"]) assert.equal(matcher.test(path), true, path);
+  assert.equal(matcher.test("/api/inbound"), false);
 });
 
 test("a re-photographed receipt keeps its id; another purchase gets a new one", () => {

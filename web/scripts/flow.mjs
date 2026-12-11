@@ -1,6 +1,5 @@
-// The user's side of the product, scripted: a Coinbase Smart Wallet grants the agent a weekly USDC allowance and
-// sends receipts to the running app. Same code on a fork (e2e-anvil.mjs) and on mainnet (live-buy.mjs).
-import { readFileSync, writeFileSync } from "node:fs";
+// The user's side of the product, scripted: a Coinbase Smart Wallet signs in, grants the agent a weekly USDC
+// allowance, and gets a forwarding address. Used on a fork (e2e-anvil.mjs) and on mainnet (live-buy.mjs).
 import assert from "node:assert/strict";
 import { createWalletClient, parseAbi } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
@@ -10,16 +9,16 @@ import { sessionMessage } from "../src/lib/session-message.mjs";
 import { USDC } from "../src/lib/route.mjs";
 
 const PERMISSIONS = "0xf85210B21cC50302F477BA56686d2019dC9b67Ad";
-const erc20 = parseAbi(["function transfer(address,uint256) returns (bool)", "function balanceOf(address) view returns (uint256)"]);
-const stockAbi = parseAbi(["function balanceOfUI(address) view returns (uint256)"]);
+export const erc20 = parseAbi(["function transfer(address,uint256) returns (bool)", "function balanceOf(address) view returns (uint256)"]);
 
 // agent pays gas and tops the user's wallet up to `fund` USDC base units
-export async function run({ chain, transport, agent, userKey, app, spender, receipts, fund, pct = 20 }) {
+export async function onboard({ chain, transport, agent, userKey, app, spender, fund, settings }) {
   const wallet = createWalletClient({ chain: base, transport });
   const mined = async (hash) => assert.equal((await chain.waitForTransactionReceipt({ hash })).status, "success", hash);
   const usdcOf = (address) => chain.readContract({ address: USDC, abi: erc20, functionName: "balanceOf", args: [address] });
 
-  const smart = await toCoinbaseSmartAccount({ client: chain, owners: [privateKeyToAccount(userKey), PERMISSIONS], version: "1.1" });
+  const owner = privateKeyToAccount(userKey);
+  const smart = await toCoinbaseSmartAccount({ client: chain, owners: [owner, PERMISSIONS], version: "1.1" });
   console.log("user smart wallet", smart.address);
   if (!(await smart.isDeployed())) {
     const { factory, factoryData } = await smart.getFactoryArgs();
@@ -42,45 +41,19 @@ export async function run({ chain, transport, agent, userKey, app, spender, rece
     message: { ...permission, allowance: BigInt(permission.allowance), salt: 1n },
   });
 
-  const grant = { session, permission, signature: permissionSignature };
-  const post = async (path, headers = {}) => {
-    const image = "data:image/jpeg;base64," + readFileSync(path).toString("base64");
-    const r = await fetch(app + "/api/receipt", { method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify({ image, pct, cap: 5, ...grant }) });
+  const api = async (method, body, headers = {}) => {
+    const r = await fetch(app + "/api/user" + (method === "GET" ? "?account=" + smart.address : ""), {
+      method, headers: { "x-session": session, ...headers }, body: body && JSON.stringify({ account: smart.address, ...body }),
+    });
     return { code: r.status, body: await r.json() };
   };
+  const registered = await api("POST", { permission, signature: permissionSignature, settings });
+  assert.equal(registered.code, 200, JSON.stringify(registered.body));
+  const email = registered.body.user.email;
+  console.log("forwarding address", email);
 
-  const usBlocked = await post(receipts[0], { "x-vercel-ip-country": "US" });
-  assert.equal(usBlocked.code, 451, "US request must be blocked");
-  console.log("US request:", usBlocked.code, usBlocked.body.error);
+  // what a mail server does with a forwarded message
+  const deliver = async (raw) => (await fetch(app + "/api/inbound?to=" + encodeURIComponent(email), { method: "POST", headers: { "content-type": "message/rfc822" }, body: raw })).json();
 
-  let bought = 0;
-  for (const path of receipts) {
-    const before = await usdcOf(smart.address);
-    const { code, body } = await post(path);
-    console.log("\n" + path, code, JSON.stringify(body, null, 1));
-    if (body.status === "no-market") {
-      assert.equal(await usdcOf(smart.address), before, "a refused buy must not spend");
-      console.log("refused, nothing spent:", body.reason);
-      continue;
-    }
-    assert.equal(body.status, "bought");
-    bought++;
-    const ui = await chain.readContract({ address: body.stock, abi: stockAbi, functionName: "balanceOfUI", args: [smart.address] });
-    const after = await usdcOf(smart.address);
-    assert.ok(ui > 0n, "balanceOfUI must increase");
-    assert.equal(before - after, BigInt(Math.round(body.usdc * 1e6)));
-    console.log("balanceOfUI", ui, "USDC", before, "->", after);
-
-    const again = await post(path);
-    assert.equal(again.body.status, "already", "the same receipt must not buy twice: " + JSON.stringify(again.body));
-    console.log("same receipt again:", again.body.status);
-
-    const card = await (await fetch(app + "/c/" + body.tx)).text();
-    assert.match(card, /and now own/);
-    const png = await fetch(app + "/c/" + body.tx + "/opengraph-image");
-    assert.equal(png.headers.get("content-type"), "image/png");
-    if (process.env.CARD_OUT) writeFileSync(process.env.CARD_OUT, Buffer.from(await png.arrayBuffer()));
-    console.log("share card:", card.match(/<title>(.*?)<\/title>/)[1], app + "/c/" + body.tx);
-  }
-  assert.ok(bought > 0, "nothing was bought");
+  return { smart, owner, email, api, deliver, usdcOf, mined, wallet, session, permission, permissionSignature };
 }

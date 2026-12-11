@@ -17,5 +17,5 @@ export async function purchase(tx: string) {
   const held = toShares(stockOut, multiplier);
   const sh = held.toFixed(held < 0.001 ? 6 : 4);
   const name = symbol.replace(/c$/, "");
-  return { line: `I bought ${memo} and now own ${sh} ${name}`, memo, symbol, sh, usdc: Number(usdcSpent) / 1e6, account, tx };
+  return { line: `My ${memo} spend bought me ${sh} ${name}`, memo, symbol, sh, usdc: Number(usdcSpent) / 1e6, account, tx };
 }
