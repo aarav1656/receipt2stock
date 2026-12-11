@@ -21,9 +21,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             <Link href="/start">Get started</Link>
             <Link href="/brands">Supported brands</Link>
             <Link href="/activity">Activity</Link>
-            <Link href="/privacy">Privacy</Link>
-            <a href="https://github.com/aarav1656/receipt2stock" target="_blank" rel="noreferrer">Source code</a>
-          </nav>
+            <Link href="/privacy">Privacy</Link>          </nav>
           <p>Tokenized stocks give economic exposure, not voting or company rights. Not offered to US persons. Not investment advice.</p>
         </div>
       </footer>
