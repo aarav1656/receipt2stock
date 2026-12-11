@@ -67,11 +67,16 @@ export async function execute(permission: Permission, signature: Hex, symbol: st
   });
   // pool hooks require spare gas that varies with the block, and unused gas is not charged
   const gas = await client.estimateContractGas(request);
-  const hash = await wallet.writeContract({ ...request, gas: (gas * 3n) / 2n + 200_000n });
-  const mined = await client.waitForTransactionReceipt({ hash, timeout: 90_000 });
-  if (mined.status !== "success") throw new Error("the buy reverted onchain: " + hash);
-  const [bought] = parseEventLogs({ abi: buyerAbi, logs: mined.logs, eventName: "Bought" });
-  const after = await uiOf();
-  if (!bought || after <= before) throw new Error("no stock arrived for " + hash);
-  return { tx: hash, shares: Number(after - before) / 10 ** token.decimals, usdc: Number(bought.args.usdcSpent) / 1e6 };
+  try {
+    const hash = await wallet.writeContract({ ...request, gas: (gas * 3n) / 2n + 200_000n });
+    const mined = await client.waitForTransactionReceipt({ hash, timeout: 90_000 });
+    if (mined.status !== "success") throw new Error("the buy reverted onchain: " + hash);
+    const [bought] = parseEventLogs({ abi: buyerAbi, logs: mined.logs, eventName: "Bought" });
+    const after = await uiOf();
+    if (!bought || after <= before) throw new Error("no stock arrived for " + hash);
+    return { tx: hash, shares: Number(after - before) / 10 ** token.decimals, usdc: Number(bought.args.usdcSpent) / 1e6 };
+  } catch (e) {
+    // from here the transaction may exist, so the caller must not assume nothing was spent
+    throw Object.assign(e as Error, { sent: true });
+  }
 }

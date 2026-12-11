@@ -8,6 +8,7 @@ export const maxDuration = 120;
 const hits = new Map<string, number[]>();
 function limited(to: string) {
   const now = Date.now();
+  if (hits.size > 10_000) hits.clear();
   const recent = (hits.get(to) ?? []).filter((t) => now - t < 60_000);
   hits.set(to, [...recent, now]);
   return recent.length >= 30;

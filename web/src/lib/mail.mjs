@@ -55,9 +55,13 @@ async function proof(raw, brand, resolver) {
   if (chain.status?.result === "pass" && ARC_SEALERS.includes(sealer) && ams && ams.signingDomain === sealer && covers(ams)) {
     const header = last["arc-authentication-results"];
     const line = String(header.original ?? header.line ?? "");
-    const domain = arcPassDomains(line.slice(line.indexOf(":") + 1)).find((d) => within(d, brand.root));
+    // the pass must belong to a signature this message carries from that domain, without a body length limit
+    const signers = dkim.results.filter((r) => !r.canonBodyLengthLimited).map((r) => String(r.signingDomain ?? "").toLowerCase());
+    const domain = arcPassDomains(line.slice(line.indexOf(":") + 1)).find((d) => within(d, brand.root) && signers.includes(d));
     if (domain) return { via: "arc:" + sealer, domain, result: ams };
   }
+  // a DNS hiccup is not a verdict: let the sender deliver again
+  if (dkim.results.some((r) => r.status.result === "temperror") || /DNS|ESERVFAIL|ETIMEOUT/i.test(chain.status?.comment ?? "")) throw new Error("could not look up a DKIM key, try again");
   reject("DKIM did not verify for " + brand.root);
 }
 

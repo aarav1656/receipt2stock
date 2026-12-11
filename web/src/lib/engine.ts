@@ -151,8 +151,8 @@ export function flush(account: string) {
         const reason = (e as Error).message.split("\n")[0].slice(0, 160);
         console.warn("buy", bucket.symbol, reason);
         for (const i of items) Object.assign(i, { note: "Waiting: " + reason, retryAt: now + 300_000 });
-        // nothing was sent unless the error names a transaction hash
-        if (!/0x[0-9a-f]{64}/i.test(reason) && !/timed out/i.test(reason)) for (const i of items) delete i.batch;
+        // keep the batch id when the transaction may be on its way: the contract settles it above
+        if (!(e as { sent?: boolean }).sent) for (const i of items) delete i.batch;
       }
       save(state);
     }
@@ -201,9 +201,14 @@ async function pullMail() {
   const { data } = await resend("?limit=100");
   const seen = new Set(read().seenMail);
   for (const mail of data.filter((m: { id: string }) => !seen.has(m.id)).reverse()) {
-    const detail = await resend("/" + mail.id);
-    const raw = Buffer.from(await (await fetch(detail.raw.download_url)).arrayBuffer());
-    await ingestMail(raw, [...(detail.to ?? []), ...(detail.received_for ?? [])]);
+    try {
+      const detail = await resend("/" + mail.id);
+      const raw = Buffer.from(await (await fetch(detail.raw.download_url)).arrayBuffer());
+      await ingestMail(raw, [...(detail.to ?? []), ...(detail.received_for ?? [])]);
+    } catch (e) {
+      console.error("mail", mail.id, (e as Error).message); // not marked seen, so the next tick tries again
+      continue;
+    }
     await locked(() => {
       const state = read();
       state.seenMail = [...state.seenMail, mail.id].slice(-1000);
