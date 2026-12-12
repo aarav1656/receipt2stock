@@ -10,3 +10,5 @@ out/
 cache/
 broadcast/
 *.tsbuildinfo
+launch/cap/
+launch/renders/

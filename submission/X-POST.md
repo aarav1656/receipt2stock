@@ -1,26 +1,24 @@
-# X thread draft (owner's account)
+# X thread (owner's account)
 
-Attach the Loom to post 1. Add the Basescan link of the live buy to post 4.
+Post 1 carries film.mp4 (launch/out/film.mp4), 16:9. Vertical cut: film-9x16.mp4. Poster: poster.png.
 
-1/
-You already pay Netflix, Uber and Amazon. Now own a piece of them.
+1/ (attach film)
+You paid Netflix again this month. You own none of it.
 
-Connect your inbox in one tap. From then on every receipt buys that company's stock, into your own wallet.
+Sliver turns every receipt from a company you pay into a sliver of its stock, bought straight into your own wallet.
 
-Sliver, on @base @buildonbase
+Built on @base for @buildonbase.
 
-2/
-Continue with Google and see your year in companies: what you paid each one, from receipts they signed. Read only, and it opens only mail from the stores it knows.
+2/ (attach t2)
+One tap connects your inbox. Sliver reads it read only: it cannot send or delete anything, and it opens only mail from the stores on its brands list. Your last twelve months become your year in companies.
 
-3/
-The inbox is not trusted. A receipt buys only when the merchant's own DKIM signature verifies. Change one digit of the total and it buys nothing. Read it twice and it counts once.
+3/ (attach t3)
+The inbox is not trusted. A receipt buys only when the merchant's own DKIM signature checks out against its published key. Each receipt buys once.
 
-4/
-Verified, set aside, bought. Small amounts collect per stock and buy in one swap. Capped by contract: 5 USDC a buy, your weekly limit, listed stocks only, shares reach your wallet or the buy reverts.
-
-Here is a real buy:
+4/ (attach t4)
+You set a weekly limit and the contract refuses anything past it. Shares land in your wallet or the buy reverts. Shown on Base Sepolia with test tokens: 4 tUSD in, 0.0222 tNVDA minted to the user wallet.
 
 5/
-Pay a shop in USDC from the same wallet and that counts too. Any other mailbox can forward receipts to a private address. Coinbase Tokenized Stocks, your own wallet. Not offered to US persons. Tokenized stocks carry no voting rights.
+Try it: https://receipt2stock-production.up.railway.app
 
-https://receipt2stock-production.up.railway.app
+USDC on Base, Coinbase Tokenized Stocks. Not offered to US persons. Tokenized stocks carry no voting rights.

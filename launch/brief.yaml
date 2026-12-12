@@ -1,0 +1,95 @@
+product:
+  name: "Sliver"
+  tagline: "You pay them. Now own a sliver."
+  one_liner: "Every receipt from a company you pay buys you a sliver of its stock, straight into your own wallet."
+  url: "receipt2stock-production.up.railway.app"
+
+brand:
+  bg: "#f4f5f8"
+  fg: "#0e1221"
+  muted: "#656b82"
+  accent: "#1f3ae0"
+  font_family: "Albert Sans"
+  mood: "light"
+
+platform:
+  primary: "x"
+  aspect: "16:9"
+  duration_cap_seconds: 45
+
+proof_points:
+  - claim: "agent buy from a receipt, into the user wallet, on Base Sepolia test tokens"
+    receipt: "tx 0x70f7b18b47980f90cd66acae025bd7df2d2c6a225ad6655a8d9474d14a79e0aa, block 70906072, buyFromAllowance, 4 tUSD in, 0.0222 tNVDA minted to 0x7299...9635, base-sepolia.blockscout.com"
+    kind: "tx"
+  - claim: "merchant-signed receipts decide every buy"
+    receipt: "live landing, Proof, not trust: A receipt buys only when the merchant itself signed it"
+    kind: "screenshot"
+  - claim: "weekly limit enforced by the contract"
+    receipt: "live landing: Weekly limit, The contract refuses anything past it"
+    kind: "screenshot"
+
+scenes_hint:
+  - id: hook
+    beat: hook
+    visual: receipt
+    duration_seconds: 4
+    text: "You paid Netflix again this month.|You own none of it."
+    asset: "generated:typographic"
+    receipt_slip:
+      merchant: "NETFLIX"
+      amount: "$2.00"
+      meta: "monthly bill, into stock"
+
+  - id: hero
+    beat: demo
+    visual: device-browser
+    route_label: "receipt2stock-production.up.railway.app"
+    duration_seconds: 6.5
+    text: "Pick the bills you already pay.|Each one buys a sliver."
+    asset: "capture:/hero"
+
+  - id: inbox
+    beat: demo
+    visual: device-browser
+    route_label: "Connect your inbox"
+    duration_seconds: 6.5
+    text: "One tap connects your inbox.|Read only."
+    asset: "capture:/inbox"
+
+  - id: signed
+    beat: demo
+    visual: device-browser
+    route_label: "Proof, not trust"
+    duration_seconds: 6.5
+    text: "A receipt the merchant signed|buys a sliver."
+    asset: "capture:/signed"
+
+  - id: limit
+    beat: demo
+    visual: device-browser
+    route_label: "Weekly limit"
+    duration_seconds: 6
+    text: "A weekly limit the contract enforces.|Your wallet, your keys."
+    asset: "capture:/limit"
+
+  - id: chain
+    beat: proof
+    visual: device-browser
+    route_label: "Base Sepolia test tokens"
+    duration_seconds: 8
+    text: "The buy lands in the user wallet.|Base Sepolia, test tokens."
+    asset: "capture:/chain"
+    receipt_index: 0
+    highlight:
+      top: 80
+      left: 34
+      width: 52
+      height: 8
+
+  - id: cta
+    beat: cta
+    visual: card
+    card_variant: sealed
+    duration_seconds: 4
+    text: "You pay them.|Now own a sliver."
+    asset: "generated:typographic"
