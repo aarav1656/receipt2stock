@@ -11,7 +11,7 @@ export default function Image() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#f4f5f8", color: "#0e1221" }}>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", height: 315, padding: "0 72px 20px" }}>
-          <div style={{ display: "flex", fontSize: 30, color: "#1f3ae0", paddingBottom: 40 }}>Receipt2Stock</div>
+          <div style={{ display: "flex", fontSize: 30, color: "#1f3ae0", paddingBottom: 40 }}>Sliver</div>
           <div style={{ display: "flex", fontSize: 100, letterSpacing: -3 }}>You pay them.</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", height: 315, padding: "10px 72px", background: "#1f3ae0", color: "#ffffff" }}>

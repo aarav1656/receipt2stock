@@ -54,7 +54,7 @@ function download(y: Year) {
     text(m.merchant + " → " + ticker(m.symbol), 150, top, 40, "#0e1221", 650);
     text(money(m.totalUsd), 1050, top, 40, "#0e1221", 650, "right");
   });
-  text("Receipt2Stock", 150, canvas.height - 150, 36, "#1f3ae0", 800);
+  text("Sliver", 150, canvas.height - 150, 36, "#1f3ae0", 800);
   const a = document.createElement("a");
   a.href = canvas.toDataURL("image/png");
   a.download = "my-year-in-companies.png";

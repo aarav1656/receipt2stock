@@ -18,7 +18,7 @@ const NAV = [
 export const Wordmark = () => (
   <span className="wordmark">
     <span className="mark" aria-hidden="true" />
-    Receipt2Stock
+    Sliver
   </span>
 );
 
@@ -56,7 +56,7 @@ export function Chrome({ children }: { children: ReactNode }) {
   return (
     <div className={focused ? "app focused" : "app"}>
       <header className="app-top">
-        <Link href="/" aria-label="Receipt2Stock home page"><Wordmark /></Link>
+        <Link href="/" aria-label="Sliver home page"><Wordmark /></Link>
         <div className="app-top-end">
           <Network />
           <Account />
@@ -64,7 +64,7 @@ export function Chrome({ children }: { children: ReactNode }) {
       </header>
       {!focused && (
         <aside className="side">
-          <Link href="/" aria-label="Receipt2Stock home page"><Wordmark /></Link>
+          <Link href="/" aria-label="Sliver home page"><Wordmark /></Link>
           <nav aria-label="App">{links}</nav>
           <div className="side-end">
             <Link className="side-brands" href="/brands">Browse brands</Link>

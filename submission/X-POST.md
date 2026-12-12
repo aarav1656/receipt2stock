@@ -7,7 +7,7 @@ You already pay Netflix, Uber and Amazon. Now own a piece of them.
 
 Connect your inbox in one tap. From then on every receipt buys that company's stock, into your own wallet.
 
-Receipt2Stock, on @base @buildonbase
+Sliver, on @base @buildonbase
 
 2/
 Continue with Google and see your year in companies: what you paid each one, from receipts they signed. Read only, and it opens only mail from the stores it knows.

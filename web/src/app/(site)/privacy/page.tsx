@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Privacy", description: "What Receipt2Stock reads from your inbox, what it stores, and how to remove it." };
+export const metadata: Metadata = { title: "Privacy", description: "What Sliver reads from your inbox, what it stores, and how to remove it." };
 
 export default function Privacy() {
   return (
     <main className="page narrow prose">
       <h1>Privacy</h1>
-      <p>Receipt2Stock turns purchase receipts into stock in the company you paid. This page says what it reads, what it keeps and how to remove it.</p>
+      <p>Sliver turns purchase receipts into stock in the company you paid. This page says what it reads, what it keeps and how to remove it.</p>
 
       <h2>What it reads</h2>
       <p>Connecting Gmail grants one permission, read-only access (gmail.readonly). It cannot send, change or delete mail. The app searches only mail from the merchant sender domains listed on <Link href="/brands">supported brands</Link>, with receipt, order or refund words in the subject. Each of those messages is checked for the merchant&apos;s DKIM signature in memory.</p>
@@ -27,7 +27,7 @@ export default function Privacy() {
       <p>Your data is not sold or shared, is not used for advertising and is not used to train models.</p>
 
       <h2>Google user data</h2>
-      <p>Receipt2Stock&apos;s use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+      <p>Sliver&apos;s use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
     </main>
   );
 }

@@ -1,4 +1,4 @@
-# Receipt2Stock
+# Sliver
 
 **Live app:** https://receipt2stock-production.up.railway.app
 
@@ -24,7 +24,7 @@ Set it up once, and your receipt emails buy tokenized stock in the companies you
 
 1. Connect any Base wallet. Base Account comes first, every installed browser wallet is listed by name (EIP-6963: MetaMask, Rabby, Rainbow and the rest), and phone wallets connect over WalletConnect.
 2. Set a weekly USDC allowance. Base Account signs one Spend Permission. Any other wallet approves USDC and sets a weekly limit onchain, revocable in one transaction.
-3. Press **Continue with Google**. Receipt2Stock asks to read your mail and nothing more (`gmail.readonly`), then opens only the receipts of the stores it knows.
+3. Press **Continue with Google**. Sliver asks to read your mail and nothing more (`gmail.readonly`), then opens only the receipts of the stores it knows.
 
 The first scan reads your last 12 months and shows your year in companies: what you paid each one and how many times, from receipts the merchants signed. Those old receipts never spend anything. Every purchase after you connect buys.
 
@@ -177,4 +177,4 @@ Any mail server can deliver too: `POST /api/inbound?to=<address>` with the raw R
 
 ## Who can use it
 
-Receipt2Stock serves people outside the United States and its territories. Setup, the app and its API check the visitor's country and turn US requests away with HTTP 451; the mail endpoint only acts for accounts that passed that check. Tokenized stocks give economic exposure to shares, not voting or company rights.
+Sliver serves people outside the United States and its territories. Setup, the app and its API check the visitor's country and turn US requests away with HTTP 451; the mail endpoint only acts for accounts that passed that check. Tokenized stocks give economic exposure to shares, not voting or company rights.

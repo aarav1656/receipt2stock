@@ -1,4 +1,4 @@
-# Receipt2Stock design
+# Sliver design
 
 Art direction: a bright, exact money app. Heavy wide grotesk and large tabular figures; one cobalt stamp ink; the printed receipt is the only prop.
 

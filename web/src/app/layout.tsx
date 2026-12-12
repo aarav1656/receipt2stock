@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "https://receipt2stock-production.up.railway.app"),
-  title: { default: "Receipt2Stock: own the companies you already pay", template: "%s | Receipt2Stock" },
-  description: "Every Netflix, Uber or Amazon receipt buys that company's stock with USDC on Base, into your own wallet.",
+  title: { default: "Sliver: own the companies you already pay", template: "%s | Sliver" },
+  description: "Every Netflix, Uber or Amazon receipt buys you a sliver of that company with USDC on Base, into your own wallet.",
   twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { themeColor: "#f4f5f8" };

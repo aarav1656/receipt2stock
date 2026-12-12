@@ -69,7 +69,7 @@ export default async function Landing() {
             <span className="above">You pay them.</span>
             <span className="below">Now own them.</span>
           </h1>
-          <p>Every Netflix, Uber or Amazon receipt buys that company&apos;s stock, straight into your own wallet.</p>
+          <p>Every Netflix, Uber or Amazon receipt buys you a sliver of that company, straight into your own wallet.</p>
           <div className="hero-acts">
             <Link className="btn light lg" href="/start">Connect and start<ArrowRight size={18} aria-hidden="true" /></Link>
             <Link className="btn outline lg" href="/brands">See {WALL.length} brands</Link>

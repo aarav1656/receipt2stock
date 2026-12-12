@@ -5,7 +5,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <header className="site-top">
-        <Link href="/" className="wordmark"><span className="mark" aria-hidden="true" />Receipt2Stock</Link>
+        <Link href="/" className="wordmark"><span className="mark" aria-hidden="true" />Sliver</Link>
         <nav aria-label="Site">
           <Link href="/#how">How it works</Link>
           <Link href="/brands">Brands</Link>
@@ -15,7 +15,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </header>
       {children}
       <footer className="site-foot">
-        <p className="foot-name" aria-hidden="true">Receipt2Stock</p>
+        <p className="foot-name" aria-hidden="true">Sliver</p>
         <div className="foot-row">
           <nav aria-label="Footer">
             <Link href="/start">Get started</Link>

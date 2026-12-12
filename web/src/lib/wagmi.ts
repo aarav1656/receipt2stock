@@ -9,12 +9,12 @@ const projectId = process.env.NEXT_PUBLIC_WC_PROJECT_ID;
 export const config = createConfig({
   chains: [base],
   connectors: [
-    baseAccount({ appName: "Receipt2Stock", preference: { telemetry: false } }),
+    baseAccount({ appName: "Sliver", preference: { telemetry: false } }),
     ...(projectId
       ? [walletConnect({
           projectId,
           showQrModal: true,
-          metadata: { name: "Receipt2Stock", description: "Own the companies you already pay", url: typeof window === "undefined" ? "https://receipt2stock-production.up.railway.app" : window.location.origin, icons: [] },
+          metadata: { name: "Sliver", description: "Own the companies you already pay", url: typeof window === "undefined" ? "https://receipt2stock-production.up.railway.app" : window.location.origin, icons: [] },
         })]
       : []),
   ],
