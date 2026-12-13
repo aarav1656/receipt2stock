@@ -1,6 +1,6 @@
-# Sliver deployments
+# Where Sliver lives onchain
 
-This file is the canonical list of deployed contract addresses for Sliver. Every new deployment is added here.
+ReceiptBuyer and the contracts it talks to, by network. New networks are appended as they go live.
 
 ## Base mainnet (chain id 8453)
 
