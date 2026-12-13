@@ -4,7 +4,17 @@ ReceiptBuyer and the contracts it talks to, by network. New networks are appende
 
 ## Base mainnet (chain id 8453)
 
-Addresses are recorded here at deploy.
+The product contract is source verified on Sourcify (exact_match). It is deployed at block 69736621 and lists all 210 Coinbase tokenized stocks and ETFs from `web/data/markets.json`.
+
+| Contract | Address | Explorer | Kind |
+|---|---|---|---|
+| ReceiptBuyer | 0x17905d0D652158970d262E5f9Bc1bB5f72Eb27Ec | [view](https://basescan.org/address/0x17905d0D652158970d262E5f9Bc1bB5f72Eb27Ec) | product contract, Sourcify exact_match |
+| Deploy transaction | 0xf1318f1f68785562f032ded3c038f3b4b236feb15ee554859a228a968bd61004 | [view](https://basescan.org/tx/0xf1318f1f68785562f032ded3c038f3b4b236feb15ee554859a228a968bd61004) | block 69736621, status success |
+| USDC | 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 | [view](https://basescan.org/address/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) | real, spend asset |
+| Coinbase SpendPermissionManager | 0xf85210B21cC50302F477BA56686d2019dC9b67Ad | [view](https://basescan.org/address/0xf85210B21cC50302F477BA56686d2019dC9b67Ad) | real, the allowance the user grants |
+| KyberSwap MetaAggregationRouter | 0x6131B5fae19EA4f9D964eAc0408E4408b66337b5 | [view](https://basescan.org/address/0x6131B5fae19EA4f9D964eAc0408E4408b66337b5) | real, swap router |
+
+The web app reads the address from `NEXT_PUBLIC_BUYER_ADDRESS`.
 
 ## Base Sepolia (chain id 84532)
 
