@@ -1,0 +1,49 @@
+product:
+  name: "Sliver"
+  tagline: "You pay them. Now own a sliver."
+  one_liner: "Every receipt from a company you pay buys you a sliver of its stock, straight into your own wallet."
+  url: "receipt2stock-production.up.railway.app"
+  handle: "@getsliverapp"
+
+brand:
+  bg: "#f4f5f8"
+  fg: "#0e1221"
+  muted: "#656b82"
+  accent: "#1f3ae0"
+  font_family: "Albert Sans"
+  mood: "light"
+
+platform:
+  primary: "x"
+  aspect: "16:9"
+  duration_cap_seconds: 30
+
+proof_points:
+  - claim: "$5 from each monthly Starbucks bill is 0.5337 sh after a year at the page price"
+    receipt: "live landing calculator, read 2026-12-19: Starbucks SBUX at $112.41, $5 per bill, 0.5337 sh, yours after a year $60.00; prices from Base at block 72,317,858 and the market scan of 10 Dec 2026 as the page states"
+    kind: screenshot
+
+scenes_hint:
+  - id: ep06-calc
+    beat: hook
+    visual: footage
+    capture: c6-calc
+    duration_seconds: 6.3
+    zoom: { from: 1.0, to: 1.03, cx: 0.5, cy: 0.5 }
+    text: "$5 from each Starbucks bill.|A year of it: 0.5337 shares."
+  - id: ep06-result
+    beat: demo
+    visual: footage
+    capture: c6-calc
+    duration_seconds: 4.8
+    trim_start: 6.3
+    zoom: { from: 1.95, to: 2.0, cx: 0.765, cy: 0.69 }
+    highlight:
+      - { at: 0.6, top: 51.3, left: 61.1, width: 31.6, height: 5.6 }
+      - { at: 1.4, top: 69.1, left: 61.1, width: 31.6, height: 6.0 }
+    text: "$60 of Starbucks stock.|At the price the page reads."
+  - id: ep06-cta
+    beat: cta
+    visual: endcard
+    duration_seconds: 3.4
+    text: "You pay them.|Now own a sliver."

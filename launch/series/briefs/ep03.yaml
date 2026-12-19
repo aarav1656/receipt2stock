@@ -1,0 +1,49 @@
+product:
+  name: "Sliver"
+  tagline: "You pay them. Now own a sliver."
+  one_liner: "Every receipt from a company you pay buys you a sliver of its stock, straight into your own wallet."
+  url: "receipt2stock-production.up.railway.app"
+  handle: "@getsliverapp"
+
+brand:
+  bg: "#f4f5f8"
+  fg: "#0e1221"
+  muted: "#656b82"
+  accent: "#1f3ae0"
+  font_family: "Albert Sans"
+  mood: "light"
+
+platform:
+  primary: "x"
+  aspect: "16:9"
+  duration_cap_seconds: 30
+
+proof_points:
+  - claim: "One buy is capped at $5 by the contract and at 3% over the share price by a price check"
+    receipt: "live landing page Proof table, read 2026-12-19: \"At most $5 leaves your wallet per buy (ReceiptBuyer contract)\"; \"A buy costs at most 3% over the share it tracks (Agent price check)\""
+    kind: screenshot
+
+scenes_hint:
+  - id: ep03-cap
+    beat: hook
+    visual: footage
+    capture: x-proof2
+    duration_seconds: 7
+    zoom: { from: 1.75, to: 1.8, cx: 0.72, cy: 0.36 }
+    highlight:
+      - { at: 1.5, top: 17.8, left: 45.4, width: 47.6, height: 6.6 }
+    text: "No single buy is over $5.|The contract refuses more."
+  - id: ep03-price
+    beat: demo
+    visual: footage
+    capture: x-proof2
+    duration_seconds: 6
+    zoom: { from: 1.75, to: 1.8, cx: 0.72, cy: 0.36 }
+    highlight:
+      - { at: 1.3, top: 54.3, left: 45.4, width: 47.6, height: 6.6 }
+    text: "And a price check:|at most 3% over the share."
+  - id: ep03-cta
+    beat: cta
+    visual: endcard
+    duration_seconds: 3.4
+    text: "You pay them.|Now own a sliver."

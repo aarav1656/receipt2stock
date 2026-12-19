@@ -1,0 +1,69 @@
+{
+  "account": "getsliverapp",
+  "items": [
+    {
+      "id": "ep01",
+      "video": "/Users/kamal/Desktop/receipt2stock/launch/series/ep01.mp4",
+      "text": "Pay at Whole Foods, own a sliver of Amazon. Sliver maps 48 brands to 35 listed companies, so a receipt buys the company behind the name on it. https://receipt2stock-production.up.railway.app",
+      "topic": "brands map to parent companies",
+      "sources": [
+        "48 brands, 35 listed companies, Whole Foods under AMZN: live /brands page, read 2026-12-19"
+      ]
+    },
+    {
+      "id": "ep06",
+      "video": "/Users/kamal/Desktop/receipt2stock/launch/series/ep06.mp4",
+      "text": "What does a year of Starbucks bills add up to? At $5 from each monthly bill, the calculator shows 0.5337 shares of SBUX at $112.41. https://receipt2stock-production.up.railway.app",
+      "topic": "year of bills in shares",
+      "sources": [
+        "$5 per monthly bill, 0.5337 sh, SBUX $112.41, $60.00 after a year: live landing calculator, captured 2026-12-19, prices from Base block 72,317,858"
+      ]
+    },
+    {
+      "id": "ep04",
+      "video": "/Users/kamal/Desktop/receipt2stock/launch/series/ep04.mp4",
+      "text": "Two receipts, two stocks, one wallet. On Base Sepolia with test tokens, Sliver's contract turns 3 tUSD into 0.012 tTSLA in the same wallet that already holds tNVDA. @buildonbase",
+      "topic": "second test buy, same wallet",
+      "sources": [
+        "3 tUSD in, 0.012 tTSLA out: eth_getTransactionReceipt 0xb17e0150e42e9e5cbea9eda4cd1a809266d8664e11ec8a4bd862bd84477e88d2, Base Sepolia block 70906090, read 2026-12-19",
+        "0.02222222 tNVDA, 0.012 tTSLA, 13 tUSD in wallet 0x7299...9635: balanceOf via eth_call, read 2026-12-19 at about block 73708733"
+      ]
+    },
+    {
+      "id": "ep03",
+      "video": "/Users/kamal/Desktop/receipt2stock/launch/series/ep03.mp4",
+      "text": "No single Sliver buy can spend more than $5: the contract enforces it. A price check also stops any buy more than 3% over the share it tracks. https://receipt2stock-production.up.railway.app",
+      "topic": "five dollar cap, price check",
+      "sources": [
+        "$5 per buy (ReceiptBuyer contract) and 3% price check (agent): live landing Proof table, read 2026-12-19"
+      ]
+    },
+    {
+      "id": "ep02",
+      "video": "/Users/kamal/Desktop/receipt2stock/launch/series/ep02.mp4",
+      "text": "The share prices on Sliver's site come from Base itself: Chainlink NAV per token, printed with the block it was read at, so anyone can check the number.",
+      "topic": "prices read from Base",
+      "sources": [
+        "block 72,319,497 (Proof strip) and block 72,317,858 (calculator footnote): live landing page as captured 2026-12-19; a re-read the same day showed block 72,366,172"
+      ]
+    },
+    {
+      "id": "ep07",
+      "video": "/Users/kamal/Desktop/receipt2stock/launch/series/ep07.mp4",
+      "text": "Your inbox stays yours. Sliver asks Gmail for read-only access and never stores message bodies. Disconnect in settings and the token is deleted. https://receipt2stock-production.up.railway.app",
+      "topic": "inbox privacy and disconnect",
+      "sources": [
+        "read-only gmail.readonly, bodies never stored, disconnect revokes and deletes the token: live /privacy page, read 2026-12-19"
+      ]
+    },
+    {
+      "id": "ep05",
+      "video": "/Users/kamal/Desktop/receipt2stock/launch/series/ep05.mp4",
+      "text": "Don't take our word for what the contract does. ReceiptBuyer on Base Sepolia is an exact match on Sourcify, so the source you read is the code that runs. @base",
+      "topic": "contract source verified exactly",
+      "sources": [
+        "exact_match creation and runtime: GET https://sourcify.dev/server/v2/contract/84532/0x039f99dDf84AE51C18d320180ff45E0412A1A3Bf, read 2026-12-19"
+      ]
+    }
+  ]
+}

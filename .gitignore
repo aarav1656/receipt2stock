@@ -12,3 +12,6 @@ broadcast/
 *.tsbuildinfo
 launch/cap/
 launch/renders/
+launch/series/*.mp4
+launch/series/work/
+launch/series/captures/

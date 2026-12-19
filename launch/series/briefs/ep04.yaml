@@ -1,0 +1,52 @@
+product:
+  name: "Sliver"
+  tagline: "You pay them. Now own a sliver."
+  one_liner: "Every receipt from a company you pay buys you a sliver of its stock, straight into your own wallet."
+  url: "receipt2stock-production.up.railway.app"
+  handle: "@getsliverapp"
+
+brand:
+  bg: "#f4f5f8"
+  fg: "#0e1221"
+  muted: "#656b82"
+  accent: "#1f3ae0"
+  font_family: "Albert Sans"
+  mood: "light"
+
+platform:
+  primary: "x"
+  aspect: "16:9"
+  duration_cap_seconds: 30
+
+proof_points:
+  - claim: "A second receipt bought a second stock token into the same user wallet, on Base Sepolia with test tokens"
+    receipt: "tx 0xb17e0150e42e9e5cbea9eda4cd1a809266d8664e11ec8a4bd862bd84477e88d2 block 70906090 on sepolia.basescan.org: 3 tUSD in, 0.012 tTSLA minted to 0x7299...9635; wallet page shows 0.02222222 tNVDA, 0.012 tTSLA, 13 tUSD"
+    kind: tx
+
+scenes_hint:
+  - id: ep04-tx
+    beat: hook
+    visual: footage
+    capture: c4-tx2
+    duration_seconds: 7.5
+    pill: "Base Sepolia · test tokens"
+    zoom: { from: 1.2, to: 1.25, cx: 0.44, cy: 0.66 }
+    highlight:
+      - { at: 1.4, until: 3.7, top: 81.0, left: 27.5, width: 53.8, height: 3.8 }
+      - { at: 3.7, top: 88.9, left: 27.5, width: 55.1, height: 3.8 }
+    text: "Second receipt, second stock.|3 tUSD in, 0.012 tTSLA out."
+  - id: ep04-wallet
+    beat: demo
+    visual: footage
+    capture: c4-wallet
+    duration_seconds: 8.5
+    pill: "Base Sepolia · test tokens"
+    zoom: { from: 1.0, to: 2.8, cx: 0.18, cy: 0.68, dur: 3.5 }
+    highlight:
+      - { at: 3.2, top: 61.8, left: 4.2, width: 29, height: 12 }
+    text: "Both sit in one wallet,|the user's own."
+  - id: ep04-cta
+    beat: cta
+    visual: endcard
+    duration_seconds: 3.4
+    text: "You pay them.|Now own a sliver."

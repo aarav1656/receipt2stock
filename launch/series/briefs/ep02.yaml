@@ -1,0 +1,50 @@
+product:
+  name: "Sliver"
+  tagline: "You pay them. Now own a sliver."
+  one_liner: "Every receipt from a company you pay buys you a sliver of its stock, straight into your own wallet."
+  url: "receipt2stock-production.up.railway.app"
+  handle: "@getsliverapp"
+
+brand:
+  bg: "#f4f5f8"
+  fg: "#0e1221"
+  muted: "#656b82"
+  accent: "#1f3ae0"
+  font_family: "Albert Sans"
+  mood: "light"
+
+platform:
+  primary: "x"
+  aspect: "16:9"
+  duration_cap_seconds: 30
+
+proof_points:
+  - claim: "Share prices on the page are read from Base (Chainlink NAV at a stated block)"
+    receipt: "live landing page Proof section, read 2026-12-19: \"Chainlink NAV per token at block 72,319,497\"; hero footnote \"Prices read from Base at block 72,317,858 (Chainlink NAV)\""
+    kind: screenshot
+
+scenes_hint:
+  - id: ep02-strip
+    beat: hook
+    visual: footage
+    capture: x-proof2
+    duration_seconds: 7
+    zoom: { from: 1.0, to: 1.15, cx: 0.5, cy: 1.0 }
+    highlight:
+      - { at: 1.6, top: 66.4, left: 6.9, width: 86.1, height: 18.7 }
+    text: "Prices read from Base.|Chainlink NAV, block 72,319,497."
+  - id: ep02-home
+    beat: demo
+    visual: footage
+    capture: c6-calc
+    duration_seconds: 5.5
+    trim_start: 7.0
+    zoom: { from: 2.45, to: 2.5, cx: 0.78, cy: 0.9 }
+    highlight:
+      - { at: 1.4, top: 88.3, left: 60.4, width: 31.5, height: 5.2 }
+    text: "The home page says it too.|Read from Base, block 72,317,858."
+  - id: ep02-cta
+    beat: cta
+    visual: endcard
+    duration_seconds: 3.4
+    text: "You pay them.|Now own a sliver."

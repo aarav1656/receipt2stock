@@ -1,0 +1,47 @@
+product:
+  name: "Sliver"
+  tagline: "You pay them. Now own a sliver."
+  one_liner: "Every receipt from a company you pay buys you a sliver of its stock, straight into your own wallet."
+  url: "receipt2stock-production.up.railway.app"
+  handle: "@getsliverapp"
+
+brand:
+  bg: "#f4f5f8"
+  fg: "#0e1221"
+  muted: "#656b82"
+  accent: "#1f3ae0"
+  font_family: "Albert Sans"
+  mood: "light"
+
+platform:
+  primary: "x"
+  aspect: "16:9"
+  duration_cap_seconds: 30
+
+proof_points:
+  - claim: "48 brands buy 35 listed companies; a Whole Foods receipt counts toward Amazon"
+    receipt: "live /brands page, read 2026-12-19: \"48 brands across 35 listed companies\"; Amazon group lists Amazon, AWS, Prime Video, Whole Foods, Audible, Twitch"
+    kind: screenshot
+
+scenes_hint:
+  - id: ep01-search
+    beat: hook
+    visual: footage
+    capture: c1-search
+    duration_seconds: 8
+    zoom: { from: 1.14, to: 1.16, cx: 0.5, cy: 0.3 }
+    highlight:
+      - { at: 3.3, top: 56.9, left: 12.2, width: 23.3, height: 7.6 }
+    text: "Pay Whole Foods.|Own a sliver of Amazon."
+  - id: ep01-wall
+    beat: demo
+    visual: footage
+    capture: c2-wall
+    duration_seconds: 6.5
+    zoom: { to: 1.0 }
+    text: "48 brands.|35 listed companies."
+  - id: ep01-cta
+    beat: cta
+    visual: endcard
+    duration_seconds: 3.4
+    text: "You pay them.|Now own a sliver."

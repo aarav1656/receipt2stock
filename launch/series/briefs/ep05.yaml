@@ -1,0 +1,50 @@
+product:
+  name: "Sliver"
+  tagline: "You pay them. Now own a sliver."
+  one_liner: "Every receipt from a company you pay buys you a sliver of its stock, straight into your own wallet."
+  url: "receipt2stock-production.up.railway.app"
+  handle: "@getsliverapp"
+
+brand:
+  bg: "#f4f5f8"
+  fg: "#0e1221"
+  muted: "#656b82"
+  accent: "#1f3ae0"
+  font_family: "Albert Sans"
+  mood: "light"
+
+platform:
+  primary: "x"
+  aspect: "16:9"
+  duration_cap_seconds: 30
+
+proof_points:
+  - claim: "The ReceiptBuyer contract source is public and matches the deployed bytecode (Sourcify exact match)"
+    receipt: "repo.sourcify.dev/84532/0x039f99dDf84AE51C18d320180ff45E0412A1A3Bf, read 2026-12-19: Exact Match, runtime and creation bytecode; 178 own lines"
+    kind: screenshot
+
+scenes_hint:
+  - id: ep05-match
+    beat: hook
+    visual: footage
+    capture: c5-src
+    duration_seconds: 6
+    pill: "Base Sepolia"
+    zoom: { from: 1.0, to: 1.5, cx: 0.3335, cy: 0.333 }
+    highlight:
+      - { at: 0.6, until: 2.3, top: 22.2, left: 6.25, width: 31.25, height: 5.6 }
+    text: "The contract is public.|Exact match on Sourcify."
+  - id: ep05-source
+    beat: demo
+    visual: footage
+    capture: c5-src
+    duration_seconds: 5
+    trim_start: 5.0
+    pill: "Base Sepolia"
+    zoom: { from: 1.0, to: 1.1, cx: 0.5, cy: 0.85 }
+    text: "The original source,|byte for byte."
+  - id: ep05-cta
+    beat: cta
+    visual: endcard
+    duration_seconds: 3.4
+    text: "You pay them.|Now own a sliver."

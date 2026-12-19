@@ -1,0 +1,50 @@
+product:
+  name: "Sliver"
+  tagline: "You pay them. Now own a sliver."
+  one_liner: "Every receipt from a company you pay buys you a sliver of its stock, straight into your own wallet."
+  url: "receipt2stock-production.up.railway.app"
+  handle: "@getsliverapp"
+
+brand:
+  bg: "#f4f5f8"
+  fg: "#0e1221"
+  muted: "#656b82"
+  accent: "#1f3ae0"
+  font_family: "Albert Sans"
+  mood: "light"
+
+platform:
+  primary: "x"
+  aspect: "16:9"
+  duration_cap_seconds: 30
+
+proof_points:
+  - claim: "Message bodies are never stored; disconnecting revokes Google access and deletes the token"
+    receipt: "live /privacy page, read 2026-12-19: \"Message bodies are never stored.\"; \"Disconnect in settings revokes access at Google and deletes the token.\""
+    kind: screenshot
+
+scenes_hint:
+  - id: ep07-bodies
+    beat: hook
+    visual: footage
+    capture: c7-privacy2
+    duration_seconds: 4.6
+    zoom: { from: 1.4, to: 1.5, cx: 0.5, cy: 0.62 }
+    highlight:
+      - { at: 0.9, until: 3.7, top: 68.6, left: 30.8, width: 38.1, height: 10.4 }
+    text: "Message bodies are never stored."
+  - id: ep07-revoke
+    beat: demo
+    visual: footage
+    capture: c7-privacy2
+    duration_seconds: 5.8
+    trim_start: 4.6
+    zoom: { from: 1.4, to: 1.5, cx: 0.5, cy: 0.52 }
+    highlight:
+      - { at: 0.8, top: 47.1, left: 30.3, width: 34.3, height: 8.4 }
+    text: "Disconnect in settings:|access revoked, token deleted."
+  - id: ep07-cta
+    beat: cta
+    visual: endcard
+    duration_seconds: 3.4
+    text: "You pay them.|Now own a sliver."
